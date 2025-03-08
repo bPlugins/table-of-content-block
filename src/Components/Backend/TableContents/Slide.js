@@ -6,7 +6,7 @@ import DynamicTag from "../Panel/DynamicTag/DynamicTag";
 import useHeadingElements from "../../hooks/useHeadingElements";
 
 const Slide = ({ attributes, setAttributes, id }) => {
-  const { title, slideTitle, tagName, sticky, headings } = attributes;
+  const { title, slideTitle, tagName, sticky } = attributes;
   const [contentsAttr, setContentsAttr] = useState();
   const { content, savedElements } = useHeadingElements(tagName, title.tag, title.text, '.slide-title', 'slide-title-heading');
 

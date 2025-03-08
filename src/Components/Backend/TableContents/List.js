@@ -19,18 +19,18 @@ const List = ({ attributes, setAttributes, id }) => {
   return (
     <>
       <ListStyle attributes={attributes} id={id} />
-      <div className={`list-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`}>
+      <div className={`tbcn-list-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`}>
         <div className="list-title">
-          <DynamicTag className="list-title-heading" style={{ color: slideTitle.titleColor }} tagName={title.tag} value={title.text} />
+          <DynamicTag className="tbcn-list-title-heading" style={{ color: slideTitle.titleColor }} tagName={title.tag} value={title.text} />
         </div>
         <>
           {content?.length > 0 ? (
-            <div className="list-items">
+            <div className="tbcn-list-items">
               {Array.from(content).map(
                 (headingElement, idx) =>
-                  headingElement.className !== "list-title-heading" && (
+                  headingElement.className !== "tbcn-list-title-heading" && (
                     <>
-                      <p className="list-item" key={idx}>
+                      <p className="tbcn-list-item" key={idx}>
                         <a onClick={() => setContentsAttr(idx)} className={`${idx === Number(contentsAttr) ? "item-active" : ""}`} href={`#bppb-heading-anchor-${idx}`}>
                           {headingElement.textContent}
                         </a>

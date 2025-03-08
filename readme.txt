@@ -1,51 +1,55 @@
-=== Plugin Name ===
-Contributors:		bplugins
-Donate link:		https://gum.co/wpdonate/
-Tags:				block, key1, key2, key3, key4
-Requires at least:	6.3+
-Tested up to:		6.5.5
+=== Table Of Content Block ===
+Contributors:	bplugins, abuhayat
+Donate link:		https://www.buymeacoffee.com/abuhayat
+Tags: block, table, content, table of contents, Gutenberg block
+Tested up to:		6.7.2
 Stable tag:			1.0.0
-Requires PHP:		7.2
 License:			GPLv3 or later
 License URI:		http://www.gnu.org/licenses/gpl-3.0.html
 
-Short description of the plugin
 The Table of Contents block allows you to automatically generate a table of contents for your WordPress post or page.
 
 == Description ==
+
 The Table of Contents block allows you to automatically generate a table of contents for your WordPress post or page. It helps visitors easily navigate your content, especially on long-form articles.
 
-[Plugin Demo](https://bblockswp.com/demo/plugin-slug) | [Documentation](https://bplugins.com/docs/plugin-slug) | [Get Pro Version](https://bblockswp.com/demo/plugin-slug/#pricing)
 
-**[Demos](https://bblockswp.com/demo/plugin-slug)**
 
 Long description of the plugin
 
 
-### Plugin Name Features
-- **Feature 1**: Feature 1 description.
+### Table Of Content Block Features
+
+- **Automatic Generation**: The block automatically generates a table of contents based on the headings in your post or page.
+
+- **Customizable Styles**: You can customize the appearance of the table of contents, including font, size, and colors.
+
+- **Multiple Levels**: The block supports multiple levels of headings, allowing you to create a hierarchical table of contents.
+
+- **Smooth Scrolling**: Clicking on a table of contents entry smoothly scrolls the page to the corresponding heading.
+
+- **Anchor Links**: The table of contents entries are linked to the corresponding headings using anchor links.
+
+- **Gutenberg Integration**: The block seamlessly integrates with the Gutenberg editor, making it easy to add a table of contents to your content.
+
+- **Responsive Design**: The table of contents is designed to be responsive and adapt to different screen sizes.
+
+Benefits:
+
+- **Improved Navigation**: Provides an easy way for visitors to navigate long-form content.
+
+- **Enhanced User Experience**: Makes it easier for visitors to find the information they are looking for.
+
+- **SEO Optimization**: Helps search engines understand the structure of your content, which can improve your SEO rankings.
 
 
-### Plugin Name Pro Features
-- **Feature 1**: Feature 1 description.
-
-
-= How to use Plugin Name =
-- First, install the Plugin Name plugin from the WordPress dashboard.
-- Add the Block Name from the block category called "widgets" in the Gutenberg editor.
+= How to use Table Of Content Block =
+- First, install the Table Of Content Block plugin from the WordPress dashboard.
+- Add the Table Of Content Block from the block category called "widgets" in the Gutenberg editor.
 - You can change block settings from the right-side settings sidebar.
 - Enjoy!
 
 * For installation help click on Installation Tab
-
-
-### User Feedback
-
-#### ⭐⭐⭐⭐⭐ [Rating Title](rating link)
-
-❛❛***Rating Description***❜❜
-
-***-[Rating User](rating user url)***
 
 
 #### - Did you like this plugin? Dislike it? Have a feature request? [Please share your feedback with us](mailto:support@bplugins.com 'Send feedback')
@@ -75,17 +79,17 @@ Long description of the plugin
 
 ### From Gutenberg Editor:
 1. Go to the WordPress Block/Gutenberg Editor
-2. Search For **Block Name**
-3. Click on the **Block Name** to add the block
+2. Search For **Table Of Content Block**
+3. Click on the **Table Of Content Block** to add the block
 
 ### Download & Upload:
-1. Download the **Plugin Name** plugin (*.zip file*)
+1. Download the **Table Of Content Block** plugin (*.zip file*)
 2. In your admin area, go to the Plugins menu and click on **Add New**
-3. Click on **Upload Plugin** and choose the **`plugin-slug.zip`** file and click on **Install Now**
+3. Click on **Upload Plugin** and choose the **`table-of-content-block.zip`** file and click on **Install Now**
 4. Activate the plugin and Enjoy!
 
 ### Manually:
-1. Download and upload the **Plugin Name** plugin to the **`/wp-content/plugins/`** directory
+1. Download and upload the **Table Of Content Block** plugin to the **`/wp-content/plugins/`** directory
 2. Activate the plugin through the Plugins menu in WordPress
 
 
@@ -134,6 +138,6 @@ assets file destination. ex: public/js/*.min.js
 
 * Public source code GitHub link for review, study, and contribute.
 
-https://github.com/bplugins/plugin-slug
+https://github.com/bPlugins/table-of-content-block
 
 For more information on how to contribute to this plugin, please visit our GitHub repository.

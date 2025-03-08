@@ -10,7 +10,6 @@ const TableFront = ({ attributes, id }) => {
   const accordionPanel = useRef();
   const [toggle, setToggle] = useState(false);
   const [contentsAttr, setContentsAttr] = useState();
-  const [rendered, setRendered] = useState(false);
   const [accordionHeight, setAccordionHeight] = useState();
   const { header, title, tagName, minimize, markup, sticky, headings } = attributes;
 
@@ -18,12 +17,13 @@ const TableFront = ({ attributes, id }) => {
   useEffect(() => {
     setAccordionHeight(accordionPanel?.current?.scrollHeight + "px");
   }, []);
+  console.log(headings)
   return (
     <>
       <Style toggle={toggle} attributes={attributes} id={id} />
-      <div onClick={() => setRendered(!rendered)} ref={accordion} className={`accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`}>
-        <div ref={titleRef} onClick={() => setToggle(!toggle)} className="accordion-title">
-          <DynamicTag className="content-table-title" style={{ margin: "0", color: header.txtColor }} tagName={title?.tag} value={title?.text} />
+      <div ref={accordion} className={`tbcn-accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`}>
+        <div ref={titleRef} onClick={() => setToggle(!toggle)} className="tbcn-accordion-title">
+          <DynamicTag className="tbcn-content-table-title" style={{ margin: "0", color: header.txtColor }} tagName={title?.tag} value={title?.text} />
           {minimize.toggle && <>{!toggle ? <i style={{ color: header.iconColor }} className={minimize.collapseIcon}></i> : <i style={{ color: header.iconColor }} className={minimize.expandIcon}></i>}</>}
         </div>
         <div
@@ -31,21 +31,21 @@ const TableFront = ({ attributes, id }) => {
           style={{
             height: toggle ? (minimize.toggle ? "0px" : accordionHeight) : accordionHeight,
           }}
-          className="panel"
+          className="tbcn-panel"
         >
-          {headings?.length > 1 ? (
-            <ol className="panel-table-container-order-list">
+          {headings?.length > 0 ? (
+            <ol className="tbcn-panel-table-container-order-list">
               {headings.map(
                 (headingElement, idx) =>
                   headingElement.contents.length > 0 && (
                     <>
-                      <li className="panel-table-list-items" onClick={() => setContentsAttr(idx)} key={idx}>
+                      <li className="tbcn-panel-table-list-items" onClick={() => setContentsAttr(idx)} key={idx}>
                         {markup.view !== "decimal" && (
                           <span>
                             <i style={{ fontSize: "10px" }} className={`${markup.icon}`}></i>
                           </span>
                         )}
-                        <a className={`table-content-anchor-list ${idx === contentsAttr ? "item-active" : ""}`} href={`#${headingElement.id}`}>
+                        <a className={`tbcn-table-content-anchor-list ${idx === contentsAttr ? "item-active" : ""}`} href={`#${headingElement.id}`}>
                           {headingElement.contents}
                         </a>
                       </li>

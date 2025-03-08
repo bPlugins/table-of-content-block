@@ -4,21 +4,17 @@ import {getMultiShadowCSS, isValidCSS } from "../../../../../bpl-tools/utils/get
 const TimelineStyle = ({ attributes, id }) => {
   const {sticky, slideTitle, slideList, boxList } = attributes;
   const blockSl = `#${id}`;
-  const timelineSl = `${blockSl} .timeline-container`;
-  const titleContainer = `${timelineSl} .timeline-title-container`;
-  const timelineTitle = `${titleContainer} .timeline-title`;
-  const timelineItems = `${timelineSl} .timeline-list-items`;
-  const timelineItem = `${timelineItems} .timeline-list`;
+  const timelineSl = `${blockSl} .tbcn-timeline-container`;
+  const titleContainer = `${timelineSl} .tbcn-timeline-title-container`;
+  const timelineTitle = `${titleContainer} .tbcn-timeline-title`;
+  const timelineItems = `${timelineSl} .tbcn-timeline-list-items`;
+  const timelineItem = `${timelineItems} .tbcn-timeline-list`;
 
   return (
     <>
       <style>
         {`
 ${timelineItems} {
-  height: 90%;
-  list-style: none;
-  position: relative;
-  margin-left: 10px;
   border-left: 2px dashed ${boxList.treeColor};
 }
 ${timelineTitle} {
@@ -41,25 +37,16 @@ ${timelineItem}>a.item-active::before{
   background-color:${boxList.hTxtColor}
 }
 ${timelineItem}>a::before {
-  position: absolute;
-  left: 0;
-  transform: translateX(-50%);
   width: ${boxList.dotSize}px;
   height: ${boxList.dotSize}px;
-  border: 6px solid #e7e7e7;
-  background-color: #b1b0b0;
-  border-radius: 50%;
   -webkit-box-shadow: ${getMultiShadowCSS(boxList.dotShadow)};
   box-shadow: ${getMultiShadowCSS(boxList.dotShadow)};
-  content: "";
-  transition: background .3s ease-in-out;
 }
 ${timelineItem}>a{
   color:${boxList.nTxtColor} !important;
 }
 ${timelineItem}>a:hover {
   color:${boxList.hTxtColor} !important;
-  transition: color .2s ease-in-out;
 }
 
 ${timelineItem}>a:hover::before {

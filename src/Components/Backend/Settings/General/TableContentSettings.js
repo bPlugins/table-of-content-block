@@ -14,7 +14,7 @@ const TableContentSettings = ({ attributes, setAttributes }) => {
       <TextControl label={__("Title", "table-of-content-block")} value={title.text} onChange={(value) => setAttributes({ title: { ...title, text: value } })} />
 
       <PanelRow className="mt20">
-        <Label className="">{__("HTML Tag", "table-of-content-block")}</Label>
+        <Label className="">{__("Title Tag", "table-of-content-block")}</Label>
         <SelectControl value={title.tag} onChange={(value) => setAttributes({ title: { ...title, tag: value } })} options={htmlTags} />
       </PanelRow>
 

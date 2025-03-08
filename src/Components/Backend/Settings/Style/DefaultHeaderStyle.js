@@ -1,9 +1,10 @@
 import { PanelBody, RangeControl, ToggleControl } from "@wordpress/components";
+import { compose } from "@wordpress/compose";
 import { withSelect } from "@wordpress/data";
 import { __ } from "@wordpress/i18n";
 import React, { Fragment } from "react";
-import { BoxControl, Device,ColorControl } from "../../../../../../bpl-tools/Components";
-import { updateData} from "../../../../../../bpl-tools/utils/functions";
+import { BoxControl, ColorControl, Device } from "../../../../../../bpl-tools/Components";
+import { updateData } from "../../../../../../bpl-tools/utils/functions";
 import RangeUnitControl from "../../Panel/RangeUnitControl/RangeUnitControl";
 import { Tab } from "../../Panel/Tab/Tab";
 
@@ -11,7 +12,7 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
   const { header, boxList, markup } = attributes;
   return (
     <Fragment>
-      <PanelBody className="bPlPanelBody" title={__("Header", "table-of-content-block")} initialOpen={true}>
+      <PanelBody  className="bPlPanelBody" title={__("Header", "table-of-content-block")} initialOpen={true}>
         <ColorControl
           label={__("Background Color", "table-of-content-block")}
           value={header.bgColor}
@@ -83,7 +84,7 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
         />
       </PanelBody>
 
-      <PanelBody title={__("List Item", "table-of-content-block")} initialOpen={false}>
+      <PanelBody className="bPlPanelBody"  title={__("List Item", "table-of-content-block")} initialOpen={false}>
         <div style={{ marginTop: "10px" }} className="panelPosition">
           <Device className="devicePosition" style={{ left: "60px", top: "0px" }} />
           <BoxControl
@@ -120,7 +121,7 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
         </div>
 
         <Tab
-          options={[{label:"Normal",value:"normal"}, {label:"Normal",value:"hover"}]}
+          options={[{ label: "Normal", value: "normal" }, { label: "Normal", value: "hover" }]}
           value={boxList.txtStyle}
           onChange={(val) =>
             setAttributes({
@@ -236,8 +237,12 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
   );
 };
 
-export default withSelect((select) => {
-  return {
-    device: select("core/edit-post").__experimentalGetPreviewDeviceType()?.toLowerCase(),
-  };
-})(DefaultHeaderStyle);
+export default compose(
+  withSelect((select) => {
+    const { getDeviceType } = select('core/editor');
+
+    return {
+      device: getDeviceType()?.toLowerCase(),
+    };
+  })
+)(DefaultHeaderStyle);

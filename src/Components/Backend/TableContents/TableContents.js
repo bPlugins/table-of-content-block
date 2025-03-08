@@ -8,9 +8,9 @@ const TableContents = ({ attributes, setAttributes, id }) => {
   const [toggle, setToggle] = useState(true);
   // const [content, setContent] = useState([]);
   const [contentsAttr, setContentsAttr] = useState();
-  const { boxList, header, title, tagName, minimize, markup, sticky, headings } = attributes;
+  const { boxList, header, title, tagName, minimize, markup, sticky } = attributes;
 
-  const { content, savedElements } = useHeadingElements(tagName, title.tag, title.text, '.accordion-title','content-table-title');
+  const { content, savedElements } = useHeadingElements(tagName, title.tag, title.text, '.tbcn-accordion-title','tbcn-content-table-title');
 
 
   useEffect(() => {
@@ -40,30 +40,30 @@ const TableContents = ({ attributes, setAttributes, id }) => {
     
     // Cleanup listener on unmount
     return () => titleRef.current?.removeEventListener("click", handleClick);
-  }, [boxList.maxHeight, title.tag, tagName, markup.view, minimize.toggle]);
+  }, [JSON.stringify(boxList),boxList.maxHeight, title.tag, tagName, markup.view, minimize.toggle]);
   return (
     <>
       <Style attributes={attributes} id={id} />
-      <div ref={accordion} className={`accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `}>
-        <div ref={titleRef} className="accordion-title">
-          <DynamicTag className="content-table-title" style={{ margin: "0", color: header.txtColor }} tagName={title?.tag} value={title?.text} />
+      <div ref={accordion} className={`tbcn-accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `}>
+        <div ref={titleRef} className="tbcn-accordion-title">
+          <DynamicTag className="tbcn-content-table-title" style={{ margin: "0", color: header.txtColor }} tagName={title?.tag} value={title?.text} />
           {minimize.toggle && <>{toggle ? <i style={{ color: header.iconColor }} className={minimize.collapseIcon}></i> : <i style={{ color: header.iconColor }} className={minimize.expandIcon}></i>}</>}
         </div>
-        <div ref={accordionPanel} className="panel" >
+        <div ref={accordionPanel} className="tbcn-panel" >
           {content?.length > 1 ? (
-            <ol className="panel-table-container-order-list">
+            <ol className="tbcn-panel-table-container-order-list">
               {Array.from(content).map(
                 (headingElement, idx) =>
-                  headingElement.className !== "content-table-title" &&
+                  headingElement.className !== "tbcn-content-table-title" &&
                   headingElement.textContent.length > 1 && (
                     <>
-                      <li className="panel-table-list-items" onClick={() => setContentsAttr(idx)} key={idx}>
+                      <li className="tbcn-panel-table-list-items" onClick={() => setContentsAttr(idx)} key={idx}>
                         {markup.view !== "decimal" && (
                           <span>
                             <i style={{ fontSize: "10px" }} className={`${markup.icon}`}></i>
                           </span>
                         )}
-                        <a className={`table-content-anchor-list ${idx === contentsAttr ? "item-active" : ""}`} href={`#bppb-heading-anchor-${idx}`}>
+                        <a className={`tbcn-table-content-anchor-list ${idx === contentsAttr ? "item-active" : ""}`} href={`#bppb-heading-anchor-${idx}`}>
                           {headingElement.textContent}
                         </a>
                       </li>

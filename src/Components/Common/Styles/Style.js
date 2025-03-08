@@ -3,15 +3,15 @@ import { isValidCSS } from "../../../../../bpl-tools/utils/getCSS";
 const Style = ({ attributes, id }) => {
   const { header, boxList, markup, sticky} = attributes;
   const blockWrapper = `#${id}`;
-  const accordion = `${blockWrapper} .accordion`;
-  const titleWrapper = `${accordion} .accordion-title`;
+  const accordion = `${blockWrapper} .tbcn-accordion`;
+  const titleWrapper = `${accordion} .tbcn-accordion-title`;
   // eslint-disable-next-line no-unused-vars
-  const title = `${titleWrapper} .content-table-title`;
-  const panelWrapper = `${accordion} .panel`;
-  const panelLists = `${panelWrapper} .panel-table-container-order-list`;
-  const panelItem = `${panelLists} .panel-table-list-items`;
+  const title = `${titleWrapper} .tbcn-content-table-title`;
+  const panelWrapper = `${accordion} .tbcn-panel`;
+  const panelLists = `${panelWrapper} .tbcn-panel-table-container-order-list`;
+  const panelItem = `${panelLists} .tbcn-panel-table-list-items`;
 
-  const listSl = `${blockWrapper} ol>li>a.table-content-anchor-list`;
+  const listSl = `${blockWrapper} ol>li>a.tbcn-table-content-anchor-list`;
   return (
     <>
       <style>
@@ -23,12 +23,11 @@ const Style = ({ attributes, id }) => {
         ${listSl}{
           color:${boxList.nTxtColor} !important;
           text-decoration:${boxList.nTxtDecoration ? "underline" : "none"};
-          margin-left:5px;
+
         }
         ${accordion}.sticky {
         ${isValidCSS("width", sticky.width.desktop)}
           z-index: ${sticky.zIndex.desktop} !important;
-
           position:fixed;
         }
         ${["left", "right"]
@@ -87,7 +86,7 @@ const Style = ({ attributes, id }) => {
         
         
       }
-      a.table-content-anchor-list.item-active{
+      ${listSl}.item-active{
         color:${boxList.hTxtColor} !important;
       }
       ${panelItem}{
@@ -97,11 +96,7 @@ const Style = ({ attributes, id }) => {
       }
       ${panelLists}{
         padding-left:${boxList.padding.desktop?.left};
-        padding-top:10px;
       }
-      ${panelItem}::marker{
-          font-size: 40px;
-        }
       @media screen and (min-width: 1024px) {
         ${accordion}.sticky {
           z-index: ${sticky.zIndex.desktop} !important;

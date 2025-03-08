@@ -704,7 +704,7 @@
   font-size: 11px;
   text-transform: capitalize;
 }
-.bPlBoxControl .boxLinkButton {
+.bPlBoxControl .bplBoxControlLinkButton {
   background: transparent;
   cursor: pointer;
   height: 32px;
@@ -717,22 +717,22 @@
   border-radius: 0 2px 2px 0;
   cursor: pointer;
 }
-.bPlBoxControl .boxLinkButton.activeLink {
+.bPlBoxControl .bplBoxControlLinkButton.activeLink {
   background-color: #4527a4;
 }
-.bPlBoxControl .boxLinkButton.activeLink .dashicons {
+.bPlBoxControl .bplBoxControlLinkButton.activeLink .dashicons {
   color: #fff;
 }
-.bPlBoxControl .boxLinkButton .dashicons {
+.bPlBoxControl .bplBoxControlLinkButton .dashicons {
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 16px;
 }
-.bPlBoxControl .boxLinkButton .dashicons.dashicons-image-rotate {
+.bPlBoxControl .bplBoxControlLinkButton .dashicons.dashicons-image-rotate {
   color: #666;
 }
-.bPlBoxControl .boxLinkButton .dashicons.dashicons-image-rotate:hover {
+.bPlBoxControl .bplBoxControlLinkButton .dashicons.dashicons-image-rotate:hover {
   color: black;
 }
 /*!*****************************************************************************************************************************************************************************************************************************************************************************!*\

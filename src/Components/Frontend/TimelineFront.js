@@ -12,16 +12,16 @@ const TimelineFront = ({ attributes, id }) => {
   return (
     <>
       <TimelineStyle attributes={attributes} id={id} />
-      <div onClick={() => setRendered(!rendered)} className={`timeline-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `}>
-        <div className="timeline-title-container">
-          <DynamicTag className="timeline-title" style={{ color: slideTitle.titleColor }} tagName={title.tag} value={title.text} />
+      <div onClick={() => setRendered(!rendered)} className={`tbcn-timeline-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `}>
+        <div className="tbcn-timeline-title-container">
+          <DynamicTag className="tbcn-timeline-title" style={{ color: slideTitle.titleColor }} tagName={title.tag} value={title.text} />
         </div>
         <>
           {headings?.length > 0 ? (
-            <ul className="timeline-list-items">
+            <ul className="tbcn-timeline-list-items">
               {Array.from(headings).map((headingElement, idx) => (
                 <>
-                  <li className="timeline-list" key={idx}>
+                  <li className="tbcn-timeline-list" key={idx}>
                     <a onClick={() => setContentsAttr(idx)} className={`${idx === Number(contentsAttr) ? "item-active" : ""}`} href={`#${headingElement.id}`}>
                       {headingElement.contents}
                     </a>

@@ -2,41 +2,41 @@
 # This file is distributed under the GPLv3.
 msgid ""
 msgstr ""
-"Project-Id-Version: Table of Content 1.0.0\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/table-of-content\n"
+"Project-Id-Version: Table Of Content Block 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/table-of-content-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-03-03T11:17:19+00:00\n"
+"POT-Creation-Date: 2025-03-04T13:57:55+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.10.0\n"
-"X-Domain: b-blocks\n"
+"X-Domain: table-of-content-block\n"
 
 #. Plugin Name of the plugin
-#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content\table-of-content.php
-msgid "Table of Content"
+#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content-block\table-of-content-block.php
+msgid "Table Of Content Block"
 msgstr ""
 
 #. Description of the plugin
-#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content\table-of-content.php
+#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content-block\table-of-content-block.php
 msgid "The Table of Contents block automatically generates a table of contents for your WordPress post or page."
 msgstr ""
 
 #. Author of the plugin
-#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content\table-of-content.php
+#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content-block\table-of-content-block.php
 msgid "bPlugins"
 msgstr ""
 
 #. Author URI of the plugin
-#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content\table-of-content.php
+#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content-block\table-of-content-block.php
 msgid "https://bplugins.com"
 msgstr ""
 
 #: build/block.json
 msgctxt "block title"
-msgid "Table of Content"
+msgid "Table of Content Block"
 msgstr ""
 
 #: build/block.json

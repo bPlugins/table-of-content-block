@@ -1,13 +1,13 @@
 {
   "$schema": "https://schemas.wp.org/trunk/block.json",
   "apiVersion": 3,
-  "name": "b-blocks/table-of-content",
+  "name": "table-of-content-block/table-of-content",
   "version": "1.0.0",
-  "title": "Table of Content",
+  "title": "Table of Content Block",
   "category": "widgets",
   "description": "The Table of Contents block automatically generates a table of contents for your WordPress post or page.",
   "keywords": ["table", "content", "table of contents"],
-  "textdomain": "b-blocks",
+  "textdomain": "table-of-content-block",
   "attributes": {
     "align": {
       "type": "string",
@@ -269,8 +269,8 @@
     "attributes": {}
   },
   "editorScript": "file:./index.js",
-  "editorStyle": ["file:./index.css", "tbcn-fontawesome"],
-  "style": ["file:./view.css", "tbcn-fontawesome"],
+  "editorStyle": ["file:./index.css", "tbcnb-fontawesome"],
+  "style": ["file:./view.css", "tbcnb-fontawesome"],
   "render": "file:./render.php",
   "viewScript": ["file:./view.js", "react", "react-dom"]
 }

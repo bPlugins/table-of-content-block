@@ -36674,7 +36674,7 @@ const BoxControl = props => {
     units,
     sides,
     style,
-    className,
+    className = '',
     disableUnits = false
   } = props;
   const [link, setLink] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(false);
@@ -36755,14 +36755,14 @@ const BoxControl = props => {
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "sideLabel"
   }, val))), !sides && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    className: `boxLinkButton ${link ? "activeLink" : ""}`,
+    className: `bplBoxControlLinkButton ${link ? "activeLink" : ""}`,
     onClick: () => setLink(!link)
   }, link ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
     className: "dashicons dashicons-admin-links"
   }) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
     className: "dashicons dashicons-editor-unlink"
   })), isReset && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("button", {
-    className: "boxLinkButton",
+    className: "bplBoxControlLinkButton",
     onClick: () => onChange(resetValues)
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", {
     className: "dashicons dashicons-image-rotate"
@@ -46517,13 +46517,15 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/block-editor */ "@wordpress/block-editor");
 /* harmony import */ var _wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _Settings_Settings__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Settings/Settings */ "./src/Components/Backend/Settings/Settings.js");
-/* harmony import */ var _TableContents_Slide__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./TableContents/Slide */ "./src/Components/Backend/TableContents/Slide.js");
-/* harmony import */ var _TableContents_Timeline__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./TableContents/Timeline */ "./src/Components/Backend/TableContents/Timeline.js");
-/* harmony import */ var _TableContents_List__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./TableContents/List */ "./src/Components/Backend/TableContents/List.js");
-/* harmony import */ var _TableContents_TableContents__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./TableContents/TableContents */ "./src/Components/Backend/TableContents/TableContents.js");
-/* harmony import */ var _bpl_tools_Advanced_generateCSS__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../../../bpl-tools/Advanced/generateCSS */ "../bpl-tools/Advanced/generateCSS.js");
-/* harmony import */ var _Common_SmoothScroll__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../Common/SmoothScroll */ "./src/Components/Common/SmoothScroll.js");
+/* harmony import */ var _bpl_tools_Advanced_generateCSS__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../bpl-tools/Advanced/generateCSS */ "../bpl-tools/Advanced/generateCSS.js");
+/* harmony import */ var _Common_SmoothScroll__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../Common/SmoothScroll */ "./src/Components/Common/SmoothScroll.js");
+/* harmony import */ var _hooks_useHeadingDetect__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../hooks/useHeadingDetect */ "./src/Components/hooks/useHeadingDetect.js");
+/* harmony import */ var _Settings_Settings__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./Settings/Settings */ "./src/Components/Backend/Settings/Settings.js");
+/* harmony import */ var _TableContents_List__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ./TableContents/List */ "./src/Components/Backend/TableContents/List.js");
+/* harmony import */ var _TableContents_Slide__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./TableContents/Slide */ "./src/Components/Backend/TableContents/Slide.js");
+/* harmony import */ var _TableContents_TableContents__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ./TableContents/TableContents */ "./src/Components/Backend/TableContents/TableContents.js");
+/* harmony import */ var _TableContents_Timeline__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ./TableContents/Timeline */ "./src/Components/Backend/TableContents/Timeline.js");
+
 
 
 
@@ -46546,42 +46548,48 @@ const Edit = props => {
     theme,
     advanced
   } = attributes;
-  const id = `table-of-content-${clientId}`;
-  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Settings_Settings__WEBPACK_IMPORTED_MODULE_2__["default"], {
+  const {
+    headingContent,
+    headingTags
+  } = (0,_hooks_useHeadingDetect__WEBPACK_IMPORTED_MODULE_4__.useHeadingDetect)();
+  const id = `block-${clientId}`;
+  return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Settings_Settings__WEBPACK_IMPORTED_MODULE_5__["default"], {
     attributes,
     setAttributes
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    ...(0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.useBlockProps)(),
-    id: id
+    ...(0,_wordpress_block_editor__WEBPACK_IMPORTED_MODULE_1__.useBlockProps)()
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("style", {
     dangerouslySetInnerHTML: {
       __html: `
-            ${(0,_bpl_tools_Advanced_generateCSS__WEBPACK_IMPORTED_MODULE_7__.generateCSS)(id, advanced, true)}
+            ${(0,_bpl_tools_Advanced_generateCSS__WEBPACK_IMPORTED_MODULE_2__.generateCSS)(id, advanced, true)}
           `
     }
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_SmoothScroll__WEBPACK_IMPORTED_MODULE_8__["default"], null), (() => {
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_SmoothScroll__WEBPACK_IMPORTED_MODULE_3__["default"], null), (() => {
     switch (theme) {
       case "slide":
-        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_TableContents_Slide__WEBPACK_IMPORTED_MODULE_3__["default"], {
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_TableContents_Slide__WEBPACK_IMPORTED_MODULE_7__["default"], {
           attributes: attributes,
           setAttributes: setAttributes,
-          id: id
+          id: id,
+          key: headingContent + headingTags
         });
       case "timeline":
-        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_TableContents_Timeline__WEBPACK_IMPORTED_MODULE_4__["default"], {
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_TableContents_Timeline__WEBPACK_IMPORTED_MODULE_9__["default"], {
           attributes: attributes,
           setAttributes: setAttributes,
-          id: id
+          id: id,
+          key: headingContent + headingTags
         });
       case "list":
-        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_TableContents_List__WEBPACK_IMPORTED_MODULE_5__["default"], {
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_TableContents_List__WEBPACK_IMPORTED_MODULE_6__["default"], {
           attributes: attributes,
           setAttributes: setAttributes,
-          id: id
+          id: id,
+          key: headingContent + headingTags
         });
       default:
-        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_TableContents_TableContents__WEBPACK_IMPORTED_MODULE_6__["default"], {
-          key: minimize.toggle,
+        return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_TableContents_TableContents__WEBPACK_IMPORTED_MODULE_8__["default"], {
+          key: minimize.toggle + headingContent + headingTags,
           setAttributes: setAttributes,
           attributes: attributes,
           id: id
@@ -47644,7 +47652,7 @@ const TableContentSettings = ({
     className: "mt20"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_3__.Label, {
     className: ""
-  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("HTML Tag", "table-of-content-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
+  }, (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_2__.__)("Title Tag", "table-of-content-block")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.SelectControl, {
     value: title.tag,
     onChange: value => setAttributes({
       title: {
@@ -47778,14 +47786,17 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/components */ "@wordpress/components");
 /* harmony import */ var _wordpress_components__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__);
-/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
-/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_2__);
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
-/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__);
-/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
-/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
-/* harmony import */ var _Panel_RangeUnitControl_RangeUnitControl__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../Panel/RangeUnitControl/RangeUnitControl */ "./src/Components/Backend/Panel/RangeUnitControl/RangeUnitControl.js");
-/* harmony import */ var _Panel_Tab_Tab__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../Panel/Tab/Tab */ "./src/Components/Backend/Panel/Tab/Tab.js");
+/* harmony import */ var _wordpress_compose__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @wordpress/compose */ "@wordpress/compose");
+/* harmony import */ var _wordpress_compose__WEBPACK_IMPORTED_MODULE_2___default = /*#__PURE__*/__webpack_require__.n(_wordpress_compose__WEBPACK_IMPORTED_MODULE_2__);
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_3___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_3__);
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @wordpress/i18n */ "@wordpress/i18n");
+/* harmony import */ var _wordpress_i18n__WEBPACK_IMPORTED_MODULE_4___default = /*#__PURE__*/__webpack_require__.n(_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__);
+/* harmony import */ var _bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ../../../../../../bpl-tools/Components */ "../bpl-tools/Components/index.js");
+/* harmony import */ var _bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! ../../../../../../bpl-tools/utils/functions */ "../bpl-tools/utils/functions.js");
+/* harmony import */ var _Panel_RangeUnitControl_RangeUnitControl__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ../../Panel/RangeUnitControl/RangeUnitControl */ "./src/Components/Backend/Panel/RangeUnitControl/RangeUnitControl.js");
+/* harmony import */ var _Panel_Tab_Tab__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! ../../Panel/Tab/Tab */ "./src/Components/Backend/Panel/Tab/Tab.js");
+
 
 
 
@@ -47807,10 +47818,10 @@ const DefaultHeaderStyle = ({
   } = attributes;
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
     className: "bPlPanelBody",
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Header", "table-of-content-block"),
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Header", "table-of-content-block"),
     initialOpen: true
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Background Color", "table-of-content-block"),
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Background Color", "table-of-content-block"),
     value: header.bgColor,
     colors: [{
       name: "red",
@@ -47823,10 +47834,10 @@ const DefaultHeaderStyle = ({
       color: "#00f"
     }],
     onChange: value => setAttributes({
-      header: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(header, value, "bgColor")
+      header: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(header, value, "bgColor")
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Text Color", "table-of-content-block"),
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Text Color", "table-of-content-block"),
     value: header.txtColor,
     colors: [{
       name: "red",
@@ -47839,10 +47850,10 @@ const DefaultHeaderStyle = ({
       color: "#00f"
     }],
     onChange: value => setAttributes({
-      header: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(header, value, "txtColor")
+      header: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(header, value, "txtColor")
     })
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Icon Color", "table-of-content-block"),
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Icon Color", "table-of-content-block"),
     value: header.iconColor,
     colors: [{
       name: "red",
@@ -47855,19 +47866,19 @@ const DefaultHeaderStyle = ({
       color: "#00f"
     }],
     onChange: value => setAttributes({
-      header: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(header, value, "iconColor")
+      header: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(header, value, "iconColor")
     })
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Separator Width", "table-of-content-block"),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Separator Width", "table-of-content-block"),
     value: header.separatorWidth,
     onChange: value => setAttributes({
-      header: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(header, value, "separatorWidth")
+      header: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(header, value, "separatorWidth")
     }),
     min: 0,
     max: 100,
     step: 1
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Separator Color", "table-of-content-block"),
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Separator Color", "table-of-content-block"),
     value: header.separatorColor,
     defaults: "#ccc",
     colors: [{
@@ -47881,24 +47892,25 @@ const DefaultHeaderStyle = ({
       color: "#00f"
     }],
     onChange: value => setAttributes({
-      header: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(header, value, "separatorColor")
+      header: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(header, value, "separatorColor")
     })
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
-    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("List Item", "table-of-content-block"),
+    className: "bPlPanelBody",
+    title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("List Item", "table-of-content-block"),
     initialOpen: false
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     style: {
       marginTop: "10px"
     },
     className: "panelPosition"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Device, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.Device, {
     className: "devicePosition",
     style: {
       left: "60px",
       top: "0px"
     }
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.BoxControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Padding", "table-of-content-block"),
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.BoxControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Padding", "table-of-content-block"),
     values: boxList.padding[device],
     resetValues: {
       top: "0px",
@@ -47907,29 +47919,29 @@ const DefaultHeaderStyle = ({
       bottom: "0px"
     },
     onChange: value => setAttributes({
-      boxList: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(boxList, value, "padding", device)
+      boxList: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(boxList, value, "padding", device)
     })
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     style: {
       marginTop: "10px"
     },
     className: "panelPosition"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Device, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.Device, {
     className: "devicePosition",
     style: {
       left: "80px",
       top: "0px"
     }
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.RangeControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Max Height", "table-of-content-block"),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Max Height", "table-of-content-block"),
     value: boxList.maxHeight[device],
     onChange: value => setAttributes({
-      boxList: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(boxList, value, "maxHeight", device)
+      boxList: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(boxList, value, "maxHeight", device)
     }),
     min: 0,
     max: 1000,
     step: 1
-  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Panel_Tab_Tab__WEBPACK_IMPORTED_MODULE_7__.Tab, {
+  })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Panel_Tab_Tab__WEBPACK_IMPORTED_MODULE_8__.Tab, {
     options: [{
       label: "Normal",
       value: "normal"
@@ -47944,8 +47956,8 @@ const DefaultHeaderStyle = ({
         txtStyle: val
       }
     })
-  }), boxList.txtStyle === "normal" ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Text Color", "table-of-content-block"),
+  }), boxList.txtStyle === "normal" ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Text Color", "table-of-content-block"),
     value: boxList.nTxtColor,
     colors: [{
       name: "red",
@@ -47968,7 +47980,7 @@ const DefaultHeaderStyle = ({
       marginTop: "10px"
     }
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ToggleControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Underline", "table-of-content-block"),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Underline", "table-of-content-block"),
     checked: boxList.nTxtDecoration,
     onChange: value => setAttributes({
       boxList: {
@@ -47976,8 +47988,8 @@ const DefaultHeaderStyle = ({
         nTxtDecoration: value
       }
     })
-  }))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Text Color", "table-of-content-block"),
+  }))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Text Color", "table-of-content-block"),
     value: boxList.hTxtColor,
     colors: [{
       name: "red",
@@ -48000,7 +48012,7 @@ const DefaultHeaderStyle = ({
       marginTop: "10px"
     }
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.ToggleControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Underline", "table-of-content-block"),
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Underline", "table-of-content-block"),
     checked: boxList.hTxtDecoration,
     onChange: value => setAttributes({
       boxList: {
@@ -48014,8 +48026,8 @@ const DefaultHeaderStyle = ({
       margin: "15px 0",
       paddingTop: "10px"
     }
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, "Marker")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.ColorControl, {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Color", "table-of-content-block"),
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("strong", null, "Marker")), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.ColorControl, {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Color", "table-of-content-block"),
     value: markup.color,
     colors: [{
       name: "red",
@@ -48028,7 +48040,7 @@ const DefaultHeaderStyle = ({
       color: "#00f"
     }],
     onChange: value => setAttributes({
-      markup: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(markup, value, "color")
+      markup: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(markup, value, "color")
     })
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     style: {
@@ -48039,24 +48051,27 @@ const DefaultHeaderStyle = ({
       marginTop: "10px"
     },
     className: "panelPosition"
-  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_4__.Device, {
+  }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_bpl_tools_Components__WEBPACK_IMPORTED_MODULE_5__.Device, {
     className: "devicePosition"
-  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Panel_RangeUnitControl_RangeUnitControl__WEBPACK_IMPORTED_MODULE_6__["default"], {
-    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_3__.__)("Size", "table-of-content-block"),
+  }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Panel_RangeUnitControl_RangeUnitControl__WEBPACK_IMPORTED_MODULE_7__["default"], {
+    label: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_4__.__)("Size", "table-of-content-block"),
     value: markup.markupSize[device],
     min: 0,
     step: 1,
     max: markup.markupSize[device].includes("px") ? 50 : 100,
     onChange: value => setAttributes({
-      markup: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_5__.updateData)(markup, value, "markupSize", device)
+      markup: (0,_bpl_tools_utils_functions__WEBPACK_IMPORTED_MODULE_6__.updateData)(markup, value, "markupSize", device)
     })
   })))));
 };
-/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_2__.withSelect)(select => {
+/* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = ((0,_wordpress_compose__WEBPACK_IMPORTED_MODULE_2__.compose)((0,_wordpress_data__WEBPACK_IMPORTED_MODULE_3__.withSelect)(select => {
+  const {
+    getDeviceType
+  } = select('core/editor');
   return {
-    device: select("core/edit-post").__experimentalGetPreviewDeviceType()?.toLowerCase()
+    device: getDeviceType()?.toLowerCase()
   };
-})(DefaultHeaderStyle));
+}))(DefaultHeaderStyle));
 
 /***/ }),
 
@@ -48711,6 +48726,7 @@ const Style = ({
     sticky
   } = attributes;
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, sticky.toggle && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.PanelBody, {
+    className: "bPlPanelBody",
     title: (0,_wordpress_i18n__WEBPACK_IMPORTED_MODULE_7__.__)("Container", "table-fo-content-block")
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_wordpress_components__WEBPACK_IMPORTED_MODULE_1__.__experimentalUnitControl, {
     value: sticky.width[device],
@@ -49110,20 +49126,20 @@ const List = ({
     attributes: attributes,
     id: id
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: `list-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`
+    className: `tbcn-list-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     className: "list-title"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Panel_DynamicTag_DynamicTag__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    className: "list-title-heading",
+    className: "tbcn-list-title-heading",
     style: {
       color: slideTitle.titleColor
     },
     tagName: title.tag,
     value: title.text
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, content?.length > 0 ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "list-items"
-  }, Array.from(content).map((headingElement, idx) => headingElement.className !== "list-title-heading" && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
-    className: "list-item",
+    className: "tbcn-list-items"
+  }, Array.from(content).map((headingElement, idx) => headingElement.className !== "tbcn-list-title-heading" && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
+    className: "tbcn-list-item",
     key: idx
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
     onClick: () => setContentsAttr(idx),
@@ -49168,8 +49184,7 @@ const Slide = ({
     title,
     slideTitle,
     tagName,
-    sticky,
-    headings
+    sticky
   } = attributes;
   const [contentsAttr, setContentsAttr] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)();
   const {
@@ -49253,13 +49268,12 @@ const TableContents = ({
     tagName,
     minimize,
     markup,
-    sticky,
-    headings
+    sticky
   } = attributes;
   const {
     content,
     savedElements
-  } = (0,_hooks_useHeadingElements__WEBPACK_IMPORTED_MODULE_4__["default"])(tagName, title.tag, title.text, '.accordion-title', 'content-table-title');
+  } = (0,_hooks_useHeadingElements__WEBPACK_IMPORTED_MODULE_4__["default"])(tagName, title.tag, title.text, '.tbcn-accordion-title', 'tbcn-content-table-title');
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (savedElements) {
       setAttributes({
@@ -49284,18 +49298,18 @@ const TableContents = ({
 
     // Cleanup listener on unmount
     return () => titleRef.current?.removeEventListener("click", handleClick);
-  }, [boxList.maxHeight, title.tag, tagName, markup.view, minimize.toggle]);
+  }, [JSON.stringify(boxList), boxList.maxHeight, title.tag, tagName, markup.view, minimize.toggle]);
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_Styles_Style__WEBPACK_IMPORTED_MODULE_2__["default"], {
     attributes: attributes,
     id: id
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     ref: accordion,
-    className: `accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `
+    className: `tbcn-accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     ref: titleRef,
-    className: "accordion-title"
+    className: "tbcn-accordion-title"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Panel_DynamicTag_DynamicTag__WEBPACK_IMPORTED_MODULE_3__["default"], {
-    className: "content-table-title",
+    className: "tbcn-content-table-title",
     style: {
       margin: "0",
       color: header.txtColor
@@ -49314,11 +49328,11 @@ const TableContents = ({
     className: minimize.expandIcon
   }))), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     ref: accordionPanel,
-    className: "panel"
+    className: "tbcn-panel"
   }, content?.length > 1 ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("ol", {
-    className: "panel-table-container-order-list"
-  }, Array.from(content).map((headingElement, idx) => headingElement.className !== "content-table-title" && headingElement.textContent.length > 1 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", {
-    className: "panel-table-list-items",
+    className: "tbcn-panel-table-container-order-list"
+  }, Array.from(content).map((headingElement, idx) => headingElement.className !== "tbcn-content-table-title" && headingElement.textContent.length > 1 && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", {
+    className: "tbcn-panel-table-list-items",
     onClick: () => setContentsAttr(idx),
     key: idx
   }, markup.view !== "decimal" && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("span", null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("i", {
@@ -49327,7 +49341,7 @@ const TableContents = ({
     },
     className: `${markup.icon}`
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
-    className: `table-content-anchor-list ${idx === contentsAttr ? "item-active" : ""}`,
+    className: `tbcn-table-content-anchor-list ${idx === contentsAttr ? "item-active" : ""}`,
     href: `#bppb-heading-anchor-${idx}`
   }, headingElement.textContent))))) : (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Common_NoHeading_NoHeading__WEBPACK_IMPORTED_MODULE_1__["default"], null))));
 };
@@ -49375,7 +49389,7 @@ const Timeline = ({
   const {
     content,
     savedElements
-  } = (0,_hooks_useHeadingElements__WEBPACK_IMPORTED_MODULE_3__["default"])(tagName, title.tag, title.text, ".timeline-title-container", "timeline-title");
+  } = (0,_hooks_useHeadingElements__WEBPACK_IMPORTED_MODULE_3__["default"])(tagName, title.tag, title.text, ".tbcn-timeline-title-container", "tbcn-timeline-title");
   (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
     if (savedElements) {
       setAttributes({
@@ -49387,20 +49401,20 @@ const Timeline = ({
     attributes: attributes,
     id: id
   }), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: `timeline-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`
+    className: `tbcn-timeline-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
-    className: "timeline-title-container"
+    className: "tbcn-timeline-title-container"
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(_Panel_DynamicTag_DynamicTag__WEBPACK_IMPORTED_MODULE_4__["default"], {
-    className: "timeline-title",
+    className: "tbcn-timeline-title",
     style: {
       color: slideTitle.titleColor
     },
     tagName: title.tag,
     value: title.text
   })), (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, content?.length > 0 ? (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("ul", {
-    className: "timeline-list-items"
-  }, Array.from(content).map((headingElement, idx) => headingElement.className !== "timeline-title" && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", {
-    className: "timeline-list",
+    className: "tbcn-timeline-list-items"
+  }, Array.from(content).map((headingElement, idx) => headingElement.className !== "tbcn-timeline-title" && (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("li", {
+    className: "tbcn-timeline-list",
     key: idx
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("a", {
     onClick: () => setContentsAttr(idx),
@@ -49430,7 +49444,7 @@ __webpack_require__.r(__webpack_exports__);
 const NoHeading = () => {
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("div", {
     style: {
-      padding: '14px 0px'
+      padding: '14px'
     }
   }, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("p", {
     style: {
@@ -49492,62 +49506,46 @@ const ListStyle = ({
     boxList
   } = attributes;
   const blockWrapper = `#${id}`;
-  const listBlWrapper = `${blockWrapper} .list-container`;
-  const titleWrapper = `${listBlWrapper} .list-title`;
-  const title = `${titleWrapper} .list-title-heading`;
-  const listItems = `${listBlWrapper} .list-items`;
-  const list = `${listItems} .list-item`;
+  const listBlWrapper = `${blockWrapper} .tbcn-list-container`;
+  const titleWrapper = `${listBlWrapper} .tbcn-list-title`;
+  const title = `${titleWrapper} .tbcn-list-title-heading`;
+  const listItems = `${listBlWrapper} .tbcn-list-items`;
+  const list = `${listItems} .tbcn-list-item`;
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("style", null, `
 ${title}{
-padding-top:${slideTitle.space.desktop};
-padding-bottom:${slideTitle.spaceBottom.desktop};
-margin:0px;
+  padding-top:${slideTitle.space.desktop};
+  padding-bottom:${slideTitle.spaceBottom.desktop};
 }
 ${list}{
-margin-left: 10px;
-margin-bottom:${slideList.space.desktop};
-position: relative;
+  margin-bottom:${slideList.space.desktop};
 }
-
-
 ${list}>a::before{
-content: "";
-left: 0;
-top: 50%;
-transform: translateY(-50%);
-height:20px;
-width:3px;
-background-color:${boxList.nBarColor ? boxList.nBarColor : "#ccc"} !important;
-position: absolute;
-transition: background .3s ease-in-out;
+  background-color:${boxList.nBarColor ? boxList.nBarColor : "#ccc"} !important;
 }
 ${list} a.item-active::before{
-background-color:${boxList.hBarColor} !important;
+  background-color:${boxList.hBarColor} !important;
 }
 ${list}>a:hover::before{
-background: ${boxList.hBarColor} !important;
+  background: ${boxList.hBarColor} !important;
 }
 ${list}>a{
-color:${boxList.nTxtColor};
-padding-left: 30px;
-transition: all .3s ease-in-out;
-text-decoration:none;
-font-size:${slideList.fontSize.desktop}
+  color:${boxList.nTxtColor};
+  font-size:${slideList.fontSize.desktop}
 }
 ${list}>a:hover {
-color: ${boxList.hTxtColor} !important;
+  color: ${boxList.hTxtColor} !important;
 }
 ${list} a.item-active{
-color: ${boxList.hTxtColor} !important;
+  color: ${boxList.hTxtColor} !important;
 }
 ${listBlWrapper}.sticky {
-${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.isValidCSS)("width", sticky.width.desktop)}
-z-index: ${sticky.zIndex.desktop} !important;
-position:fixed;
+  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.isValidCSS)("width", sticky.width.desktop)}
+  z-index: ${sticky.zIndex.desktop} !important;
+  position:fixed;
 }
 
 ${["left", "right"].map(val => `${listBlWrapper}.sticky.${val}{
-${val}:${sticky[val].desktop};
+  ${val}:${sticky[val].desktop};
 }`).join("")}
 
 ${["top", "bottom"].map(val => `${listBlWrapper}.sticky.${val}{
@@ -49557,19 +49555,19 @@ ${sticky.verticalAlign === "center" ? `${listBlWrapper}.sticky.center{top:50%;  
 
 @media screen and (min-width: 1024px) {
 ${title}{
-padding-top:${slideTitle.space.desktop};
-padding-bottom:${slideTitle.spaceBottom.desktop}
+  padding-top:${slideTitle.space.desktop};
+  padding-bottom:${slideTitle.spaceBottom.desktop}
 }
 ${list}{
-margin-bottom:${slideList.space.desktop};
+  margin-bottom:${slideList.space.desktop};
 }
 ${list}>a{
-font-size:${slideList.fontSize.desktop}
+  font-size:${slideList.fontSize.desktop}
 }
 
 ${listBlWrapper}.sticky {
-z-index: ${sticky.zIndex.desktop} !important;
-position:${sticky?.device.includes("Desktop") ? "fixed" : "initial"};
+  z-index: ${sticky.zIndex.desktop} !important;
+  position:${sticky?.device.includes("Desktop") ? "fixed" : "initial"};
 }
 
 ${["left", "right"].map(val => `${listBlWrapper}.sticky.${val}{
@@ -49586,19 +49584,19 @@ ${sticky.verticalAlign === "center" ? `${listBlWrapper}.sticky.center{top:50%;  
 @media only screen and (min-width:641px) and (max-width: 1024px) {
 
 ${title}{
-padding-top:${slideTitle.space.tablet};
-padding-bottom:${slideTitle.spaceBottom.tablet}
+  padding-top:${slideTitle.space.tablet};
+  padding-bottom:${slideTitle.spaceBottom.tablet}
 }
 ${list}{
-margin-bottom:${slideList.space.tablet};
+  margin-bottom:${slideList.space.tablet};
 }
 ${list}>a{
-font-size:${slideList.fontSize.tablet}
+  font-size:${slideList.fontSize.tablet}
 }
 ${listBlWrapper}.sticky {
-${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.isValidCSS)("width", sticky.width.tablet)}
-z-index: ${sticky.zIndex.tablet} !important;
-position:${sticky?.device.includes("Tablet") ? "fixed" : "initial"};
+  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.isValidCSS)("width", sticky.width.tablet)}
+  z-index: ${sticky.zIndex.tablet} !important;
+  position:${sticky?.device.includes("Tablet") ? "fixed" : "initial"};
 }
 ${["left", "right"].map(val => `${listBlWrapper}.sticky.${val}{
 ${val}:${sticky[val].tablet};
@@ -49612,19 +49610,19 @@ ${sticky.verticalAlign === "center" ? `${listBlWrapper}.sticky.center{top:50%;  
 }
 @media only screen and (max-width: 640px) {
 ${title}{
-padding-top:${slideTitle.space.mobile};
-padding-bottom:${slideTitle.spaceBottom.mobile};
+  padding-top:${slideTitle.space.mobile};
+  padding-bottom:${slideTitle.spaceBottom.mobile};
 }
 ${list}{
-margin-bottom:${slideList.space.mobile};
+  margin-bottom:${slideList.space.mobile};
 }
 ${list}>a{
-font-size:${slideList.fontSize.mobile}
+  font-size:${slideList.fontSize.mobile}
 }
 ${listBlWrapper}.sticky {
-${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.isValidCSS)("width", sticky.width.mobile)}
-z-index: ${sticky.zIndex.mobile} !important;
-position:${sticky?.device.includes("Mobile") ? "fixed" : "initial"};
+  ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.isValidCSS)("width", sticky.width.mobile)}
+  z-index: ${sticky.zIndex.mobile} !important;
+  position:${sticky?.device.includes("Mobile") ? "fixed" : "initial"};
 }
 
 ${["left", "right"].map(val => `${listBlWrapper}.sticky.${val}{
@@ -49829,14 +49827,14 @@ const Style = ({
     sticky
   } = attributes;
   const blockWrapper = `#${id}`;
-  const accordion = `${blockWrapper} .accordion`;
-  const titleWrapper = `${accordion} .accordion-title`;
+  const accordion = `${blockWrapper} .tbcn-accordion`;
+  const titleWrapper = `${accordion} .tbcn-accordion-title`;
   // eslint-disable-next-line no-unused-vars
-  const title = `${titleWrapper} .content-table-title`;
-  const panelWrapper = `${accordion} .panel`;
-  const panelLists = `${panelWrapper} .panel-table-container-order-list`;
-  const panelItem = `${panelLists} .panel-table-list-items`;
-  const listSl = `${blockWrapper} ol>li>a.table-content-anchor-list`;
+  const title = `${titleWrapper} .tbcn-content-table-title`;
+  const panelWrapper = `${accordion} .tbcn-panel`;
+  const panelLists = `${panelWrapper} .tbcn-panel-table-container-order-list`;
+  const panelItem = `${panelLists} .tbcn-panel-table-list-items`;
+  const listSl = `${blockWrapper} ol>li>a.tbcn-table-content-anchor-list`;
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("style", null, `
         ${listSl}:hover{
           color:${boxList.hTxtColor} !important; 
@@ -49845,12 +49843,11 @@ const Style = ({
         ${listSl}{
           color:${boxList.nTxtColor} !important;
           text-decoration:${boxList.nTxtDecoration ? "underline" : "none"};
-          margin-left:5px;
+
         }
         ${accordion}.sticky {
         ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.isValidCSS)("width", sticky.width.desktop)}
           z-index: ${sticky.zIndex.desktop} !important;
-
           position:fixed;
         }
         ${["left", "right"].map(val => `${accordion}.sticky.${val}{
@@ -49897,7 +49894,7 @@ const Style = ({
         
         
       }
-      a.table-content-anchor-list.item-active{
+      ${listSl}.item-active{
         color:${boxList.hTxtColor} !important;
       }
       ${panelItem}{
@@ -49907,11 +49904,7 @@ const Style = ({
       }
       ${panelLists}{
         padding-left:${boxList.padding.desktop?.left};
-        padding-top:10px;
       }
-      ${panelItem}::marker{
-          font-size: 40px;
-        }
       @media screen and (min-width: 1024px) {
         ${accordion}.sticky {
           z-index: ${sticky.zIndex.desktop} !important;
@@ -50098,17 +50091,13 @@ const TimelineStyle = ({
     boxList
   } = attributes;
   const blockSl = `#${id}`;
-  const timelineSl = `${blockSl} .timeline-container`;
-  const titleContainer = `${timelineSl} .timeline-title-container`;
-  const timelineTitle = `${titleContainer} .timeline-title`;
-  const timelineItems = `${timelineSl} .timeline-list-items`;
-  const timelineItem = `${timelineItems} .timeline-list`;
+  const timelineSl = `${blockSl} .tbcn-timeline-container`;
+  const titleContainer = `${timelineSl} .tbcn-timeline-title-container`;
+  const timelineTitle = `${titleContainer} .tbcn-timeline-title`;
+  const timelineItems = `${timelineSl} .tbcn-timeline-list-items`;
+  const timelineItem = `${timelineItems} .tbcn-timeline-list`;
   return (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)(react__WEBPACK_IMPORTED_MODULE_0__.Fragment, null, (0,react__WEBPACK_IMPORTED_MODULE_0__.createElement)("style", null, `
 ${timelineItems} {
-  height: 90%;
-  list-style: none;
-  position: relative;
-  margin-left: 10px;
   border-left: 2px dashed ${boxList.treeColor};
 }
 ${timelineTitle} {
@@ -50131,25 +50120,16 @@ ${timelineItem}>a.item-active::before{
   background-color:${boxList.hTxtColor}
 }
 ${timelineItem}>a::before {
-  position: absolute;
-  left: 0;
-  transform: translateX(-50%);
   width: ${boxList.dotSize}px;
   height: ${boxList.dotSize}px;
-  border: 6px solid #e7e7e7;
-  background-color: #b1b0b0;
-  border-radius: 50%;
   -webkit-box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getMultiShadowCSS)(boxList.dotShadow)};
   box-shadow: ${(0,_bpl_tools_utils_getCSS__WEBPACK_IMPORTED_MODULE_1__.getMultiShadowCSS)(boxList.dotShadow)};
-  content: "";
-  transition: background .3s ease-in-out;
 }
 ${timelineItem}>a{
   color:${boxList.nTxtColor} !important;
 }
 ${timelineItem}>a:hover {
   color:${boxList.hTxtColor} !important;
-  transition: color .2s ease-in-out;
 }
 
 ${timelineItem}>a:hover::before {
@@ -50252,6 +50232,75 @@ ${val}:${sticky[val].mobile};
 `));
 };
 /* harmony default export */ const __WEBPACK_DEFAULT_EXPORT__ = (TimelineStyle);
+
+/***/ }),
+
+/***/ "./src/Components/hooks/useHeadingDetect.js":
+/*!**************************************************!*\
+  !*** ./src/Components/hooks/useHeadingDetect.js ***!
+  \**************************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   useHeadingDetect: () => (/* binding */ useHeadingDetect)
+/* harmony export */ });
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! react */ "react");
+/* harmony import */ var react__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(react__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! @wordpress/data */ "@wordpress/data");
+/* harmony import */ var _wordpress_data__WEBPACK_IMPORTED_MODULE_1___default = /*#__PURE__*/__webpack_require__.n(_wordpress_data__WEBPACK_IMPORTED_MODULE_1__);
+// import { useState, useEffect } from "react";
+// import {useSelect} from "@wordpress/data";
+
+// export const useHeadingDetect = () => {
+//   const [headingContent, setHeadingContent] = useState(null);
+
+//   const selectedBlock = useSelect((select) => {
+//     return select('core/block-editor').getSelectedBlock();
+//   }, []);
+//   useEffect(() => {
+//     if (selectedBlock && selectedBlock.name === 'core/heading') {
+//       const headingText = selectedBlock.attributes.content;
+//       setHeadingContent(headingText.text);
+//     }
+//   }, [selectedBlock]);
+
+//   return {headingContent};
+// };
+
+
+
+const useHeadingDetect = () => {
+  const [headingContent, setHeadingContent] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)(null);
+  const [headingTags, setHeadingTags] = (0,react__WEBPACK_IMPORTED_MODULE_0__.useState)([]);
+  const previousBlocks = (0,react__WEBPACK_IMPORTED_MODULE_0__.useRef)([]);
+  const blocks = (0,_wordpress_data__WEBPACK_IMPORTED_MODULE_1__.useSelect)(select => {
+    return select('core/block-editor').getBlocks();
+  }, []);
+  (0,react__WEBPACK_IMPORTED_MODULE_0__.useEffect)(() => {
+    const currentBlocks = blocks;
+    const prevBlocks = previousBlocks.current;
+    const currentHeadingBlocks = currentBlocks.filter(block => block.name === 'core/heading');
+    const previousHeadingBlocks = prevBlocks.filter(block => block.name === 'core/heading');
+    currentHeadingBlocks.forEach(currentBlock => {
+      const previousBlock = previousHeadingBlocks.find(block => block.clientId === currentBlock.clientId);
+      if (previousBlock && previousBlock.attributes.content !== currentBlock.attributes.content) {
+        setHeadingContent(currentBlock.attributes.content);
+      }
+    });
+    const newHeadingTags = currentHeadingBlocks.map(block => ({
+      level: block.attributes.level,
+      content: block.attributes.content
+    }));
+    setHeadingTags(newHeadingTags);
+    previousBlocks.current = currentBlocks;
+  }, [blocks]);
+  return {
+    headingContent,
+    headingTags
+  };
+};
 
 /***/ }),
 
@@ -52782,7 +52831,7 @@ module.exports = /*#__PURE__*/JSON.parse('[{"terms":["Digit Zero","nada","none",
 /***/ ((module) => {
 
 "use strict";
-module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"b-blocks/table-of-content","version":"1.0.0","title":"Table of Content","category":"widgets","description":"The Table of Contents block automatically generates a table of contents for your WordPress post or page.","keywords":["table","content","table of contents"],"textdomain":"b-blocks","attributes":{"align":{"type":"string","default":""},"rendered":{"type":"boolean","default":true},"header":{"type":"object","default":{"bgColor":"","textColor":"#444","iconColor":"#000","separatorWidth":1,"separatorColor":"#ccc"}},"headings":{"type":"array","default":[]},"boxList":{"type":"object","default":{"txtStyle":"normal","nTxtColor":"#2e2e2e","nBarColor":"#b0aeb1","hTxtColor":"#ec1e75","hBarColor":"#ec1e75","nTxtDecoration":false,"hTxtDecoration":false,"dotSize":15,"panelHeight":0,"treeColor":"blueviolet","dotShadow":[{"hOffset":"1px","vOffset":"1px","blur":"5px","spreed":"1px","color":"#b3b3b3","isInset":false}],"maxHeight":{"desktop":0,"tablet":0,"mobile":0},"padding":{"desktop":{"top":"0px","bottom":"0px","left":"20px","right":"0px"},"tablet":{"top":"0px","bottom":"0px","left":"20px","right":"0px"},"mobile":{"top":"0px","bottom":"0px","left":"20px","right":"0px"}}}},"tagName":{"type":"array","default":["h1","h2","h3"]},"title":{"type":"object","default":{"text":"Table of Contents","tag":"h3"}},"markup":{"type":"object","default":{"view":"decimal","icon":"fa-solid fa-circle","color":"#000","markupSize":{"desktop":"16px","tablet":"16px","mobile":"16px"}}},"minimize":{"type":"object","default":{"toggle":true,"expandIcon":"fa-solid fa-chevron-down","collapseIcon":"fa-solid fa-chevron-up"}},"theme":{"type":"string","default":"default"},"sticky":{"type":"object","default":{"toggle":false,"device":["Desktop"],"width":{"desktop":"617px","tablet":"90%","mobile":"100%"},"horizonAlign":"left","verticalAlign":"top","right":{"desktop":"0px","tablet":"0px","mobile":"0px"},"left":{"desktop":"0px","tablet":"0px","mobile":"0px"},"top":{"desktop":"0px","tablet":"0px","mobile":"0px"},"bottom":{"desktop":"0px","tablet":"0px","mobile":"0px"},"zIndex":{"desktop":100,"tablet":100,"mobile":100}}},"slideTitle":{"type":"object","default":{"titleColor":"#2e2e2e","slideBarColor":"#abababbf","spaceDevice":"desktop","space":{"desktop":"15px","tablet":"15px","mobile":"15px"},"spaceBottomDevice":"desktop","spaceBottom":{"desktop":"15px","tablet":"15px","mobile":"15px"},"spaceBottomUnit":{"desktop":"px","tablet":"px","mobile":"px"}}},"slideList":{"type":"object","default":{"spaceDevice":"desktop","space":{"desktop":"15px","tablet":"15px","mobile":"15px"},"fontSize":{"desktop":"16px","tablet":"16px","mobile":"16px"},"fontUnit":{"desktop":"px","tablet":"px","mobile":"px"}}},"advanced":{"type":"object","default":{"dimension":{"padding":{"desktop":{"top":"0px","right":"0px","bottom":"0px","left":"0px"},"tablet":{"top":"0px","right":"0px","bottom":"0px","left":"0px"},"mobile":{"top":"0px","right":"0px","bottom":"0px","left":"0px"}}},"borderShadow":{"normal":{"radius":{"top":"0px","right":"0px","bottom":"0px","left":"0px"},"shadow":[{"hOffset":"0px","vOffset":"0px","blur":"0px","spreed":"0px","color":"#7090b0","isInset":false}]}},"background":{"normal":{"type":"color","color":"#fff","gradient":{"type":"radial","radialType":"ellipse","colors":[{"color":"rgba(58, 66, 222, 1)","position":"0"},{"color":"rgba(176, 195, 235, 1)","position":"80"}],"centerPositions":{"x":50,"y":50},"angel":90},"img":{"url":"","desktop":{"position":"center center","xPosition":0,"yPosition":0,"attachment":"","repeat":"no-repeat","size":"","customSize":"0px"},"tablet":{"position":"center center","xPosition":0,"yPosition":0,"attachment":"","repeat":"no-repeat","size":"","customSize":"0px"},"mobile":{"position":"center center","xPosition":0,"yPosition":0,"attachment":"","repeat":"no-repeat","size":"","customSize":"0px"}},"video":{"url":"","loop":false},"transition":0.3}}}}},"supports":{"align":["wide","full"],"html":false},"example":{"attributes":{}},"editorScript":"file:./index.js","editorStyle":["file:./index.css","tbcn-fontawesome"],"style":["file:./view.css","tbcn-fontawesome"],"render":"file:./render.php","viewScript":["file:./view.js","react","react-dom"]}');
+module.exports = /*#__PURE__*/JSON.parse('{"$schema":"https://schemas.wp.org/trunk/block.json","apiVersion":3,"name":"table-of-content-block/table-of-content","version":"1.0.0","title":"Table of Content Block","category":"widgets","description":"The Table of Contents block automatically generates a table of contents for your WordPress post or page.","keywords":["table","content","table of contents"],"textdomain":"table-of-content-block","attributes":{"align":{"type":"string","default":""},"rendered":{"type":"boolean","default":true},"header":{"type":"object","default":{"bgColor":"","textColor":"#444","iconColor":"#000","separatorWidth":1,"separatorColor":"#ccc"}},"headings":{"type":"array","default":[]},"boxList":{"type":"object","default":{"txtStyle":"normal","nTxtColor":"#2e2e2e","nBarColor":"#b0aeb1","hTxtColor":"#ec1e75","hBarColor":"#ec1e75","nTxtDecoration":false,"hTxtDecoration":false,"dotSize":15,"panelHeight":0,"treeColor":"blueviolet","dotShadow":[{"hOffset":"1px","vOffset":"1px","blur":"5px","spreed":"1px","color":"#b3b3b3","isInset":false}],"maxHeight":{"desktop":0,"tablet":0,"mobile":0},"padding":{"desktop":{"top":"0px","bottom":"0px","left":"20px","right":"0px"},"tablet":{"top":"0px","bottom":"0px","left":"20px","right":"0px"},"mobile":{"top":"0px","bottom":"0px","left":"20px","right":"0px"}}}},"tagName":{"type":"array","default":["h1","h2","h3"]},"title":{"type":"object","default":{"text":"Table of Contents","tag":"h3"}},"markup":{"type":"object","default":{"view":"decimal","icon":"fa-solid fa-circle","color":"#000","markupSize":{"desktop":"16px","tablet":"16px","mobile":"16px"}}},"minimize":{"type":"object","default":{"toggle":true,"expandIcon":"fa-solid fa-chevron-down","collapseIcon":"fa-solid fa-chevron-up"}},"theme":{"type":"string","default":"default"},"sticky":{"type":"object","default":{"toggle":false,"device":["Desktop"],"width":{"desktop":"617px","tablet":"90%","mobile":"100%"},"horizonAlign":"left","verticalAlign":"top","right":{"desktop":"0px","tablet":"0px","mobile":"0px"},"left":{"desktop":"0px","tablet":"0px","mobile":"0px"},"top":{"desktop":"0px","tablet":"0px","mobile":"0px"},"bottom":{"desktop":"0px","tablet":"0px","mobile":"0px"},"zIndex":{"desktop":100,"tablet":100,"mobile":100}}},"slideTitle":{"type":"object","default":{"titleColor":"#2e2e2e","slideBarColor":"#abababbf","spaceDevice":"desktop","space":{"desktop":"15px","tablet":"15px","mobile":"15px"},"spaceBottomDevice":"desktop","spaceBottom":{"desktop":"15px","tablet":"15px","mobile":"15px"},"spaceBottomUnit":{"desktop":"px","tablet":"px","mobile":"px"}}},"slideList":{"type":"object","default":{"spaceDevice":"desktop","space":{"desktop":"15px","tablet":"15px","mobile":"15px"},"fontSize":{"desktop":"16px","tablet":"16px","mobile":"16px"},"fontUnit":{"desktop":"px","tablet":"px","mobile":"px"}}},"advanced":{"type":"object","default":{"dimension":{"padding":{"desktop":{"top":"0px","right":"0px","bottom":"0px","left":"0px"},"tablet":{"top":"0px","right":"0px","bottom":"0px","left":"0px"},"mobile":{"top":"0px","right":"0px","bottom":"0px","left":"0px"}}},"borderShadow":{"normal":{"radius":{"top":"0px","right":"0px","bottom":"0px","left":"0px"},"shadow":[{"hOffset":"0px","vOffset":"0px","blur":"0px","spreed":"0px","color":"#7090b0","isInset":false}]}},"background":{"normal":{"type":"color","color":"#fff","gradient":{"type":"radial","radialType":"ellipse","colors":[{"color":"rgba(58, 66, 222, 1)","position":"0"},{"color":"rgba(176, 195, 235, 1)","position":"80"}],"centerPositions":{"x":50,"y":50},"angel":90},"img":{"url":"","desktop":{"position":"center center","xPosition":0,"yPosition":0,"attachment":"","repeat":"no-repeat","size":"","customSize":"0px"},"tablet":{"position":"center center","xPosition":0,"yPosition":0,"attachment":"","repeat":"no-repeat","size":"","customSize":"0px"},"mobile":{"position":"center center","xPosition":0,"yPosition":0,"attachment":"","repeat":"no-repeat","size":"","customSize":"0px"}},"video":{"url":"","loop":false},"transition":0.3}}}}},"supports":{"align":["wide","full"],"html":false},"example":{"attributes":{}},"editorScript":"file:./index.js","editorStyle":["file:./index.css","tbcnb-fontawesome"],"style":["file:./view.css","tbcnb-fontawesome"],"render":"file:./render.php","viewScript":["file:./view.js","react","react-dom"]}');
 
 /***/ })
 

@@ -21,10 +21,10 @@ const TableContentSettings = ({ attributes, setAttributes }) => {
       <Label>{__("Anchors By Tags", "table-of-content-block")}</Label>
       <SelectTokenField options={tagOptions} value={tagName} onChange={(value) => setAttributes({ tagName: value })} />
 
-      <PanelRow className="mt20">
+      {/* <PanelRow className="mt20">
         <Label className="">Theme</Label>
         <SelectControl value={theme} onChange={(value) => setAttributes({ theme: value })} options={themes} />
-      </PanelRow>
+      </PanelRow> */}
 
       {"default" === theme && (
         <>

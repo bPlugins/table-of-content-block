@@ -1,7 +1,7 @@
 import { __ } from "@wordpress/i18n";
 export const themes = [
   { label: "Default", value: "default" },
-  { label: "Slide", value: "slide" },
+  // { label: "Slide", value: "slide" },
   { label: "Timeline", value: "timeline" },
   { label: "List", value: "list" },
 ];

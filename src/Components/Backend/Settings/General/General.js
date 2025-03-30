@@ -12,7 +12,7 @@ const General = (props) => {
       <HelpPanel slug="b-blocks" docsLink="https://bplugins.com/docs/content-slider-block/guides/general" />
       <TableContentSettings attributes={attributes} setAttributes={setAttributes} />
       {theme === "default" && <DefaultSettings attributes={attributes} setAttributes={setAttributes} />}
-      <StickySettings attributes={attributes} setAttributes={setAttributes} />
+      {/* <StickySettings attributes={attributes} setAttributes={setAttributes} /> */}
     </>
   );
 };

@@ -69,9 +69,10 @@ const Style = ({ attributes, id }) => {
           align-items:center;
           gap:5px;
         }
-        ${panelItem}>span>i{
+        ${panelItem}>span>svg{
           color:${markup.color};
-          font-size:${markup.markupSize.desktop} !important;
+          fill:${markup.color};
+          height:${markup.markupSize.desktop} !important;
         }
         `
       }
@@ -79,6 +80,9 @@ const Style = ({ attributes, id }) => {
         background:${header.bgColor};
         border-bottom: ${header.separatorWidth}px solid ${header.separatorColor};
         margin-bottom:-2px;
+      }
+      ${titleWrapper}>svg{
+        fill:${header.iconColor}
       }
       ${accordion}>.panel{
         ${boxList.maxHeight.desktop > 0 ? "max-height:" + boxList.maxHeight.desktop + "px;" : ""}
@@ -152,9 +156,10 @@ const Style = ({ attributes, id }) => {
           align-items:center;
           gap:5px;
         }
-        ${panelItem}>span>i{
+        ${panelItem}>span>svg{
           color:${markup.color};
-          font-size:${markup.markupSize.desktop} !important;
+          fill:${markup.color};
+          height:${markup.markupSize.desktop} !important;
         }
         `
       }
@@ -203,6 +208,7 @@ const Style = ({ attributes, id }) => {
         }
         ${panelItem}::marker{
           color:${markup.color};
+          fill:${markup.color};
           font-size:${markup.markupSize.tablet};
         }
         `
@@ -215,9 +221,10 @@ const Style = ({ attributes, id }) => {
           align-items:center;
           gap:5px;
         }
-        ${panelItem}>span>i{
+        ${panelItem}>span>svg{
           color:${markup.color};
-          font-size:${markup.markupSize.tablet} !important;
+          fill:${markup.color};
+          height:${markup.markupSize.tablet} !important;
         }
         `
       }
@@ -278,9 +285,10 @@ const Style = ({ attributes, id }) => {
           align-items:center;
           gap:5px;
         }
-        ${panelItem}>span>i{
+        ${panelItem}>span>svg{
           color:${markup.color};
-          font-size:${markup.markupSize.mobile} !important;
+          fill:${markup.color};
+          height:${markup.markupSize.mobile} !important;
         }
         `
       }

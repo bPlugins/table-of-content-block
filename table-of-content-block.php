@@ -26,10 +26,6 @@ if( !class_exists( 'TBCNB_Table_Of_Contetn_Block' ) ){
 
 		function __construct(){
 			add_action( 'init', [ $this, 'onInit' ] );
-			add_action('enqueue_block_assets', [$this, 'onEnqueueScripts']);
-		}
-		function onEnqueueScripts(){
-			wp_enqueue_style('tbcnb-fontawesome', TBCNB_DIR_URL . './assets/css/all.min.css', [], "6.4.2");
 		}
 
 		function onInit(){

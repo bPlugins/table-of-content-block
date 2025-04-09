@@ -1,13 +1,13 @@
-import { Popover } from "@wordpress/components";
-import { useState } from "@wordpress/element";
-import { useEffect, useRef } from "react";
-
+import { useEffect, useRef,useState } from "react";
+import "./style.scss";
+import { CaretDown, IconBan } from "../../../../utils/icons";
 const IconPicker = ({ icons, label, default: defaultIcon, renderFunction, value }) => {
   const [popoverVisible, setPopoverVisible] = useState(false);
-  const iconComp = useRef();
+  const iconCompRef = useRef();
+  const btnRef = useRef(null);
   useEffect(() => {
     const handle = (e) => {
-      if (!iconComp?.current?.contains(e.target)) {
+      if (!btnRef?.current?.contains(e.target) && !iconCompRef?.current?.contains(e.target)) {
         setPopoverVisible(false);
       }
     };
@@ -17,58 +17,36 @@ const IconPicker = ({ icons, label, default: defaultIcon, renderFunction, value 
     };
   });
   return (
-    <div>
-      <div
-        style={{
-          width: "100%",
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
+    <div className="tbcn-iconPicker-main-wrapper">
+      <div className="tbcn-iconPicker-wrapper" >
         <p style={{ width: "50%", margin: "0" }}>{label}</p>
-        <div
-          style={{
-            display: "flex",
-            height: "27px",
-            width: "57px",
-            border: "1px solid #ccc",
-          }}
-        >
+        <div className="tbcn-iconPicker" >
           <div onClick={() => renderFunction(defaultIcon)} className="single-icon-admin-panel">
-            <i className="fa-solid fa-ban"></i>
+            <IconBan/>
           </div>
-          <div style={{ background: "#e9e9ed" }} onClick={() => setPopoverVisible(!popoverVisible)} className="single-icon-admin-panel">
-            <i className={`${value !== "decimal" && value}`}></i>
+          <div ref={btnRef} onClick={() => setPopoverVisible(!popoverVisible)} className="single-icon-admin-panel selectIcon">
+            { icons.map(({ value: val, icon }) => val === value && icon) }
           </div>
         </div>
       </div>
       {popoverVisible && (
-        <Popover ref={iconComp} className="popover-icon-picker-admin">
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "6px",
-              flexWrap: "wrap",
-              border: "1px solid #ccc",
-            }}
-            className="icon-picker-admin-panel-popover-section"
-          >
+        // <Popover ref={iconComp} className="tbcn-popover-icon-picker-admin">
+        <div ref={iconCompRef} className="tbcn-iconPicker-popover-icons" >
             {icons &&
               icons.map((icon, idx) => (
-                <div onClick={() => renderFunction(icon.value)} key={idx} className={`single-icon-picker-admin ${icon.value === value && "selectIcon"}`}>
-                  <div className="icon-picker-tooltip-container">
-                    <div className="icon-picker-tooltip">
+                <div onClick={() => renderFunction(icon.value)} key={idx} className={`tbcn-single-icon-picker-admin ${icon.value === value ? "selectIcon":""}`}>
+                  <div className="tbcn-icon-picker-tooltip-container">
+                    <div className="tbcn-icon-picker-tooltip">
                       <span>{icon.label}</span>
-                      <i className="fa-solid fa-caret-down"></i>
+                      <CaretDown/>
                     </div>
                   </div>
-                  <i className={`${icon.value}`}></i>
+                  {icon.icon}
+                  {/* <i className={`${icon.value}`}></i> */}
                 </div>
               ))}
           </div>
-        </Popover>
+        // </Popover>
       )}
     </div>
   );

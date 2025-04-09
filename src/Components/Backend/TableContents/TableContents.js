@@ -4,6 +4,7 @@ import NoHeading from "../../Common/NoHeading/NoHeading";
 import Style from "../../Common/Styles/Style";
 import DynamicTag from "../Panel/DynamicTag/DynamicTag";
 import useHeadingElements from "../../hooks/useHeadingElements";
+import { bullets, collapseIcons, expandIcons } from "../../../utils/options";
 const TableContents = ({ attributes, setAttributes, id }) => {
   const [toggle, setToggle] = useState(true);
   // const [content, setContent] = useState([]);
@@ -47,7 +48,9 @@ const TableContents = ({ attributes, setAttributes, id }) => {
       <div ref={accordion} className={`tbcn-accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `}>
         <div ref={titleRef} className="tbcn-accordion-title">
           <DynamicTag className="tbcn-content-table-title" style={{ margin: "0", color: header.txtColor }} tagName={title?.tag} value={title?.text} />
-          {minimize.toggle && <>{toggle ? <i style={{ color: header.iconColor }} className={minimize.collapseIcon}></i> : <i style={{ color: header.iconColor }} className={minimize.expandIcon}></i>}</>}
+          {/* {minimize.toggle && <>{toggle ? <i style={{ color: header.iconColor }} className={minimize.collapseIcon}></i> : <i style={{ color: header.iconColor }} className={minimize.expandIcon}></i>}</>} */}
+
+          {minimize.toggle && <>{toggle ? collapseIcons.map(({ value: val, icon }) => val === minimize.collapseIcon && icon) : expandIcons.map(({ value: val, icon }) => val === minimize.expandIcon && icon)}</>}
         </div>
         <div ref={accordionPanel} className="tbcn-panel" >
           {content?.length > 1 ? (
@@ -58,11 +61,10 @@ const TableContents = ({ attributes, setAttributes, id }) => {
                   headingElement.textContent.length > 1 && (
                     <>
                       <li className="tbcn-panel-table-list-items" onClick={() => setContentsAttr(idx)} key={idx}>
-                        {markup.view !== "decimal" && (
-                          <span>
-                            <i style={{ fontSize: "10px" }} className={`${markup.icon}`}></i>
-                          </span>
-                        )}
+                        {markup.view !== "decimal" && <span>
+                          { bullets.map(({ value: val, icon }) => val === markup.icon && icon)}
+                            {/* <i style={{ fontSize: "10px" }} className={`${markup.icon}`}></i> */}
+                          </span>}
                         <a className={`tbcn-table-content-anchor-list ${idx === contentsAttr ? "item-active" : ""}`} href={`#bppb-heading-anchor-${idx}`}>
                           {headingElement.textContent}
                         </a>

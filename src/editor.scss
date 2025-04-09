@@ -131,61 +131,7 @@ html {
 
 //icon picker style start
 
-.popover-icon-picker-admin {
-  .components-popover__content {
-    width: 247px;
-    overflow: unset !important;
-    .icon-picker-admin-panel-popover-section {
-      padding: 5px;
-      .single-icon-picker-admin {
-        border: 1px solid #ccc;
-        padding: 5px 8px;
-        font-size: 16px;
-        cursor: pointer;
-        position: relative;
-        transition: all 0.2s ease-in-out;
-        .icon-picker-tooltip-container {
-          position: absolute;
-          top: -25px;
-          left: 50%;
-          transform: translateX(-50%);
-          display: none;
-          transition: display 0.3s ease-in-out;
-          .icon-picker-tooltip {
-            position: relative;
-            background: #0c0d0e;
-            border-radius: 4px;
-            margin: 0;
-            span {
-              color: #e6e8ea;
-              font-size: x-small;
-              text-wrap: nowrap;
-              margin: 0 6px;
-            }
-            i {
-              position: absolute;
-              left: 50%;
-              transform: translateX(-50%);
-              bottom: -7px;
-            }
-          }
-        }
-      }
-      .single-icon-picker-admin:hover {
-        background: #ebebeb;
-        .icon-picker-tooltip-container {
-          display: block;
-        }
-      }
-      .single-icon-picker-admin.selectIcon {
-        background: #d7d7d7;
-      }
-      .components-popover__content {
-        width: 247px;
-      }
-    }
-  }
-}
+
 
 //icon picker style end
 .panelAlign {
@@ -238,4 +184,8 @@ html {
     left: 40px;
     top: -2px;
   }
+}
+
+.tbcnb-rotate180deg{
+  transform: rotateZ(180deg);
 }

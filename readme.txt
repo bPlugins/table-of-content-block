@@ -1,9 +1,9 @@
 === Table Of Content Block ===
-Contributors:	bplugins, abuhayat
+Contributors:	bplugins, abuhayat, muradwahid
 Donate link:		https://www.buymeacoffee.com/abuhayat
 Tags: block, table, content, table of contents, Gutenberg block
 Tested up to:		6.7
-Stable tag:			1.0.0
+Stable tag:			1.0.1
 License:			GPLv3 or later
 License URI:		http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -141,6 +141,5 @@ assets file destination. ex: public/js/*.min.js
 
 * Public source code GitHub link for review, study, and contribute.
 
-https://github.com/bPlugins/table-of-content-block
 
 For more information on how to contribute to this plugin, please visit our GitHub repository.

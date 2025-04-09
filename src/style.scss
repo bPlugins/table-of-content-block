@@ -37,10 +37,15 @@ html {
       height: 100%;
       overflow: hidden;
       .tbcn-panel-table-container-order-list {
+        margin: 0;
         padding-top: 10px;
+        padding-bottom: 10px;
         .tbcn-panel-table-list-items {
           &::marker {
             font-size: 40px;
+          }
+          &>span{
+            display: flex;
           }
           .tbcn-table-content-anchor-list {
             margin-left: 5px;

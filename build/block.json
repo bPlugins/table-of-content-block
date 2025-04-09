@@ -331,14 +331,8 @@
     "attributes": {}
   },
   "editorScript": "file:./index.js",
-  "editorStyle": [
-    "file:./index.css",
-    "tbcnb-fontawesome"
-  ],
-  "style": [
-    "file:./view.css",
-    "tbcnb-fontawesome"
-  ],
+  "editorStyle": "file:./index.css",
+  "style": "file:./view.css",
   "render": "file:./render.php",
   "viewScript": [
     "file:./view.js",

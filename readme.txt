@@ -2,8 +2,8 @@
 Contributors:	bplugins, abuhayat, muradwahid
 Donate link:		https://www.buymeacoffee.com/abuhayat
 Tags: block, table, content, table of contents, Gutenberg block
-Tested up to:		6.7
-Stable tag:			1.0.1
+Tested up to:		6.8
+Stable tag:			1.0.2
 License:			GPLv3 or later
 License URI:		http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -11,28 +11,43 @@ The Table of Contents block allows you to automatically generate a table of cont
 
 == Description ==
 
-The Table of Contents block allows you to automatically generate a table of contents for your WordPress post or page. It helps visitors easily navigate your content, especially on long-form articles.
+Transform your long-form content into a well-organized, easily navigable masterpiece with the Table of Contents Block! 📚 This powerful WordPress plugin automatically creates a smart, interactive table of contents that guides your readers exactly where they want to go.
 
+Tired of losing readers in lengthy articles? Our Table of Contents Block is your solution! It automatically scans your content, identifies all headings, and creates a beautiful, clickable navigation menu that helps readers instantly jump to the sections they're most interested in.
 
+Perfect for:
+✨ Blog Posts
+✨ Documentation Pages
+✨ Tutorial Articles
+✨ Knowledge Base Content
+✨ Educational Resources
+✨ Any Long-Form Content
 
-Long description of the plugin
+What makes this plugin special? It's not just a table of contents - it's a complete content navigation system that:
+• Works automatically - just add the block and watch the magic happen
+• Stays synchronized with your content - updates in real-time as you edit
+• Looks beautiful on all devices - fully responsive design
+• Enhances reader engagement - keeps visitors on your page longer
+• Improves SEO performance - helps search engines understand your content structure better
+
+Whether you're a blogger, content creator, or business owner, this plugin helps make your content more professional, accessible, and user-friendly. Give your readers the premium content experience they deserve!
 
 
 ### Table Of Content Block Features
 
-- **Automatic Generation**: The block automatically generates a table of contents based on the headings in your post or page.
+- **Automatic Generation**: The block automatically generates a TOC based on the headings in your post or page.
 
-- **Customizable Styles**: You can customize the appearance of the table of contents, including font, size, and colors.
+- **Customizable Styles**: You can customize the appearance of TOC, including font, size, and colors.
 
 - **Multiple Levels**: The block supports multiple levels of headings, allowing you to create a hierarchical table of contents.
 
 - **Smooth Scrolling**: Clicking on a table of contents entry smoothly scrolls the page to the corresponding heading.
 
-- **Anchor Links**: The table of contents entries are linked to the corresponding headings using anchor links.
+- **Anchor Links**: TOC entries are linked to the corresponding headings using anchor links.
 
 - **Gutenberg Integration**: The block seamlessly integrates with the Gutenberg editor, making it easy to add a table of contents to your content.
 
-- **Responsive Design**: The table of contents is designed to be responsive and adapt to different screen sizes.
+- **Responsive Design**: TOC is designed to be responsive and adapt to different screen sizes.
 
 Benefits:
 
@@ -119,6 +134,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.2 - 16 April 25 =
+* Update readme and block icon
 
 = 1.0.1 - 30 Mar 25 =
 * Improvements

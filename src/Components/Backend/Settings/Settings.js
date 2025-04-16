@@ -13,6 +13,17 @@ const Settings = (props) => {
 	const { attributes, setAttributes } = props;
 	const { advanced } = attributes;
 
+	const defEnabled = {
+		dimension: ['padding', 'margin'],
+		transform: true,
+		background: ['normal', 'hover', 'overlay'],
+		borderShadow: ['normal', 'hover', 'border', 'shadow'],
+		mask: true,
+		visibility: ['zIndex', 'overflow'],
+		responsive: true,
+		css: true
+	}
+
 	return <>
 		<InspectorControls>
 			<div className='bPlInspectorInfo'>
@@ -30,7 +41,7 @@ const Settings = (props) => {
 					<Style {...props} />
 				</>}
 				{'advanced' === tab.name && <>
-					<Advanced advanced={advanced} onChange={(value) => setAttributes({ advanced: value })} />
+					<Advanced advanced={advanced} onChange={(value) => setAttributes({ advanced: value })} enabled={defEnabled} />
 				</>}
 			</>}</TabPanel>
 		</InspectorControls>

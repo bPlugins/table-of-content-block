@@ -1,5 +1,4 @@
 import { useBlockProps } from '@wordpress/block-editor';
-
 import { generateCSS } from '../../../../bpl-tools/Advanced/generateCSS';
 import SmoothScroll from '../Common/SmoothScroll';
 import { useHeadingDetect } from '../hooks/useHeadingDetect';
@@ -8,22 +7,25 @@ import List from './TableContents/List';
 import Slide from './TableContents/Slide';
 import TableContents from './TableContents/TableContents';
 import Timeline from './TableContents/Timeline';
+import { useEffect } from "react";
 
 const Edit = props => {
   const { attributes, setAttributes, clientId } = props;
   const { minimize } = attributes;
   const { theme, advanced } = attributes;
-  const { headingContent,headingTags } = useHeadingDetect()
+  const { headingContent, headingTags } = useHeadingDetect();
   const id = `block-${clientId}`;
+
+  useEffect(() => { 
+    console.log({ headingContent, headingTags });
+  },[headingContent,headingTags])
+  
   return (
     <>
       <Settings {...{ attributes, setAttributes }} />
 
       <div {...useBlockProps()} >
-        <style dangerouslySetInnerHTML={{
-          __html: `
-            ${generateCSS(id, advanced, true)}
-          `}} ></style>
+        <style dangerouslySetInnerHTML={{ __html: `${generateCSS(id, advanced, true)}` }} ></style>
         <div>
           <SmoothScroll />
           {(() => {
@@ -35,7 +37,7 @@ const Edit = props => {
               case "list":
                 return <List attributes={attributes} setAttributes={setAttributes} id={id} key={headingContent + headingTags} />;
               default:
-                return <TableContents key={minimize.toggle + headingContent + headingTags} setAttributes={setAttributes} attributes={attributes} id={id} />;
+                return <TableContents key={minimize.toggle + headingContent + headingTags + advanced?.animation?.type} setAttributes={setAttributes} attributes={attributes} id={id} />;
             }
           })()}
         </div>

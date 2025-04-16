@@ -3,6 +3,7 @@ import DynamicTag from "../Backend/Panel/DynamicTag/DynamicTag";
 import NoHeading from "../Common/NoHeading/NoHeading";
 import Style from "../Common/Styles/Style";
 import useHeading from "../hooks/useHeading";
+import { collapseIcons, expandIcons } from "../../utils/options";
 
 const TableFront = ({ attributes, id }) => {
   const accordion = useRef();
@@ -17,14 +18,14 @@ const TableFront = ({ attributes, id }) => {
   useEffect(() => {
     setAccordionHeight(accordionPanel?.current?.scrollHeight + "px");
   }, []);
-  console.log(headings)
   return (
     <>
       <Style toggle={toggle} attributes={attributes} id={id} />
       <div ref={accordion} className={`tbcn-accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`}>
         <div ref={titleRef} onClick={() => setToggle(!toggle)} className="tbcn-accordion-title">
           <DynamicTag className="tbcn-content-table-title" style={{ margin: "0", color: header.txtColor }} tagName={title?.tag} value={title?.text} />
-          {minimize.toggle && <>{!toggle ? <i style={{ color: header.iconColor }} className={minimize.collapseIcon}></i> : <i style={{ color: header.iconColor }} className={minimize.expandIcon}></i>}</>}
+          {/* {minimize.toggle && <>{!toggle ? <i style={{ color: header.iconColor }} className={minimize.collapseIcon}></i> : <i style={{ color: header.iconColor }} className={minimize.expandIcon}></i>}</>} */}
+          {minimize.toggle && <>{toggle ? collapseIcons.map(({ value: val, icon }) => val === minimize.collapseIcon && icon) : expandIcons.map(({ value: val, icon }) => val === minimize.expandIcon && icon)}</>}
         </div>
         <div
           ref={accordionPanel}

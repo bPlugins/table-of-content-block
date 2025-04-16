@@ -2,7 +2,7 @@ import { PanelBody, PanelRow, SelectControl, TextControl } from "@wordpress/comp
 import { __ } from "@wordpress/i18n";
 import React from "react";
 import { Label } from "../../../../../../bpl-tools/Components";
-import { bullets, htmlTags, markups, themes } from "../../../../utils/options";
+import { bullets, htmlTags, markups } from "../../../../utils/options";
 import IconPicker from "../../Panel/IconPicker/IconPicker";
 import SelectTokenField from "../../Panel/SelectTokenField/SelectTokenField";
 

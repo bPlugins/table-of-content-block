@@ -1,7 +1,6 @@
 import React from "react";
 import { HelpPanel } from "../../../../../../bpl-tools/Components";
 import DefaultSettings from "./DefaultSettings";
-import StickySettings from "./StickySettings";
 import TableContentSettings from "./TableContentSettings";
 
 const General = (props) => {

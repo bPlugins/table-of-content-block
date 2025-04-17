@@ -2,7 +2,7 @@ import { PanelBody, ToggleControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
 import React, { Fragment } from "react";
 import IconPicker from "../../Panel/IconPicker/IconPicker";
-import { collapseIcons, expandIcons } from "../../../../utils/options";
+import { collapseIcons, expandIcons } from "../../../../utils/commonOptions";
 
 const DefaultSettings = ({ attributes, setAttributes }) => {
   const { minimize } = attributes;

@@ -3,7 +3,7 @@ import DynamicTag from "../Backend/Panel/DynamicTag/DynamicTag";
 import NoHeading from "../Common/NoHeading/NoHeading";
 import Style from "../Common/Styles/Style";
 import useHeading from "../hooks/useHeading";
-import { collapseIcons, expandIcons } from "../../utils/options";
+import { bullets, collapseIcons, expandIcons } from "../../utils/commonOptions";
 
 const TableFront = ({ attributes, id }) => {
   const accordion = useRef();
@@ -43,7 +43,8 @@ const TableFront = ({ attributes, id }) => {
                       <li className="tbcn-panel-table-list-items" onClick={() => setContentsAttr(idx)} key={idx}>
                         {markup.view !== "decimal" && (
                           <span>
-                            <i style={{ fontSize: "10px" }} className={`${markup.icon}`}></i>
+                            {bullets.map(({ value: val, icon }) => val === markup.icon && icon)}
+                            {/* <i style={{ fontSize: "10px" }} className={`${markup.icon}`}></i> */}
                           </span>
                         )}
                         <a className={`tbcn-table-content-anchor-list ${idx === contentsAttr ? "item-active" : ""}`} href={`#${headingElement.id}`}>

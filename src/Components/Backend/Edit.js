@@ -7,7 +7,6 @@ import List from './TableContents/List';
 import Slide from './TableContents/Slide';
 import TableContents from './TableContents/TableContents';
 import Timeline from './TableContents/Timeline';
-import { useEffect } from "react";
 
 const Edit = props => {
   const { attributes, setAttributes, clientId } = props;
@@ -15,10 +14,6 @@ const Edit = props => {
   const { theme, advanced } = attributes;
   const { headingContent, headingTags } = useHeadingDetect();
   const id = `block-${clientId}`;
-
-  useEffect(() => { 
-    console.log({ headingContent, headingTags });
-  },[headingContent,headingTags])
   
   return (
     <>

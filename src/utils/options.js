@@ -1,5 +1,4 @@
 import { __ } from "@wordpress/i18n";
-import { AngleDown, AnglesDown, CaretDown, ChevronDown, CircleChevronDown, SquareCaretDown, SquareCaretStrokeDown } from "./icons";
 export const themes = [
   { label: "Default", value: "default" },
   // { label: "Slide", value: "slide" },

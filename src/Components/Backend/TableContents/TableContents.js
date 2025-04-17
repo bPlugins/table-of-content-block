@@ -4,7 +4,7 @@ import NoHeading from "../../Common/NoHeading/NoHeading";
 import Style from "../../Common/Styles/Style";
 import DynamicTag from "../Panel/DynamicTag/DynamicTag";
 import useHeadingElements from "../../hooks/useHeadingElements";
-import { bullets, collapseIcons, expandIcons } from "../../../utils/options";
+import { bullets, collapseIcons, expandIcons } from "../../../utils/commonOptions";
 const TableContents = ({ attributes, setAttributes, id }) => {
   const [toggle, setToggle] = useState(true);
   // const [content, setContent] = useState([]);

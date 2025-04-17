@@ -29,6 +29,9 @@ html {
       justify-content: space-between;
       align-items: center;
       padding: 20px 18px;
+      .tbcnb-rotate180deg {
+        transform: rotateZ(180deg);
+      }
       .tbcn-content-table-title {
       }
     }
@@ -44,7 +47,7 @@ html {
           &::marker {
             font-size: 40px;
           }
-          &>span{
+          & > span {
             display: flex;
           }
           .tbcn-table-content-anchor-list {

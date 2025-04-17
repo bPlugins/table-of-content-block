@@ -2,13 +2,14 @@ import { PanelBody, PanelRow, SelectControl, TextControl } from "@wordpress/comp
 import { __ } from "@wordpress/i18n";
 import React from "react";
 import { Label } from "../../../../../../bpl-tools/Components";
-import { bullets, htmlTags, markups } from "../../../../utils/options";
+import { bullets } from "../../../../utils/commonOptions";
+import { htmlTags, markups } from "../../../../utils/options";
 import IconPicker from "../../Panel/IconPicker/IconPicker";
 import SelectTokenField from "../../Panel/SelectTokenField/SelectTokenField";
 
 const TableContentSettings = ({ attributes, setAttributes }) => {
-  const { title, theme, markup,tagName } = attributes;
-  const tagOptions=[{label:"H1",value:"h1"},{label:"H2",value:"h2"},{label:"H3",value:"h3"},{label:"H4",value:"h4"},{label:"H5",value:"h5"},{label:"H6",value:"h6"}]
+  const { title, theme, markup, tagName } = attributes;
+  const tagOptions = [{ label: "H1", value: "h1" }, { label: "H2", value: "h2" }, { label: "H3", value: "h3" }, { label: "H4", value: "h4" }, { label: "H5", value: "h5" }, { label: "H6", value: "h6" }]
   return (
     <PanelBody className="bPlPanelBody" title={__("Table of Contents", "table-of-content-block")} initialOpen={true}>
       <TextControl label={__("Title", "table-of-content-block")} value={title.text} onChange={(value) => setAttributes({ title: { ...title, text: value } })} />
@@ -30,37 +31,11 @@ const TableContentSettings = ({ attributes, setAttributes }) => {
         <>
           <PanelRow className="mt20">
             <Label className="">Markup view</Label>
-            <SelectControl
-              value={markup.view}
-              options={markups}
-              onChange={(value) =>
-                setAttributes({
-                  markup: {
-                    ...markup,
-                    view: value,
-                    icon: value === "disc" && "fa-solid fa-circle",
-                  },
-                })
-              }
-            />
+            <SelectControl value={markup.view} options={markups} onChange={(value) => setAttributes({ markup: { ...markup, view: value, icon: value === "disc" && "fa-solid fa-circle" } })} />
           </PanelRow>
 
           {markup.view === "disc" && (
-            <IconPicker
-              icons={bullets}
-              label={"Icon"}
-              renderFunction={(value) =>
-                setAttributes({
-                  markup: {
-                    ...markup,
-                    icon: value,
-                    view: value === "decimal" ? "decimal" : "disc",
-                  },
-                })
-              }
-              value={markup.icon}
-              default={"decimal"}
-            />
+            <IconPicker icons={bullets} label={"Icon"} renderFunction={(value) => setAttributes({ markup: { ...markup, icon: value, view: value === "decimal" ? "decimal" : "disc", }, })} value={markup.icon} default={"decimal"} />
           )}
         </>
       )}

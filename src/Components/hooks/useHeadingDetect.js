@@ -14,6 +14,7 @@ export const useHeadingDetect = () => {
     const prevBlocks = previousBlocks.current;
     const currentHeadingBlocks = currentBlocks.filter(block => block.name === 'core/heading');
     const previousHeadingBlocks = prevBlocks.filter(block => block.name === 'core/heading');
+    // console.log(currentHeadingBlocks[0].attributes.content.text);
     currentHeadingBlocks.forEach(currentBlock => {
       const previousBlock = previousHeadingBlocks.find(block => block.clientId === currentBlock.clientId);
       if (previousBlock && previousBlock.attributes.content !== currentBlock.attributes.content) {

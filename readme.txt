@@ -3,7 +3,7 @@ Contributors:	bplugins, abuhayat, muradwahid
 Donate link:		https://www.buymeacoffee.com/abuhayat
 Tags: block, table, content, table of contents, Gutenberg block
 Tested up to:		6.8
-Stable tag:			1.0.2
+Stable tag:			1.0.3
 License:			GPLv3 or later
 License URI:		http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -134,6 +134,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.3 - 21 April 25 =
+* Fixed toggle icon
 
 = 1.0.2 - 16 April 25 =
 * Update readme and block icon

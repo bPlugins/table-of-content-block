@@ -1,22 +1,21 @@
-import { useEffect, useCallback } from 'react';
+import { useCallback, useEffect } from 'react';
 
 const useHeading = (tagName, headings) => {
+
   const processHeadings = useCallback(() => {
     const root = document.body;
     const selectorString = tagName.join(", ");
     const headingsEl = root.querySelectorAll(selectorString);
 
     Array.from(headingsEl).forEach((element) => {
-      const currentHeading = headings.find(
-        (heading) =>
-          heading.tag === element.tagName &&
-          heading.contents === element.textContent
-      );
-
+      const currentHeading = headings.find((heading) => heading.tag === element.tagName && heading.contents === element.textContent );
       if (currentHeading) {
+        const hasExistingId = Array.from(element?.children).some(child => child.getAttribute("id")?.startsWith("bppb-heading-anchor-"))
+
+        if (hasExistingId) return;
         const span = document.createElement("span");
         span.setAttribute("id", currentHeading.id);
-        element.insertAdjacentElement("beforebegin", span);
+        element.insertAdjacentElement("afterbegin", span);
       }
     });
   }, [tagName, headings]);

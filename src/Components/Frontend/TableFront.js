@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
+import { bullets, collapseIcons, expandIcons } from "../../utils/commonOptions";
 import DynamicTag from "../Backend/Panel/DynamicTag/DynamicTag";
 import NoHeading from "../Common/NoHeading/NoHeading";
 import Style from "../Common/Styles/Style";
 import useHeading from "../hooks/useHeading";
-import { bullets, collapseIcons, expandIcons } from "../../utils/commonOptions";
 
 const TableFront = ({ attributes, id }) => {
   const accordion = useRef();
@@ -14,10 +14,15 @@ const TableFront = ({ attributes, id }) => {
   const [accordionHeight, setAccordionHeight] = useState();
   const { header, title, tagName, minimize, markup, sticky, headings } = attributes;
 
-  useHeading(tagName, headings)
+  const { scrollToHeading } = useHeading(tagName, headings)
   useEffect(() => {
     setAccordionHeight(accordionPanel?.current?.scrollHeight + "px");
   }, []);
+
+  const handleOnClick = (idx, el) => {
+    setContentsAttr(idx);
+    scrollToHeading(el.contents, el.tag);
+  };
   return (
     <>
       <Style toggle={toggle} attributes={attributes} id={id} />
@@ -40,7 +45,7 @@ const TableFront = ({ attributes, id }) => {
                 (headingElement, idx) =>
                   headingElement.contents.length > 0 && (
                     <>
-                      <li className="tbcn-panel-table-list-items" onClick={() => setContentsAttr(idx)} key={idx}>
+                      <li className="tbcn-panel-table-list-items" onClick={() => handleOnClick(idx, headingElement)} key={idx}>
                         {markup.view !== "decimal" && (
                           <span>
                             {bullets.map(({ value: val, icon }) => val === markup.icon && icon)}

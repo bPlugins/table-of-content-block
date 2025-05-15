@@ -1,14 +1,26 @@
 import { useCallback, useEffect } from 'react';
 
 const useHeading = (tagName, headings) => {
+  const scrollToHeading = useCallback((targetText, tag) => {
+    const root = document.body;
+    const selectorString = tagName.join(", ");
+    const headingsEl = root.querySelectorAll(selectorString);
+
+    const targetHeading = Array.from(headingsEl).find(element => element.textContent.trim() === targetText && element.tagName === tag );
+    if (targetHeading) {
+      targetHeading.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+    }
+  }, [tagName]);
 
   const processHeadings = useCallback(() => {
     const root = document.body;
     const selectorString = tagName.join(", ");
     const headingsEl = root.querySelectorAll(selectorString);
-
     Array.from(headingsEl).forEach((element) => {
-      const currentHeading = headings.find((heading) => heading.tag === element.tagName && heading.contents === element.textContent );
+      const currentHeading = headings.find((heading) => heading.tag === element.tagName && heading.contents?.trim() === element.textContent?.trim() );
       if (currentHeading) {
         const hasExistingId = Array.from(element?.children).some(child => child.getAttribute("id")?.startsWith("bppb-heading-anchor-"))
 
@@ -34,6 +46,8 @@ const useHeading = (tagName, headings) => {
     processHeadings();
     handleUrlHash();
   }, [processHeadings, handleUrlHash]);
+
+  return { scrollToHeading }
 };
 
 export default useHeading;

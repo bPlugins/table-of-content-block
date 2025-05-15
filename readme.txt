@@ -1,9 +1,9 @@
 === Table Of Content Block ===
 Contributors:	bplugins, abuhayat, muradwahid
 Donate link:		https://www.buymeacoffee.com/abuhayat
-Tags: block, table, content, table of contents, Gutenberg block
+Tags: block, sitemap, table of content block, table of contents, Gutenberg block
 Tested up to:		6.8
-Stable tag:			1.0.3
+Stable tag:			1.0.5
 License:			GPLv3 or later
 License URI:		http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -15,7 +15,7 @@ Transform your long-form content into a well-organized, easily navigable masterp
 
 Tired of losing readers in lengthy articles? Our Table of Contents Block is your solution! It automatically scans your content, identifies all headings, and creates a beautiful, clickable navigation menu that helps readers instantly jump to the sections they're most interested in.
 
-Perfect for:
+**Perfect for:**
 ✨ Blog Posts
 ✨ Documentation Pages
 ✨ Tutorial Articles
@@ -31,6 +31,9 @@ What makes this plugin special? It's not just a table of contents - it's a compl
 • Improves SEO performance - helps search engines understand your content structure better
 
 Whether you're a blogger, content creator, or business owner, this plugin helps make your content more professional, accessible, and user-friendly. Give your readers the premium content experience they deserve!
+
+**Why choose Table of Contents Block?**  
+Readers often get lost in lengthy content. This plugin helps guide them exactly where they want to go—improving navigation, boosting time-on-page, and enhancing the overall experience.
 
 
 ### Table Of Content Block Features
@@ -134,6 +137,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.5 - 15 May 25 =
+* Fixed navigation
 
 = 1.0.3 - 21 April 25 =
 * Fixed toggle icon

@@ -6,7 +6,7 @@ const useHeading = (tagName, headings) => {
     const selectorString = tagName.join(", ");
     const headingsEl = root.querySelectorAll(selectorString);
 
-    const targetHeading = Array.from(headingsEl).find(element => element.textContent.trim() === targetText && element.tagName === tag );
+    const targetHeading = Array.from(headingsEl).find(element => element.textContent.trim() === targetText.trim() && element.tagName === tag );
     if (targetHeading) {
       targetHeading.scrollIntoView({
         behavior: 'smooth',

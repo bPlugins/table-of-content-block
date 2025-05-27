@@ -11,7 +11,7 @@ The Table of Contents block allows you to automatically generate a table of cont
 
 == Description ==
 
-Transform your long-form content into a well-organized, easily navigable masterpiece with the Table of Contents Block! 📚 This powerful WordPress plugin automatically creates a smart, interactive table of contents that guides your readers exactly where they want to go.
+Transform your long-form content into a well-organized, easily navigable masterpiece with the Table of Contents Block! 📚 This powerful WordPress plugin automatically creates a smart, interactive table of contents that guides your readers exactly where they want to go. Perfect for content creators, bloggers, and website owners!
 
 Tired of losing readers in lengthy articles? Our Table of Contents Block is your solution! It automatically scans your content, identifies all headings, and creates a beautiful, clickable navigation menu that helps readers instantly jump to the sections they're most interested in.
 

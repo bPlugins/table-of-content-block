@@ -12,7 +12,7 @@ const TableContents = ({ attributes, setAttributes, id }) => {
   const { boxList, header, title, tagName, minimize, markup, sticky } = attributes;
 
   const { content, savedElements } = useHeadingElements(tagName, title.tag, title.text, '.tbcn-accordion-title','tbcn-content-table-title');
-
+  
 
   useEffect(() => {
     if (savedElements) {

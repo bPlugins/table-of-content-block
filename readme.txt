@@ -1,7 +1,7 @@
 === Table Of Content Block ===
 Contributors:	bplugins, abuhayat, muradwahid
 Donate link:		https://www.buymeacoffee.com/abuhayat
-Tags: block, sitemap, table of content block, table of contents, Gutenberg block
+Tags: block, sitemap, table of content block, table of contents, Best Table of Contents
 Tested up to:		6.8
 Stable tag:			1.0.5
 License:			GPLv3 or later
@@ -11,17 +11,16 @@ The Table of Contents block allows you to automatically generate a table of cont
 
 == Description ==
 
-Transform your long-form content into a well-organized, easily navigable masterpiece with the Table of Contents Block! 📚 This powerful WordPress plugin automatically creates a smart, interactive table of contents that guides your readers exactly where they want to go. Perfect for content creators, bloggers, and website owners!
+Enhance your long-form content with the Table of Contents Block! 📚 This powerful WordPress plugin automatically generates a smart, interactive table of contents, making your content easy to navigate. It helps guide your readers effortlessly to the sections they’re interested in.Ideal for content creators, bloggers, and website owners, this tool transforms any lengthy article into a well-organized, user-friendly masterpiece.
 
 Tired of losing readers in lengthy articles? Our Table of Contents Block is your solution! It automatically scans your content, identifies all headings, and creates a beautiful, clickable navigation menu that helps readers instantly jump to the sections they're most interested in.
 
-**Perfect for:**
-✨ Blog Posts
-✨ Documentation Pages
-✨ Tutorial Articles
-✨ Knowledge Base Content
-✨ Educational Resources
-✨ Any Long-Form Content
+**📌 Ideal For**
+✔ Blog Posts – Keep readers scrolling longer.
+✔ Documentation & FAQs – Make help articles easier to navigate.
+✔ Tutorials & Guides – Improve readability for step-by-step content.
+✔ Knowledge Bases & Wikis – Organize long-form content like a pro.
+✔ Affiliate & Review Sites – Help users find key sections faster.
 
 What makes this plugin special? It's not just a table of contents - it's a complete content navigation system that:
 • Works automatically - just add the block and watch the magic happen
@@ -41,8 +40,6 @@ Readers often get lost in lengthy content. This plugin helps guide them exactly 
 - **Automatic Generation**: The block automatically generates a TOC based on the headings in your post or page.
 
 - **Customizable Styles**: You can customize the appearance of TOC, including font, size, and colors.
-
-- **Multiple Levels**: The block supports multiple levels of headings, allowing you to create a hierarchical table of contents.
 
 - **Smooth Scrolling**: Clicking on a table of contents entry smoothly scrolls the page to the corresponding heading.
 

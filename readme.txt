@@ -1,4 +1,4 @@
-=== Table Of Content Block ===
+=== Table Of Content Block - Instantly Generate a Structured & Clickable TOC – Better Navigation ===
 Contributors:	bplugins, abuhayat, muradwahid
 Donate link:		https://www.buymeacoffee.com/abuhayat
 Tags: block, sitemap, table of content block, table of contents, Best Table of Contents

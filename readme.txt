@@ -3,7 +3,7 @@ Contributors:	bplugins, abuhayat, muradwahid
 Donate link:		https://www.buymeacoffee.com/abuhayat
 Tags: block, sitemap, table of content block, table of contents, Best Table of Contents
 Tested up to:		6.8
-Stable tag:			1.0.5
+Stable tag:			1.0.6
 License:			GPLv3 or later
 License URI:		http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -134,6 +134,9 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 
 == Changelog ==
+
+= 1.0.6 - 6 Aug 25 =
+* Integrate free SKD
 
 = 1.0.5 - 15 May 25 =
 * Fixed navigation

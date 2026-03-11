@@ -15,7 +15,6 @@ const Edit = props => {
   const { theme, advanced } = attributes;
   const { headingContent, headingTags } = useHeadingDetect();
   const id = `block-${clientId}`;
-  
   return (
     <>
       <Settings {...{ attributes, setAttributes }} />

@@ -8,12 +8,14 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
     if (headingElement.className === titleHeadingSl) return null;
 
     // Remove all children except the first one
-    Array.from(headingElement.children).slice(1).forEach(child => child.remove());
+    // Array.from(headingElement.children).slice(1).forEach(child => child.remove());
 
     return {
       contents: headingElement.textContent,
       tag: headingElement.tagName,
-      id: headingElement.children[0]?.getAttribute("id"),
+      id: headingElement.querySelector(
+        ':scope > span[id^="bppb-heading-anchor-"]'
+      )?.getAttribute('id'),
     };
   }, []);
 
@@ -25,17 +27,70 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
   //   });
   // }, []);
 
+  // const addAnchorsToHeadings = useCallback((headingElements) => {
+  //   const usedIds = new Set();
+
+  //   const createUniqueId = (text) => {
+  //     let base = `bppb-heading-anchor-${text
+  //       .toLowerCase()
+  //       .trim()
+  //       .replace(/\s+/g, "-")
+  //       .replace(/[^a-z0-9-]/g, "")}`;
+
+  //     let unique = base;
+  //     let count = 1;
+
+  //     while (usedIds.has(unique)) {
+  //       unique = `${base}-${count}`;
+  //       count++;
+  //     }
+
+  //     usedIds.add(unique);
+  //     return unique;
+  //   };
+
+  //   Array.from(headingElements).forEach((headingElement) => {
+  //     if (headingElement.classList.contains(titleHeadingSl)) return;
+
+  //     const existingAnchor = headingElement.querySelector(
+  //       ':scope > span[id^="bppb-heading-anchor-"]'
+  //     );
+
+  //     if (!existingAnchor) {
+  //       const span = document.createElement("span");
+  //       span.id = createUniqueId(headingElement.textContent || "");
+  //       span.setAttribute("contenteditable", "false");
+  //       headingElement.insertAdjacentElement("afterbegin", span);
+  //     }
+  //   });
+  // }, [titleHeadingSl]);
+
   const addAnchorsToHeadings = useCallback((headingElements) => {
     Array.from(headingElements).forEach((headingElement, index) => {
       if (headingElement.className == titleHeadingSl) return;
       if (headingElement?.children) {
-        const hasExistingId = Array.from(headingElement?.children).some(child => child.getAttribute("id")?.startsWith("bppb-heading-anchor-"))
-
-        if (!hasExistingId) {
+        // const hasExistingId = Array.from(headingElement?.children).some(child => child.getAttribute("id")?.startsWith("bppb-heading-anchor-"))
+        const hasExistingId = headingElement.querySelectorAll(
+          ':scope > span[id^="bppb-heading-anchor-"]'
+        );
+        if (hasExistingId?.length > 1) {
+            Array.from(hasExistingId).forEach(child => {
+              if (child.getAttribute('id') !== `bppb-heading-anchor-${index}`) {
+                child.remove();
+              }
+            });
+          return;
+        }
+        if (hasExistingId[0]?.getAttribute('id') !== `bppb-heading-anchor-${index}`) {
           const span = document.createElement("span");
           span.setAttribute("id", `bppb-heading-anchor-${index}`);
           headingElement.insertAdjacentElement("afterbegin", span);
         }
+        // if (!hasExistingId) {
+        //   const span = document.createElement("span");
+        //   span.setAttribute("id", `bppb-heading-anchor-${index}`);
+        //   headingElement.insertAdjacentElement("afterbegin", span);
+        // }
       }
     });
   }, []);

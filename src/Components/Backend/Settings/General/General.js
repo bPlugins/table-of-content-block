@@ -1,4 +1,3 @@
-import React from "react";
 import { HelpPanel } from "../../../../../../bpl-tools/Components";
 import DefaultSettings from "./DefaultSettings";
 import TableContentSettings from "./TableContentSettings";

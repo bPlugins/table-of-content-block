@@ -4,11 +4,16 @@ import DynamicTag from "../Backend/Panel/DynamicTag/DynamicTag";
 import NoHeading from "../Common/NoHeading/NoHeading";
 import ListStyle from "../Common/Styles/ListStyle";
 import useHeading from "../hooks/useHeading";
+import RenderNestedListItems from "../Common/RenderNestedListItems";
+import { headingTree } from "../../utils/functions";
 
 const ListFront = ({ attributes, id }) => {
-  const { title, slideTitle, tagName, sticky, headings } = attributes;
+  const { title, slideTitle, tagName, sticky, headings, isNested = false } = attributes;
   const [contentsAttr, setContentsAttr] = useState();
-  useHeading(tagName, headings)
+  const { scrollToHeading } = useHeading(tagName, headings)
+
+  const nestedHeadings = isNested ? headingTree(headings) : headings;
+
   return (
     <>
       <ListStyle attributes={attributes} id={id} />
@@ -18,7 +23,13 @@ const ListFront = ({ attributes, id }) => {
         </div>
         <>
           {headings?.length > 0 ? (
-            <div className="tbcn-list-items">
+            <RenderNestedListItems
+              items={nestedHeadings}
+              contentsAttr={contentsAttr}
+              setContentsAttr={setContentsAttr}
+              scrollToHeading={scrollToHeading}
+            />
+            /* <div className="tbcn-list-items">
               {Array.from(headings).map((headingElement, idx) => (
                 <>
                   <p className="tbcn-list-item" key={idx}>
@@ -28,7 +39,7 @@ const ListFront = ({ attributes, id }) => {
                   </p>
                 </>
               ))}
-            </div>
+            </div> */
           ) : (
             <NoHeading />
           )}

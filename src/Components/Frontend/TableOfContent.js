@@ -3,7 +3,7 @@ import SliderFront from "./SliderFront";
 import TableFront from "./TableFront";
 import TimelineFront from "./TimelineFront";
 
-const TableOfContent = ({ attributes,id }) => {
+const TableOfContent = ({ attributes, id }) => {
   const { theme } = attributes;
 
   switch (theme) {
@@ -16,5 +16,6 @@ const TableOfContent = ({ attributes,id }) => {
     default:
       return <TableFront attributes={attributes} id={id} />;
   }
+
 };
 export default TableOfContent;

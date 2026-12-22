@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Table Of Content Block
  * Description: The Table of Contents block automatically generates a table of contents for your WordPress post or page.
- * Version: 1.0.7
+ * Version: 1.0.10
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Requires at least:	6.5
@@ -19,7 +19,7 @@ if ( function_exists( 'tbcnb_fs' ) ) {
 	tbcnb_fs()->set_basename( true, __FILE__ );
 }else {
 	// Constant
-	define( 'TBCNB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.7' );
+	define( 'TBCNB_VERSION', isset( $_SERVER['HTTP_HOST'] ) && 'localhost' === $_SERVER['HTTP_HOST'] ? time() : '1.0.10' );
 	define( 'TBCNB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'TBCNB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 
@@ -29,7 +29,7 @@ if ( function_exists( 'tbcnb_fs' ) ) {
 
 		if ( ! isset( $tbcnb_fs ) ) {
 			require_once dirname( __FILE__ ) . '/vendor/freemius-lite/start.php';
-			
+
 			$tbcnb_fs = fs_lite_dynamic_init( array(
 				'id'                  => '20172',
 				'slug'                => 'table-of-content-block',
@@ -55,8 +55,8 @@ if ( function_exists( 'tbcnb_fs' ) ) {
 	tbcnb_fs();
 	do_action( 'tbcnb_fs_loaded');
 
-	if( !class_exists( 'TBCNB_Table_Of_Contetn_Block' ) ){
-		class TBCNB_Table_Of_Contetn_Block{
+	if( !class_exists( 'TBCNB_Table_Of_Content_Block' ) ){
+		class TBCNB_Table_Of_Content_Block{
 
 			function __construct(){
 				add_action( 'init', [ $this, 'onInit' ] );
@@ -67,7 +67,9 @@ if ( function_exists( 'tbcnb_fs' ) ) {
 			}
 
 		}
-		new TBCNB_Table_Of_Contetn_Block();
+		new TBCNB_Table_Of_Content_Block();
 	}
 
 }
+
+include_once __DIR__ . '/includes/Dashboard.php';

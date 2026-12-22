@@ -1,14 +1,17 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import NoHeading from "../../Common/NoHeading/NoHeading";
 import ListStyle from "../../Common/Styles/ListStyle";
 import DynamicTag from "../Panel/DynamicTag/DynamicTag";
 import useHeadingElements from "../../hooks/useHeadingElements";
+import RenderNestedListItems from "../../Common/RenderNestedListItems";
+import { headingTree } from "../../../utils/functions";
 
 const List = ({ attributes, setAttributes, id }) => {
-  const { title, slideTitle, tagName, sticky } = attributes;
+  const { title, slideTitle, tagName, sticky, isNested = false } = attributes;
   const [contentsAttr, setContentsAttr] = useState();
+  const listRef = useRef(null);
 
-  const { content,savedElements} = useHeadingElements(tagName, title.tag, title.text, ".list-title", "list-title-heading")
+  const { content, savedElements } = useHeadingElements(tagName, title.tag, title.text, ".list-title", "tbcn-list-title-heading", listRef.current);
 
   useEffect(() => {
     if (savedElements) {
@@ -16,16 +19,23 @@ const List = ({ attributes, setAttributes, id }) => {
     }
   }, [savedElements]);
 
+  const contentHeadings = isNested ? headingTree(savedElements) : savedElements;
+
   return (
-    <>
+    <div>
       <ListStyle attributes={attributes} id={id} />
-      <div className={`tbcn-list-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`}>
+      <div ref={listRef} className={`tbcn-list-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`}>
         <div className="list-title">
           <DynamicTag className="tbcn-list-title-heading" style={{ color: slideTitle.titleColor }} tagName={title.tag} value={title.text} />
         </div>
         <>
           {content?.length > 0 ? (
-            <div className="tbcn-list-items">
+            <RenderNestedListItems
+              items={contentHeadings}
+              contentsAttr={contentsAttr}
+              setContentsAttr={setContentsAttr}
+            />
+            /* <div className="tbcn-list-items">
               {Array.from(content).map(
                 (headingElement, idx) =>
                   headingElement.className !== "tbcn-list-title-heading" && (
@@ -38,13 +48,13 @@ const List = ({ attributes, setAttributes, id }) => {
                     </>
                   )
               )}
-            </div>
+            </div> */
           ) : (
             <NoHeading />
           )}
         </>
       </div>
-    </>
+    </div>
   );
 };
 

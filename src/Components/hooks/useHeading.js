@@ -20,9 +20,9 @@ const useHeading = (tagName, headings) => {
     const selectorString = tagName.join(", ");
     const headingsEl = root.querySelectorAll(selectorString);
     Array.from(headingsEl).forEach((element) => {
-      const currentHeading = headings.find((heading) => heading.tag === element.tagName && heading.contents?.trim() === element.textContent?.trim() );
+      const currentHeading = headings.find((heading) => heading.tag === element.tagName && heading.contents?.trim() === element.textContent?.trim());
       if (currentHeading) {
-        const hasExistingId = Array.from(element?.children).some(child => child.getAttribute("id")?.startsWith("bppb-heading-anchor-"))
+        const hasExistingId = Array.from(element?.children).some(child => child.getAttribute("id")?.startsWith("bppb-heading-anchor-"));
 
         if (hasExistingId) return;
         const span = document.createElement("span");
@@ -30,6 +30,7 @@ const useHeading = (tagName, headings) => {
         element.insertAdjacentElement("afterbegin", span);
       }
     });
+
   }, [tagName, headings]);
 
   const handleUrlHash = useCallback(() => {

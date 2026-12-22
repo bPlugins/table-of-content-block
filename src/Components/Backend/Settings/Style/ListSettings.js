@@ -2,7 +2,7 @@ import { PanelBody } from "@wordpress/components";
 import { withSelect } from "@wordpress/data";
 import { __ } from "@wordpress/i18n";
 import { Fragment } from "react";
-import { ColorControl, Device } from "../../../../../../bpl-tools/Components";
+import { ColorControl, Device, Typography } from "../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
 import RangeUnitControl from "../../Panel/RangeUnitControl/RangeUnitControl";
 import { Tab } from "../../Panel/Tab/Tab";
@@ -22,7 +22,7 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
             { name: "Cyan", color: "#00BCD4" },
             { name: "Pink", color: "#E91E63" },
             { name: "Lime", color: "#CDDC39" },
-            { name: "Brown", color: "#795548" },
+            { name: "Brown", color: "#795548" }
           ]}
           onChange={(value) =>
             setAttributes({
@@ -85,20 +85,8 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
             />
           </div>
 
-          <div style={{ marginTop: "10px" }} className="panelPosition">
-            <Device className="devicePosition" style={{ left: "110px" }} />
-            <RangeUnitControl
-              label={__("List Font Size", "table-of-content-block")}
-              value={slideList.fontSize[device]}
-              min={0}
-              max={slideList.fontSize[device].includes("%") ? 100 : 200}
-              onChange={(value) =>
-                setAttributes({
-                  slideList: updateData(slideList, value, "fontSize", device),
-                })
-              }
-            />
-          </div>
+          <Typography className='mt10' value={slideList.typo} onChange={val => setAttributes({ slideList: updateData(slideList, val, 'typo') })} />
+
         </div>
 
         <div style={{ marginTop: "10px" }}>
@@ -136,7 +124,7 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
             />
             <ColorControl
               label={__("Bar Color", "table-of-content-block")}
-              value={boxList.nbarColor}
+              value={boxList.nBarColor}
               defaults="#b0aeb1"
               colors={[
                 { name: "Purple", color: "#9C27B0" },
@@ -148,7 +136,7 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
               ]}
               onChange={(value) =>
                 setAttributes({
-                  boxList: { ...boxList, nbarColor: value },
+                  boxList: { ...boxList, nBarColor: value },
                 })
               }
             />

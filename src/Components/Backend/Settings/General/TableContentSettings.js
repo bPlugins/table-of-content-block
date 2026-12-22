@@ -1,14 +1,14 @@
 import { PanelBody, PanelRow, SelectControl, TextControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import React from "react";
 import { Label } from "../../../../../../bpl-tools/Components";
 import { bullets } from "../../../../utils/commonOptions";
-import { htmlTags, markups } from "../../../../utils/options";
+import { htmlTags, markups, themes } from "../../../../utils/options";
 import IconPicker from "../../Panel/IconPicker/IconPicker";
 import SelectTokenField from "../../Panel/SelectTokenField/SelectTokenField";
+import { ToggleControl } from "@wordpress/components";
 
 const TableContentSettings = ({ attributes, setAttributes }) => {
-  const { title, theme, markup, tagName } = attributes;
+  const { title, theme, markup, tagName, isNested=false } = attributes;
   const tagOptions = [{ label: "H1", value: "h1" }, { label: "H2", value: "h2" }, { label: "H3", value: "h3" }, { label: "H4", value: "h4" }, { label: "H5", value: "h5" }, { label: "H6", value: "h6" }]
   return (
     <PanelBody className="bPlPanelBody" title={__("Table of Contents", "table-of-content-block")} initialOpen={true}>
@@ -21,11 +21,14 @@ const TableContentSettings = ({ attributes, setAttributes }) => {
 
       <Label>{__("Anchors By Tags", "table-of-content-block")}</Label>
       <SelectTokenField options={tagOptions} value={tagName} onChange={(value) => setAttributes({ tagName: value })} />
+      
+      <br />
+      <ToggleControl help="Headings are displayed in a hierarchical structure." label={__('Enable Nesting', 'b-blocks')} checked={isNested} onChange={(value) => setAttributes({ isNested: value })} />
 
-      {/* <PanelRow className="mt20">
+      <PanelRow className="mt20">
         <Label className="">Theme</Label>
         <SelectControl value={theme} onChange={(value) => setAttributes({ theme: value })} options={themes} />
-      </PanelRow> */}
+      </PanelRow>
 
       {"default" === theme && (
         <>

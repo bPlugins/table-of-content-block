@@ -3,7 +3,7 @@ Contributors:	bplugins, abuhayat, muradwahid
 Donate link:		https://www.buymeacoffee.com/abuhayat
 Tags: block, sitemap, table of content block, table of contents, Best Table of Contents
 Tested up to:		6.9
-Stable tag:			1.0.7
+Stable tag:			1.0.10
 License:			GPLv3 or later
 License URI:		http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -14,6 +14,8 @@ The Table of Contents block allows you to automatically generate a table of cont
 Enhance your long-form content with the Table of Contents Block! 📚 This powerful WordPress plugin automatically generates a smart, interactive table of contents, making your content easy to navigate. It helps guide your readers effortlessly to the sections they’re interested in.Ideal for content creators, bloggers, and website owners, this tool transforms any lengthy article into a well-organized, user-friendly masterpiece.
 
 Tired of losing readers in lengthy articles? Our Table of Contents Block is your solution! It automatically scans your content, identifies all headings, and creates a beautiful, clickable navigation menu that helps readers instantly jump to the sections they're most interested in.
+
+https://youtu.be/I5d3UJDb3X4?si=LsUeNNjsqe0bkFgP
 
 **📌 Ideal For**
 ✔ Blog Posts – Keep readers scrolling longer.
@@ -135,26 +137,38 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 
 == Changelog ==
 
-= 1.0.7 - 10 Mar 26 =
-* Fixed heading innerTag remove issue.
+= 1.0.10 - 17 August 2026 =
+* Added: Two new themes, Timeline and List.
 
-= 1.0.6 - 6 Aug 25 =
-* Integrate free SKD
+= 1.0.9 - 14 June 2026 =
+* Fixed: iframe issues in the latest WordPress version.
+* Fixed: Jump issue in smooth scroll.
+* Fixed: Anchor link issue.
+* Changed: Block icon color.
 
-= 1.0.5 - 15 May 25 =
-* Fixed navigation
+= 1.0.8 - 29 April 2026 =
+* Added: Nested heading option.
 
-= 1.0.3 - 21 April 25 =
-* Fixed toggle icon
+= 1.0.7 - 10 March 2026 =
+* Fixed: Heading innerTag remove issue.
 
-= 1.0.2 - 16 April 25 =
-* Update readme and block icon
+= 1.0.6 - 06 August 2025 =
+* Added: Free SDK integration.
 
-= 1.0.1 - 30 Mar 25 =
-* Improvements
+= 1.0.5 - 15 May 2025 =
+* Fixed: Navigation.
+
+= 1.0.3 - 21 April 2025 =
+* Fixed: Toggle icon.
+
+= 1.0.2 - 16 April 2025 =
+* Updated: Readme and block icon.
+
+= 1.0.1 - 30 March 2025 =
+* Improvements.
 
 = 1.0.0 =
-* Initial Release
+* Initial Release.
 
 
 == External Service Integration ==

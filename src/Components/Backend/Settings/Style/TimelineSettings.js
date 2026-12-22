@@ -2,12 +2,14 @@ import { PanelBody, RangeControl } from "@wordpress/components";
 import { withSelect } from "@wordpress/data";
 import { __ } from "@wordpress/i18n";
 import { Fragment } from "react";
-import { Device, ShadowControl,ColorControl} from "../../../../../../bpl-tools/Components";
+import { Device, ShadowControl, ColorControl, Typography } from "../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
 import RangeUnitControl from "../../Panel/RangeUnitControl/RangeUnitControl";
 import { Tab } from "../../Panel/Tab/Tab";
 const TimelineSettings = ({ attributes, setAttributes, device }) => {
   const { slideTitle, slideList, boxList } = attributes;
+
+
   return (
     <Fragment>
       <PanelBody className="bPlPanelBody" title={__("Timeline", "table-of-content-block")} initialOpen={true}>
@@ -84,7 +86,10 @@ const TimelineSettings = ({ attributes, setAttributes, device }) => {
               }
             />
           </div>
-          <div style={{ marginTop: "10px" }} className="panelPosition">
+
+          <Typography className='mt10' value={slideList.typo} onChange={val => setAttributes({ slideList: updateData(slideList, val, 'typo') })} />
+
+          {/* <div style={{ marginTop: "10px" }} className="panelPosition">
             <Device className="devicePosition" style={{ left: "110px" }} />
             <RangeUnitControl
               label={__("List Font Size", "table-of-content-block")}
@@ -97,7 +102,7 @@ const TimelineSettings = ({ attributes, setAttributes, device }) => {
                 })
               }
             />
-          </div>
+          </div> */}
         </div>
 
         <div style={{ marginTop: "10px" }}>

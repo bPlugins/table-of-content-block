@@ -1,7 +1,7 @@
 import "./panelAlign.scss";
 
 const PanelAlign = (props) => {
-  const { label, options, onChange = () => {}, value, style, labelPosition = "left", className, activeBg = "#4527a4", activeColor = "#fff", hoverBg = "#ebebeb", hoverColor, iconHeight = "18px", iconWidth = "auto" } = props;
+  const { label, options, onChange = () => { }, value, style, labelPosition = "left", className, activeBg = "#146EF5", activeColor = "#fff", hoverBg = "#ebebeb", hoverColor, iconHeight = "18px", iconWidth = "auto" } = props;
   const labelAlign = labelPosition == "left" || labelPosition == "right";
   const id = Math.floor(Math.random() * 99999999);
   return (

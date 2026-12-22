@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingSl) => {
+const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingSl, blockWrapper) => {
   const [content, setContent] = useState([]);
   const [savedElements, setSavedElements] = useState([]);
 
+  const doc = blockWrapper?.ownerDocument || blockWrapper || document;
   const processHeadingElement = useCallback((headingElement) => {
     if (headingElement.className === titleHeadingSl) return null;
 
@@ -74,15 +75,15 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
           ':scope > span[id^="bppb-heading-anchor-"]'
         );
         if (hasExistingId?.length > 1) {
-            Array.from(hasExistingId).forEach(child => {
-              if (child.getAttribute('id') !== `bppb-heading-anchor-${index}`) {
-                child.remove();
-              }
-            });
+          Array.from(hasExistingId).forEach(child => {
+            if (child.getAttribute('id') !== `bppb-heading-anchor-${index}`) {
+              child.remove();
+            }
+          });
           return;
         }
         if (hasExistingId[0]?.getAttribute('id') !== `bppb-heading-anchor-${index}`) {
-          const span = document.createElement("span");
+          const span = doc?.createElement("span");
           span.setAttribute("id", `bppb-heading-anchor-${index}`);
           headingElement.insertAdjacentElement("afterbegin", span);
         }
@@ -128,11 +129,10 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
       // addAnchorsToHeadings(headingElements);
 
 
-      const root = document.querySelector(".wp-block-post-content");
-      if (!root) return;
-
+      const root = doc?.querySelector(".wp-block-post-content");
+      if (!root && !blockWrapper) return;
       const selectorString = tagName.join(", ");
-      const headingElements = root.querySelectorAll(selectorString);
+      const headingElements = root?.querySelectorAll(selectorString);
       if (!headingElements?.length) return;
 
       // Process heading elements
@@ -144,7 +144,7 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
       addAnchorsToHeadings(headingElements);
 
       // Process title
-      const title = document.querySelector(titleSl);
+      const title = doc?.querySelector(titleSl);
       const removeAttrHeading = title?.querySelector(titleTag);
       processTitleHeading(removeAttrHeading, titleText);
 
@@ -152,7 +152,7 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
     };
 
     fetchAndProcessHeadings();
-  }, [tagName, titleTag, titleText, titleSl, processHeadingElement, addAnchorsToHeadings, processTitleHeading]);
+  }, [tagName, titleTag, titleText, titleSl, processHeadingElement, addAnchorsToHeadings, processTitleHeading, blockWrapper]);
 
   return { savedElements, content };
 };

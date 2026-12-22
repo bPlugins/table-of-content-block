@@ -9,9 +9,10 @@ const Style = ({ attributes, id }) => {
   const title = `${titleWrapper} .tbcn-content-table-title`;
   const panelWrapper = `${accordion} .tbcn-panel`;
   const panelLists = `${panelWrapper} .tbcn-panel-table-container-order-list`;
-  const panelItem = `${panelLists} .tbcn-panel-table-list-items`;
+  const panelItem = `${panelLists} :where(.tbcn-panel-table-list-items)`;
+  const listItemWrapperSl = `${panelItem} .bblocks-tbcn-list-item-content`;
 
-  const listSl = `${blockWrapper} ol>li>a.tbcn-table-content-anchor-list`;
+  const listSl = `${blockWrapper} :where(a.tbcn-table-content-anchor-list)`;
   return (
     <>
       <style>
@@ -51,9 +52,7 @@ const Style = ({ attributes, id }) => {
           ? `
           
         ${panelLists}{
-          list-style-type:decimal;
           margin:0px;
-          margin-left:${boxList.padding.desktop?.left};
         }
         ${panelItem}::marker{
           color:${markup.color};
@@ -69,7 +68,7 @@ const Style = ({ attributes, id }) => {
           align-items:center;
           gap:5px;
         }
-        ${panelItem}>span>svg{
+        ${listItemWrapperSl}>span>svg{
           color:${markup.color};
           fill:${markup.color};
           height:${markup.markupSize.desktop} !important;
@@ -140,7 +139,6 @@ const Style = ({ attributes, id }) => {
         ${panelLists}{
           list-style-type:decimal;
           margin:0px;
-          margin-left:${boxList.padding.desktop?.left};
         }
         ${panelItem}::marker{
           color:${markup.color};
@@ -204,7 +202,6 @@ const Style = ({ attributes, id }) => {
         ${panelLists}{
           list-style-type:decimal;
           margin:0px;
-          margin-left:${boxList.padding.tablet?.left};
         }
         ${panelItem}::marker{
           color:${markup.color};
@@ -269,7 +266,6 @@ const Style = ({ attributes, id }) => {
         ${panelLists}{
           list-style-type:decimal;
           margin:0px;
-          margin-left:${boxList.padding.mobile?.left};
         }
         ${panelItem}::marker{
           color:${markup.color};

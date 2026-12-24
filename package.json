@@ -1,6 +1,6 @@
 {
   "name": "table-of-content-block",
-  "version": "1.0.11",
+  "version": "1.0.10",
   "description": "Automatically generates a table of contents for a WordPress post or page.",
   "author": "Wasek Bellah",
   "license": "GPL-3.0-or-later",

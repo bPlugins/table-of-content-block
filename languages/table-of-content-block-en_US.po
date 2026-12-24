@@ -2,7 +2,7 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Table Of Content Block 1.0.11\n"
+"Project-Id-Version: Table Of Content Block 1.0.10\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/table-of-content-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"

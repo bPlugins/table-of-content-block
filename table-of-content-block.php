@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Table Of Content Block
  * Description: The Table of Contents block automatically generates a table of contents for your WordPress post or page.
- * Version: 1.0.11
+ * Version: 1.0.10
  * Author: bPlugins
  * Author URI: https://bplugins.com
  * Requires at least: 6.5
@@ -18,7 +18,7 @@ if ( !defined( 'ABSPATH' ) ) { exit; }
 // Another copy of this plugin is already running: this one stays idle
 if ( !function_exists( 'tbcnb_fs' ) ) {
 	// Constant
-	define( 'TBCNB_VERSION', '1.0.11' );
+	define( 'TBCNB_VERSION', '1.0.10' );
 	define( 'TBCNB_DIR_URL', plugin_dir_url( __FILE__ ) );
 	define( 'TBCNB_DIR_PATH', plugin_dir_path( __FILE__ ) );
 

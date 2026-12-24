@@ -1,4 +1,10 @@
 <?php
+
+if (! defined('ABSPATH')) {
+    exit;
+}
+
+if (!class_exists('FS_Lite')) {
 class FS_Lite
 {
     protected const FS_VERSION = '2.5.12';
@@ -44,13 +50,7 @@ class FS_Lite
     {
         $plugin_data = \get_plugin_data($this->__FILE__);
         $this->plugin_name = $plugin_data['Name'];
-        $this->version = $this->isLocalhost() ? time() : $plugin_data['Version'];
-    }
-
-    protected function isLocalhost(): bool
-    {
-        return isset($_SERVER['HTTP_HOST']) &&
-            sanitize_text_field(wp_unslash($_SERVER['HTTP_HOST'])) === 'localhost';
+        $this->version = $plugin_data['Version'];
     }
 
     public function get_anonymous_id(?int $blog_id = null): string
@@ -172,4 +172,5 @@ class FS_Lite
 
         return $data;
     }
+}
 }

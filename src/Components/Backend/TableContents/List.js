@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import NoHeading from "../../Common/NoHeading/NoHeading";
 import ListStyle from "../../Common/Styles/ListStyle";
 import DynamicTag from "../Panel/DynamicTag/DynamicTag";
@@ -9,9 +9,10 @@ import { headingTree } from "../../../utils/functions";
 const List = ({ attributes, setAttributes, id }) => {
   const { title, slideTitle, tagName, sticky, isNested = false } = attributes;
   const [contentsAttr, setContentsAttr] = useState();
-  const listRef = useRef(null);
+  // State, not a ref: the headings are read again once the element is on the page
+  const [wrapper, setWrapper] = useState(null);
 
-  const { content, savedElements } = useHeadingElements(tagName, title.tag, title.text, ".list-title", "tbcn-list-title-heading", listRef.current);
+  const { savedElements } = useHeadingElements(tagName, title.tag, title.text, ".list-title", "tbcn-list-title-heading", wrapper);
 
   useEffect(() => {
     if (savedElements) {
@@ -24,12 +25,12 @@ const List = ({ attributes, setAttributes, id }) => {
   return (
     <div>
       <ListStyle attributes={attributes} id={id} />
-      <div ref={listRef} className={`tbcn-list-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`}>
+      <div ref={setWrapper} className={`tbcn-list-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}`}>
         <div className="list-title">
           <DynamicTag className="tbcn-list-title-heading" style={{ color: slideTitle.titleColor }} tagName={title.tag} value={title.text} />
         </div>
         <>
-          {content?.length > 0 ? (
+          {savedElements.length > 0 ? (
             <RenderNestedListItems
               items={contentHeadings}
               contentsAttr={contentsAttr}

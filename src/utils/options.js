@@ -1,9 +1,9 @@
 import { __ } from "@wordpress/i18n";
 export const themes = [
-  { label: "Default", value: "default" },
+  { label: __("Default", "table-of-content-block"), value: "default" },
   // { label: "Slide", value: "slide" },
-  { label: "Timeline", value: "timeline" },
-  { label: "List", value: "list" },
+  { label: __("Timeline", "table-of-content-block"), value: "timeline" },
+  { label: __("List", "table-of-content-block"), value: "list" },
 ];
 
 export const htmlTags = [
@@ -18,8 +18,8 @@ export const htmlTags = [
 
 
 export const markups = [
-  { label: "Numbers", value: "decimal" },
-  { label: "Bullets", value: "disc" },
+  { label: __("Numbers", "table-of-content-block"), value: "decimal" },
+  { label: __("Bullets", "table-of-content-block"), value: "disc" },
 ];
 
 export const colorOptions = [
@@ -33,7 +33,7 @@ export const colorOptions = [
 ];
 
 export const generalStyleTabs = [
-  { name: "general", title: __("General", "b-blocks") },
-  { name: "style", title: __("Style", "b-blocks") },
-  {name:"advanced", title:__("Advanced", "b-blocks")}
+  { name: "general", title: __("General", "table-of-content-block") },
+  { name: "style", title: __("Style", "table-of-content-block") },
+  {name:"advanced", title:__("Advanced", "table-of-content-block")}
 ];

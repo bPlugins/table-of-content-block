@@ -36,8 +36,8 @@ const SlideSettings = ({ attributes, setAttributes, device }) => {
         />
 
         <div style={{ marginTop: "10px" }}>
-          <div style={{ marginTop: "10px" }} className="panelPosition">
-            <Device className="devicePosition" style={{ left: "70px" }} />
+          <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+            <Device className="tbcnb-device-position" style={{ left: "70px" }} />
             <RangeUnitControl
               label={__("Space Top", "table-of-content-block")}
               value={slideTitle.space[device]}
@@ -52,8 +52,8 @@ const SlideSettings = ({ attributes, setAttributes, device }) => {
             />
           </div>
 
-          <div style={{ marginTop: "10px" }} className="panelPosition">
-            <Device className="devicePosition" style={{ left: "90px" }} />
+          <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+            <Device className="tbcnb-device-position" style={{ left: "90px" }} />
             <RangeUnitControl
               label={__("Space Bottom", "table-of-content-block")}
               value={slideTitle.spaceBottom[device]}
@@ -77,8 +77,8 @@ const SlideSettings = ({ attributes, setAttributes, device }) => {
           }}
         >
           <strong style={{ marginBottom: "15px", color: "gray" }}>List Item</strong>
-          <div style={{ marginTop: "10px" }} className="panelPosition">
-            <Device className="devicePosition" style={{ left: "110px" }} />
+          <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+            <Device className="tbcnb-device-position" style={{ left: "110px" }} />
             <RangeUnitControl
               label={__("List Space Bottom", "table-of-content-block")}
               value={slideList.space[device]}
@@ -91,8 +91,8 @@ const SlideSettings = ({ attributes, setAttributes, device }) => {
               }
             />
           </div>
-          <div style={{ marginTop: "10px" }} className="panelPosition">
-            <Device className="devicePosition" style={{ left: "90px" }} />
+          <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+            <Device className="tbcnb-device-position" style={{ left: "90px" }} />
             <RangeUnitControl
               label={__("List Font Size", "table-of-content-block")}
               value={slideList.fontSize[device]}
@@ -110,8 +110,8 @@ const SlideSettings = ({ attributes, setAttributes, device }) => {
         <div style={{ marginTop: "10px" }}>
           <Tab
             options={[
-              { label: "Normal", value: "normal" },
-              { label: "Normal", value: "hover" },
+              { label: __("Normal", "table-of-content-block"), value: "normal" },
+              { label: __("Hover", "table-of-content-block"), value: "hover" },
             ]}
             value={boxList.txtStyle}
             onChange={(value) =>
@@ -205,6 +205,6 @@ const SlideSettings = ({ attributes, setAttributes, device }) => {
 
 export default withSelect((select) => {
   return {
-    device: select("core/edit-post").__experimentalGetPreviewDeviceType()?.toLowerCase(),
+    device: select("core/editor").getDeviceType()?.toLowerCase(),
   };
 })(SlideSettings);

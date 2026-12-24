@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { __ } from "@wordpress/i18n";
 import "./style.scss";
 const SelectTokenField = ({ multiple = true, defaultValue, value, onChange = () => {}, options = [] }) => {
   const [inputVal, setInputVal] = useState("");
@@ -30,7 +31,7 @@ const SelectTokenField = ({ multiple = true, defaultValue, value, onChange = () 
       <div className="bPl-single-token-field-wrapper" {...(multiple ? { style: { width: "100%" } } : {})} ref={toggleRef}>
         {!multiple && (
           <div onClick={() => setToggle(!toggle)} className={`bPl-single-token-field ${toggle ? "activeField" : ""}`}>
-            {activeItem ? <span className="bPl-token-field-value">{activeItem.label}</span> : <span className="bPl-token-field-value">Select an option</span>}
+            {activeItem ? <span className="bPl-token-field-value">{activeItem.label}</span> : <span className="bPl-token-field-value">{__("Select an option", "table-of-content-block")}</span>}
             <span onClick={() => onChange("")} className="bPl-xMark-icon">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512" height="14px">
                 <path d="M342.6 150.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L192 210.7 86.6 105.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L146.7 256 41.4 361.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L192 301.3 297.4 406.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L237.3 256 342.6 150.6z" />
@@ -49,7 +50,7 @@ const SelectTokenField = ({ multiple = true, defaultValue, value, onChange = () 
               <div onClick={() => setToggle(true)} className={`bPl-token-multiple-filed-wrapper-item ${toggle ? "focusItem" : ""}`} style={{ cursor: "text" }}>
                 {!toggle && !defaultWithValue?.length > 0 && (
                   <div className="bPl-empty-token-field">
-                    <span>Select an option</span>
+                    <span>{__("Select an option", "table-of-content-block")}</span>
                   </div>
                 )}
                 {activeMultipleItem?.map((item, i) => (
@@ -77,7 +78,8 @@ const SelectTokenField = ({ multiple = true, defaultValue, value, onChange = () 
                   onClick={() => {
                     if (multiple) {
                       if (defaultWithValue) {
-                        onChange([...defaultWithValue, option.value]);
+                        // A selected option is not added a second time
+                        onChange([...new Set([...defaultWithValue, option.value])]);
                       } else {
                         onChange([option.value]);
                       }

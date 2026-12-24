@@ -1,37 +1,1507 @@
-# Copyright (C) 2025 bPlugins
-# This file is distributed under the GPLv3.
+# Copyright (C) 2026 bPlugins
+# This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Table Of Content Block 1.0.5\n"
+"Project-Id-Version: Table Of Content Block 1.0.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/table-of-content-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2025-05-17T12:36:28+00:00\n"
+"POT-Creation-Date: 2026-12-23T10:57:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.10.0\n"
+"X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: table-of-content-block\n"
 
+#. 1: Number of demos, 2: Demo category name.
+#: build/index.js:1
+#: build/admin.js:1
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s"
+msgid_plural "<strong>%1$d</strong> demos in %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d: Number of demos. <search /> is replaced with the search term.
+#: build/index.js:1
+#: build/admin.js:1
+#, js-format
+msgid "<strong>%d</strong> demo matching \"<search />\""
+msgid_plural "<strong>%d</strong> demos matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d: Number of demos.
+#: build/index.js:1
+#: build/admin.js:1
+#, js-format
+msgid "<strong>%d</strong> demo"
+msgid_plural "<strong>%d</strong> demos"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Live Demos"
+msgstr ""
+
+#. %s: Plugin name.
+#: build/index.js:1
+#: build/admin.js:1
+#, js-format
+msgid "See the %s in action"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Browse ready-made demos - click any card to open the live demo in a new tab."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Search demos…"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Clear search"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "All"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "No demos found"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Try a different search or category."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Open demo"
+msgstr ""
+
+#. 1: Number of demos, 2: Demo category name. <search /> is replaced with the search term.
+#: build/index.js:1
+#: build/admin.js:1
+#, js-format
+msgid "<strong>%1$d</strong> demo in %2$s matching \"<search />\""
+msgid_plural "<strong>%1$d</strong> demos in %2$s matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Plugin from bPlugins"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Toggle navigation"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Lottie Player lets you embed any type of LottieFiles animations into WordPress Gutenberg blocks. Enhances your website with dynamic motion graphics."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "bBlocks enhances the Gutenberg editor with over 60 custom blocks for layout, content, and design, turning it into a powerful WordPress page builder."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "WooCommerce 3D product viewer and 3D model viewer with free AR. Rotate, zoom, place in room. GLB, glTF, OBJ, STL. Block, Elementor, shortcode."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Responsive HTML5 video player for WordPress. Embed MP4, WebM, OGG, YouTube & Vimeo with shortcodes or blocks – customizable, fast, SEO-friendly."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Embed PDF files in WordPress with a responsive PDF viewer, flipbook, shortcode and Gutenberg block, plus print, download and view analytics."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Advanced Post Block lets you add dynamic post grids, lists, sliders, and tickers. Filter content by category, tag, author, or custom post type."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Maximize your WordPress site's potential with our versatile HTML5 Audio Player plugin. Seamlessly play .mp3, .wav, .ogg, and more audio files."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Advance Custom HTML lets you write and display HTML, CSS, PHP, and other code snippets on WordPress with live preview and syntax highlighting."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Embed PDF, Word, Excel & PowerPoint in WordPress. PDF viewer, 3D flipbook and document library with Gutenberg block & Elementor widget."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Create responsive image and content carousels in Gutenberg. Captions, autoplay, effects, navigation – build elegant sliders with no code."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Responsive sliders from images, posts, WooCommerce, videos, feeds or blocks — 50+ templates and AI styling. Block editor & shortcode."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Made by bPlugins"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Discover more plugins from our team"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Hand-crafted WordPress plugins built with the same care and quality. Each one opens on WordPress's own install screen."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Search plugins…"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Sort by"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Popular"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Top Rated"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "A–Z"
+msgstr ""
+
+#. %d: Number of plugins. <search /> is replaced with the search term.
+#: build/index.js:1
+#: build/admin.js:1
+#, js-format
+msgid "<strong>%d</strong> plugin matching \"<search />\""
+msgid_plural "<strong>%d</strong> plugins matching \"<search />\""
+msgstr[0] ""
+msgstr[1] ""
+
+#. %d: Number of plugins.
+#: build/index.js:1
+#: build/admin.js:1
+#, js-format
+msgid "<strong>%d</strong> plugin"
+msgid_plural "<strong>%d</strong> plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "No plugins match"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Try a different keyword."
+msgstr ""
+
+#. %s: Plugin rating, e.g. 4.5.
+#: build/index.js:1
+#: build/admin.js:1
+#, js-format
+msgid "%s out of 5"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Activate in Plugins"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "View & Install"
+msgstr ""
+
+#. %s: Number of active installations, e.g. 20k.
+#: build/index.js:1
+#: build/admin.js:1
+#, js-format
+msgid "%s+ active installs"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Active"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Release Notes(Changelog)..."
+msgstr ""
+
+#: build/index.js:1
+msgid "Animation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Type"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duration (s)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Delay (s)"
+msgstr ""
+
+#: build/index.js:1
+msgid "Border & Shadow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover Transition"
+msgstr ""
+
+#: build/index.js:1
+msgid "Borders"
+msgstr ""
+
+#: build/index.js:1
+msgid "Border Radius"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shadow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom CSS"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background Type"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover Background Type"
+msgstr ""
+
+#: build/index.js:1
+msgid "Leave blank if you don't want to use/apply this option."
+msgstr ""
+
+#: build/index.js:1
+msgid "Responsive Control"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hide on Desktop"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hide on Tablet"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hide on Mobile"
+msgstr ""
+
+#: build/index.js:1
+msgid "Visibility"
+msgstr ""
+
+#: build/index.js:1
+msgid "Z Index"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overflow"
+msgstr ""
+
+#. %s: Background control name, e.g. Background.
+#: build/index.js:1
+msgid "%s Video"
+msgstr ""
+
+#: build/index.js:1
+msgid "Upload Video"
+msgstr ""
+
+#: build/index.js:1
+msgid "Inline Upload"
+msgstr ""
+
+#: build/index.js:1
+msgid "Insert your video link.."
+msgstr ""
+
+#: build/index.js:1
+msgid "Loop"
+msgstr ""
+
+#. %s: Background control name, e.g. Background.
+#: build/index.js:1
+msgid "%s Color"
+msgstr ""
+
+#. %s: Background control name, e.g. Background.
+#: build/index.js:1
+msgid "%s Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Upload Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "X Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Y Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Attachment"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat"
+msgstr ""
+
+#: build/index.js:1
+msgid "Size"
+msgstr ""
+
+#: build/index.js:1
+msgid "Width"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fixed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Scroll"
+msgstr ""
+
+#: build/index.js:1
+msgid "Center Center"
+msgstr ""
+
+#: build/index.js:1
+msgid "Center Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Center Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Center"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom Center"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat-X"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat-Y"
+msgstr ""
+
+#: build/index.js:1
+msgid "No-Repeat"
+msgstr ""
+
+#: build/index.js:1
+msgid "Default"
+msgstr ""
+
+#: build/index.js:1
+msgid "Auto"
+msgstr ""
+
+#: build/index.js:1
+msgid "Cover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Contain"
+msgstr ""
+
+#: build/index.js:1
+msgid "Custom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gradient"
+msgstr ""
+
+#: build/index.js:1
+msgid "Image"
+msgstr ""
+
+#: build/index.js:1
+msgid "Video"
+msgstr ""
+
+#. %d: Button number.
+#: build/index.js:1
+msgid "Button %d"
+msgstr ""
+
+#: build/index.js:1
+msgid "Button Group"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Size:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overlay Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Clear"
+msgstr ""
+
+#: build/index.js:1
+msgid "Type:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Attachment:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Initial"
+msgstr ""
+
+#: build/index.js:1
+msgid "Local"
+msgstr ""
+
+#: build/index.js:1
+msgid "No Repeat"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat X"
+msgstr ""
+
+#: build/index.js:1
+msgid "Repeat Y"
+msgstr ""
+
+#: build/index.js:1
+msgid "Solid"
+msgstr ""
+
+#: build/index.js:1
+msgid "Edit Content"
+msgstr ""
+
+#: build/index.js:1
+msgid "Reset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Palette"
+msgstr ""
+
+#: build/index.js:1
+msgid "Global Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Customize"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme Colors"
+msgstr ""
+
+#: build/index.js:1
+msgid "Colors:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dimension"
+msgstr ""
+
+#: build/index.js:1
+msgid "Min Width"
+msgstr ""
+
+#: build/index.js:1
+msgid "Max Width"
+msgstr ""
+
+#: build/index.js:1
+msgid "Height"
+msgstr ""
+
+#: build/index.js:1
+msgid "Min Height"
+msgstr ""
+
+#: build/index.js:1
+msgid "Max Height"
+msgstr ""
+
+#: build/index.js:1
+msgid "Padding"
+msgstr ""
+
+#: build/index.js:1
+msgid "Margin"
+msgstr ""
+
+#: build/index.js:1
+msgid "Gradient Type"
+msgstr ""
+
+#: build/index.js:1
+msgid "Linear"
+msgstr ""
+
+#: build/index.js:1
+msgid "Radial"
+msgstr ""
+
+#: build/index.js:1
+msgid "Radial Type"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ellipse"
+msgstr ""
+
+#: build/index.js:1
+msgid "Circle"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Center X Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Center Y Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Angle"
+msgstr ""
+
+#: build/index.js:1
+msgid "Help"
+msgstr ""
+
+#: build/index.js:1
+msgid "Read Documentation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Contact Support"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rate Plugin"
+msgstr ""
+
+#: build/index.js:1
+msgid "Other Plugins"
+msgstr ""
+
+#: build/index.js:1
+msgid "Select Icon:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search & Select Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon Size:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color Type:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon Color:"
+msgstr ""
+
+#: build/index.js:1
+msgid "All Icons"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon Library"
+msgstr ""
+
+#: build/index.js:1
+msgid "Filter by name..."
+msgstr ""
+
+#: build/index.js:1
+msgid "Could not load the icons. Please close and reopen the library to try again."
+msgstr ""
+
+#: build/index.js:1
+msgid "Loading icons..."
+msgstr ""
+
+#: build/index.js:1
+msgid "No icons found matching your search."
+msgstr ""
+
+#: build/index.js:1
+msgid "Insert"
+msgstr ""
+
+#: build/index.js:1
+msgid "Duplicate"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove"
+msgstr ""
+
+#: build/index.js:1
+msgid "Item"
+msgstr ""
+
+#. 1: Item label, e.g. Card. 2: Item number.
+#: build/index.js:1
+msgid "%1$s %2$d:"
+msgstr ""
+
+#. %s: Item label, e.g. Slide.
+#: build/index.js:1
+msgid "Add New %s"
+msgstr ""
+
+#: build/index.js:1
+msgid "Loading..."
+msgstr ""
+
+#: build/index.js:1
+msgid "Choose"
+msgstr ""
+
+#: build/index.js:1
+msgid "Paste or type a image URL"
+msgstr ""
+
+#. %s: Media type name, e.g. image.
+#: build/index.js:1
+msgid "Upload %s"
+msgstr ""
+
+#. 1: Media type name, e.g. image.
+#: build/index.js:1
+msgid "Upload a %1$s or paste/write %1$s url to get started."
+msgstr ""
+
+#: build/index.js:1
+msgid "Upload"
+msgstr ""
+
+#: build/index.js:1
+msgid "Or"
+msgstr ""
+
+#: build/index.js:1
+msgid "URL"
+msgstr ""
+
+#: build/index.js:1
+msgid "Apply"
+msgstr ""
+
+#: build/index.js:1
+msgid "Edit Image:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enter URL"
+msgstr ""
+
+#: build/index.js:1
+msgid "Normal"
+msgstr ""
+
+#: build/index.js:1
+msgid "Multiply"
+msgstr ""
+
+#: build/index.js:1
+msgid "Screen"
+msgstr ""
+
+#: build/index.js:1
+msgid "Darken"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lighten"
+msgstr ""
+
+#: build/index.js:1
+msgid "Color Dodge"
+msgstr ""
+
+#: build/index.js:1
+msgid "Luminosity"
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overlay"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overlay Position"
+msgstr ""
+
+#: build/index.js:1
+msgid "Opacity"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blend Mode"
+msgstr ""
+
+#: build/index.js:1
+msgid "CSS Filter"
+msgstr ""
+
+#: build/index.js:1
+msgid "None"
+msgstr ""
+
+#: build/index.js:1
+msgid "Filter"
+msgstr ""
+
+#: build/index.js:1
+msgid "Backdrop Filter"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blur"
+msgstr ""
+
+#: build/index.js:1
+msgid "Brightness"
+msgstr ""
+
+#: build/index.js:1
+msgid "Contrast"
+msgstr ""
+
+#: build/index.js:1
+msgid "Saturation"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hue"
+msgstr ""
+
+#: build/index.js:1
+msgid "Select an option"
+msgstr ""
+
+#: build/index.js:1
+msgid "Separator"
+msgstr ""
+
+#: build/index.js:1
+msgid "Width:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Height:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Add New Shadow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shadow:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Horizontal Offset:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Vertical Offset:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blur:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Blur cannot be negative value!"
+msgstr ""
+
+#: build/index.js:1
+msgid "Spreed:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Shadow Inset?"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sort:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Drag and drop to sort"
+msgstr ""
+
+#: build/index.js:1
+msgid "Google Fonts are off."
+msgstr ""
+
+#: build/index.js:1
+msgid "This font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/index.js:1
+msgid "Turn on Google Fonts"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ask an administrator to turn on Google Fonts."
+msgstr ""
+
+#: build/index.js:1
+msgid "Load Google Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Weight:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Size:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Style:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Transform:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Decoration:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Height:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Letter Spacing:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Typography:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Font Family:"
+msgstr ""
+
+#: build/index.js:1
+msgid "Search Font"
+msgstr ""
+
+#: build/index.js:1
+msgid "Capitalize"
+msgstr ""
+
+#: build/index.js:1
+msgid "Uppercase"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lowercase"
+msgstr ""
+
+#: build/index.js:1
+msgid "Underline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Overline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Line Through"
+msgstr ""
+
+#: build/index.js:1
+msgid "Italic"
+msgstr ""
+
+#: build/index.js:1
+msgid "Oblique"
+msgstr ""
+
+#: build/index.js:1
+msgid "Need more block like this? Checkout the bundle ➡ <a>bBlocks</a>"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dashed"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom In Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dotted"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Zoom Out Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Double"
+msgstr ""
+
+#: build/index.js:1
+msgid "Groove"
+msgstr ""
+
+#: build/index.js:1
+msgid "Inset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Outset"
+msgstr ""
+
+#: build/index.js:1
+msgid "Ridge"
+msgstr ""
+
+#: build/index.js:1
+msgid "All Sides"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Right Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Top Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Right Bottom Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Rose Pink"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hover"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sky Blue"
+msgstr ""
+
+#: build/index.js:1
+msgid "Sunset Orange"
+msgstr ""
+
+#: build/index.js:1
+msgid "Emerald Green"
+msgstr ""
+
+#: build/index.js:1
+msgid "Lavender Red"
+msgstr ""
+
+#: build/index.js:1
+msgid "Violet Purple"
+msgstr ""
+
+#: build/index.js:1
+msgid "Hidden"
+msgstr ""
+
+#: build/index.js:1
+msgid "Visible"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Up Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down Left"
+msgstr ""
+
+#: build/index.js:1
+msgid "Fade Down Right"
+msgstr ""
+
+#: build/index.js:1
+msgid "Flip Left"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Settings"
+msgstr ""
+
+#: build/index.js:1
+msgid "Minimize Box"
+msgstr ""
+
+#: build/index.js:1
+msgid "Expand Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Collapse Icon"
+msgstr ""
+
+#: build/index.js:1
+#: includes/Dashboard.php:35
+#: includes/Dashboard.php:36
+msgid "Table of Contents"
+msgstr ""
+
+#: build/index.js:1
+msgid "Title"
+msgstr ""
+
+#: build/index.js:1
+msgid "Title Tag"
+msgstr ""
+
+#: build/index.js:1
+msgid "Anchors By Tags"
+msgstr ""
+
+#: build/index.js:1
+msgid "Headings are displayed in a hierarchical structure."
+msgstr ""
+
+#: build/index.js:1
+msgid "Enable Nesting"
+msgstr ""
+
+#: build/index.js:1
+msgid "Theme"
+msgstr ""
+
+#: build/index.js:1
+msgid "Markup view"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Header"
+msgstr ""
+
+#: build/index.js:1
+msgid "Text Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Background Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Marker"
+msgstr ""
+
+#: build/index.js:1
+msgid "Icon Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Separator Width"
+msgstr ""
+
+#: build/index.js:1
+msgid "Separator Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "List Item"
+msgstr ""
+
+#: build/index.js:1
+msgid "List"
+msgstr ""
+
+#: build/index.js:1
+msgid "Heading"
+msgstr ""
+
+#: build/index.js:1
+msgid "Title Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bar Color"
+msgstr ""
+
+#: build/index.js:1
+msgid "Space Top"
+msgstr ""
+
+#: build/index.js:1
+msgid "Space Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "List Space Bottom"
+msgstr ""
+
+#: build/index.js:1
+msgid "Slide"
+msgstr ""
+
+#: build/index.js:1
+msgid "List Font Size"
+msgstr ""
+
+#: build/index.js:1
+msgid "Container"
+msgstr ""
+
+#: build/index.js:1
+msgid "Timeline"
+msgstr ""
+
+#: build/index.js:1
+msgid "Dots"
+msgstr ""
+
+#: build/index.js:1
+msgid "Box Shadow"
+msgstr ""
+
+#: build/index.js:1
+msgid "Tree Color"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Our Plugins"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Could not save the setting. Reload the page and try again."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Manage plugin preferences"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Control how Table of Contents behaves on your site."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Your data is protected"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "When this is on, a font chosen in the Typography settings of a Table of Contents block loads from Google Fonts, in the editor and on your site. The browser of each visitor then requests the font from Google, which receives their IP address. When it is off, nothing is requested from Google and the chosen font shows only if your theme or the visitor's device has it."
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Load Google Fonts"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Google Fonts are ON"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Google Fonts are OFF"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Chosen fonts load from Google"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Nothing is loaded from Google"
+msgstr ""
+
+#: build/index.js:1
+#: build/admin.js:1
+msgid "Saving…"
+msgstr ""
+
+#: build/index.js:1
+msgid "Numbers"
+msgstr ""
+
+#: build/index.js:1
+msgid "Bullets"
+msgstr ""
+
+#: build/index.js:1
+msgid "General"
+msgstr ""
+
+#: build/index.js:1
+msgid "Style"
+msgstr ""
+
+#: build/index.js:1
+msgid "Advanced"
+msgstr ""
+
 #. Plugin Name of the plugin
-#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content-block\table-of-content-block.php
+#: table-of-content-block.php
 msgid "Table Of Content Block"
 msgstr ""
 
 #. Description of the plugin
-#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content-block\table-of-content-block.php
+#: table-of-content-block.php
 msgid "The Table of Contents block automatically generates a table of contents for your WordPress post or page."
 msgstr ""
 
 #. Author of the plugin
-#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content-block\table-of-content-block.php
+#: table-of-content-block.php
 msgid "bPlugins"
 msgstr ""
 
 #. Author URI of the plugin
-#: D:\wp\websites\muradwahid\app\public\wp-content\plugins\table-of-content-block\table-of-content-block.php
+#: table-of-content-block.php
 msgid "https://bplugins.com"
+msgstr ""
+
+#: includes/Dashboard.php:29
+msgid "Setting saved."
+msgstr ""
+
+#: table-of-content-block.php:133
+msgid "No headings were found on this page!"
 msgstr ""
 
 #: build/block.json

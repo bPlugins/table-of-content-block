@@ -23,7 +23,7 @@ const StickySettings = ({ attributes, setAttributes, device }) => {
       />
       {sticky.toggle && (
         <>
-          <Label>{__("Sticky on", "b-blocks")}</Label>
+          <Label>{__("Sticky on", "table-of-content-block")}</Label>
           <SelectTokenField
             options={[
               { label: "Desktop", value: "Desktop" },
@@ -77,10 +77,10 @@ const StickySettings = ({ attributes, setAttributes, device }) => {
               }
             />
           </div>
-          <div style={{ marginTop: "10px" }} className="panelPosition">
-            <Device className="devicePosition" />
+          <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+            <Device className="tbcnb-device-position" />
             <RangeUnitControl
-              label={__(`${sticky.horizonAlign === "left" ? "Left" : "Right"}`, "table-of-content-block")}
+              label={sticky.horizonAlign === "left" ? __("Left", "table-of-content-block") : __("Right", "table-of-content-block")}
               value={sticky[sticky.horizonAlign][device]}
               min={0}
               max={sticky[sticky.horizonAlign][device].includes("px") ? 1000 : 100}
@@ -93,10 +93,10 @@ const StickySettings = ({ attributes, setAttributes, device }) => {
           </div>
 
           {sticky.verticalAlign !== "center" && (
-            <div style={{ marginTop: "10px" }} className="panelPosition">
-              <Device className="devicePosition" style={{ left: "50px" }} />
+            <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+              <Device className="tbcnb-device-position" style={{ left: "50px" }} />
               <RangeUnitControl
-                label={__(`${sticky.verticalAlign === "top" ? "Top" : "Bottom"}`, "table-of-content-block")}
+                label={sticky.verticalAlign === "top" ? __("Top", "table-of-content-block") : __("Bottom", "table-of-content-block")}
                 value={sticky[sticky.verticalAlign][device]}
                 min={0}
                 max={sticky[sticky.verticalAlign][device].includes("px") ? 1000 : 100}
@@ -109,8 +109,8 @@ const StickySettings = ({ attributes, setAttributes, device }) => {
             </div>
           )}
 
-          <div style={{ marginTop: "10px" }} className="panelPosition">
-            <Device className="devicePosition" style={{ left: "55px" }} />
+          <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+            <Device className="tbcnb-device-position" style={{ left: "55px" }} />
             <RangeControl
               label={__("Z-Index", "table-of-content-block")}
               value={sticky.zIndex[device]}
@@ -131,6 +131,6 @@ const StickySettings = ({ attributes, setAttributes, device }) => {
 
 export default withSelect((select) => {
   return {
-    device: select("core/edit-post").__experimentalGetPreviewDeviceType()?.toLowerCase(),
+    device: select("core/editor").getDeviceType()?.toLowerCase(),
   };
 })(StickySettings);

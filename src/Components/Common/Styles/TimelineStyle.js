@@ -1,8 +1,9 @@
 import React from "react";
 import {getMultiShadowCSS, getTypoCSS, isValidCSS } from "../../../../../bpl-tools/utils/getCSS";
+import { cleanCSSValues } from "../../../utils/functions";
 
 const TimelineStyle = ({ attributes, id }) => {
-  const {sticky, slideTitle, slideList, boxList } = attributes;
+  const {sticky, slideTitle, slideList, boxList } = cleanCSSValues(attributes);
   const blockSl = `#${id}`;
   const timelineSl = `${blockSl} .tbcn-timeline-container`;
   const titleContainer = `${timelineSl} .tbcn-timeline-title-container`;
@@ -74,7 +75,7 @@ const TimelineStyle = ({ attributes, id }) => {
     }`
       )
       .join("")}
-    ${sticky.verticalAlign === "center" ? `${timelineSl}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+    ${sticky.verticalAlign === "center" ? `${timelineSl}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
 
 
     @media screen and (min-width: 1024px) {
@@ -85,7 +86,6 @@ const TimelineStyle = ({ attributes, id }) => {
     }
     ${timelineItem} {
       margin-bottom:${slideList.space.desktop};
-      margin-left:25px;
     }
     ${timelineItem}>a {
       text-decoration: none;
@@ -109,7 +109,7 @@ const TimelineStyle = ({ attributes, id }) => {
     }`
       )
       .join("")}
-    ${sticky.verticalAlign === "center" ? `${timelineSl}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}  
+    ${sticky.verticalAlign === "center" ? `${timelineSl}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}  
     }
     @media only screen and (min-width:641px) and (max-width: 1024px) {
     ${timelineTitle} {
@@ -132,7 +132,7 @@ const TimelineStyle = ({ attributes, id }) => {
       (val) => `${timelineSl}.sticky.${val}{
     ${val}:${sticky[val].tablet};
     }`
-    )}
+    ).join("")}
 
     ${["top", "bottom"]
       .map(
@@ -141,7 +141,7 @@ const TimelineStyle = ({ attributes, id }) => {
     }`
       )
       .join("")}
-    ${sticky.verticalAlign === "center" ? `${timelineSl}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+    ${sticky.verticalAlign === "center" ? `${timelineSl}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
 
     }
     @media only screen and (max-width: 640px) {
@@ -169,12 +169,12 @@ const TimelineStyle = ({ attributes, id }) => {
     }`
       )
       .join("")}
-    ${sticky.verticalAlign === "center" ? `${timelineSl}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+    ${sticky.verticalAlign === "center" ? `${timelineSl}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
     ${["left", "right"].map(
       (val) => `${timelineSl}.sticky.${val}{
     ${val}:${sticky[val].mobile};
     }`
-    )}
+    ).join("")}
     }
 `}
       </style>

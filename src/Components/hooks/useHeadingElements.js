@@ -69,42 +69,16 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
   const addAnchorsToHeadings = useCallback((headingElements) => {
     Array.from(headingElements).forEach((headingElement, index) => {
       if (headingElement.className == titleHeadingSl) return;
-      if (headingElement?.children) {
-        // const hasExistingId = Array.from(headingElement?.children).some(child => child.getAttribute("id")?.startsWith("bppb-heading-anchor-"))
-        const hasExistingId = headingElement.querySelectorAll(
-          ':scope > span[id^="bppb-heading-anchor-"]'
-        );
-        if (hasExistingId?.length > 1) {
-          Array.from(hasExistingId).forEach(child => {
-            if (child.getAttribute('id') !== `bppb-heading-anchor-${index}`) {
-              child.remove();
-            }
-          });
-          return;
-        }
-        if (hasExistingId[0]?.getAttribute('id') !== `bppb-heading-anchor-${index}`) {
-          const span = doc?.createElement("span");
-          span.setAttribute("id", `bppb-heading-anchor-${index}`);
-          headingElement.insertAdjacentElement("afterbegin", span);
-        }
-        // if (!hasExistingId) {
-        //   const span = document.createElement("span");
-        //   span.setAttribute("id", `bppb-heading-anchor-${index}`);
-        //   headingElement.insertAdjacentElement("afterbegin", span);
-        // }
+      const id = `bppb-heading-anchor-${index}`;
+      const anchors = Array.from(headingElement.querySelectorAll(':scope > span[id^="bppb-heading-anchor-"]'));
+      anchors.filter(anchor => anchor.id !== id).forEach(anchor => anchor.remove());
+
+      if (!anchors.some(anchor => anchor.id === id)) {
+        const span = doc?.createElement("span");
+        span.setAttribute("id", id);
+        headingElement.insertAdjacentElement("afterbegin", span);
       }
     });
-  }, []);
-
-  const processTitleHeading = useCallback((removeAttrHeading, titleText) => {
-    if (!removeAttrHeading) return;
-
-    if (removeAttrHeading.tagName.toLowerCase() !== "div") {
-      const removeSpan = removeAttrHeading.querySelector("span");
-      removeSpan?.remove();
-    }
-
-    removeAttrHeading.innerHTML = titleText;
   }, []);
 
   useEffect(() => {
@@ -131,28 +105,27 @@ const useHeadingElements = (tagName, titleTag, titleText, titleSl, titleHeadingS
 
       const root = doc?.querySelector(".wp-block-post-content");
       if (!root && !blockWrapper) return;
-      const selectorString = tagName.join(", ");
-      const headingElements = root?.querySelectorAll(selectorString);
-      if (!headingElements?.length) return;
+      const headingElements = tagName.length ? root?.querySelectorAll(tagName.join(", ")) : [];
+      if (!headingElements?.length) {
+        setSavedElements([]);
+        setContent([]);
+        return;
+      }
 
-      // Process heading elements
+      // First the anchors: each saved heading keeps the id of its anchor
+      addAnchorsToHeadings(headingElements);
+
       const elements = Array.from(headingElements)
         .map(processHeadingElement)
         .filter(Boolean);
 
       setSavedElements(elements);
-      addAnchorsToHeadings(headingElements);
-
-      // Process title
-      const title = doc?.querySelector(titleSl);
-      const removeAttrHeading = title?.querySelector(titleTag);
-      processTitleHeading(removeAttrHeading, titleText);
 
       setContent(headingElements);
     };
 
     fetchAndProcessHeadings();
-  }, [tagName, titleTag, titleText, titleSl, processHeadingElement, addAnchorsToHeadings, processTitleHeading, blockWrapper]);
+  }, [tagName, titleTag, titleText, titleSl, processHeadingElement, addAnchorsToHeadings, blockWrapper]);
 
   return { savedElements, content };
 };

@@ -57,8 +57,8 @@ const BoxStyle = ({ attributes, setAttributes, device }) => {
       />
 
       {theme !== "default" && (
-        <div className="panelPosition">
-          <Device className="devicePosition" style={{ left: "60px" }} />
+        <div className="tbcnb-panel-position">
+          <Device className="tbcnb-device-position" style={{ left: "60px" }} />
           <BoxControl
             label={__("Padding", "table-of-content-block")}
             values={table.padding[device]}
@@ -82,6 +82,6 @@ const BoxStyle = ({ attributes, setAttributes, device }) => {
 };
 export default withSelect((select) => {
   return {
-    device: select("core/edit-post").__experimentalGetPreviewDeviceType()?.toLowerCase(),
+    device: select("core/editor").getDeviceType()?.toLowerCase(),
   };
 })(BoxStyle);

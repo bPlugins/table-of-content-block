@@ -1,2 +1,8 @@
 node_modules
 plugin-slug.zip
+table-of-content-block.zip
+languages/*-js.pot
+dist
+.DS_Store
+*.zip
+build

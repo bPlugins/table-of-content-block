@@ -47,15 +47,15 @@ const RangeUnitControl = ({ label, units, className, style, value = "0px", onCha
   return (
     <Fragment>
       <style>{`
-        .labelWrapper {
+        .tbcnb-unit-range .labelWrapper {
             display: flex;
             justify-content: space-between;
           }
-          .rangeControlWrapper {
+          .tbcnb-unit-range .rangeControlWrapper {
             display: flex;
           }
 
-          .unitControlBtn {
+          .tbcnb-unit-range .unitControlBtn {
             font-size: 8px;
             display: flex;
             align-items: center;
@@ -73,14 +73,14 @@ const RangeUnitControl = ({ label, units, className, style, value = "0px", onCha
             margin-left: -1px;
           }
 
-          .unitControlBtn:focus {
+          .tbcnb-unit-range .unitControlBtn:focus {
             border-color: #3858e9;
             border-left: 1px solid #3858e9;
           }
-          .unitControlWrapper {
+          .tbcnb-unit-range .unitControlWrapper {
             position: relative;
           }
-          .unitListWrapper {
+          .tbcnb-unit-range .unitListWrapper {
             position: absolute;
             right: 0px;
             z-index: 9999 !important;
@@ -91,23 +91,23 @@ const RangeUnitControl = ({ label, units, className, style, value = "0px", onCha
             text-align: center;
             border-radius: 0 0 2px 2px;
           }
-          .unitList {
+          .tbcnb-unit-range .unitList {
             margin: 0;
             cursor: default;
             font-size: 10px;
           }
-          .unitList:hover {
+          .tbcnb-unit-range .unitList:hover {
             background-color: #3858e9;
             color: aliceblue;
           }
-          .hoverBgColor {
+          .tbcnb-unit-range .hoverBgColor {
             background-color: #3858e9;
             color: aliceblue;
           }
 
 
       `}</style>
-      <div id={`unitId-${id}`} className={`unitRangeWrapper ${className}`} style={style}>
+      <div id={`unitId-${id}`} className={`tbcnb-unit-range ${className}`} style={style}>
         <div className="labelWrapper">
           <label htmlFor="">{label}</label>
         </div>

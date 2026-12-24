@@ -1,9 +1,11 @@
+import logo from '../../assets/image/icon.png';
+import thumbnail from '../../assets/image/thumbnail.jpg';
 import { changeLog } from './changeLog';
 
 const slug = 'table-of-content-block';
 
 export const dashboardInfo = (info) => {
-	const { version, adminUrl } = info;
+	const { version, adminUrl, googleFonts = false, googleFontsNonce = '' } = info;
 
 	return {
 		name: 'Table of Contents',
@@ -11,21 +13,17 @@ export const dashboardInfo = (info) => {
 		description: 'Table of Content Block automatically generates a clean, customizable table of contents for your WordPress posts and pages.',
 		slug,
 		version,
-		isPremium: false,
-		hasPro: false,
 		adminUrl,
-		displayOurPlugins: true,
+		googleFonts,
+		googleFontsNonce,
 		media: {
-			logo: `https://ps.w.org/${slug}/assets/icon-128x128.png`,
-			banner: `https://ps.w.org/${slug}/assets/banner-772x250.png`,
-			thumbnail: `https://templates.bplugins.com/wp-content/uploads/2026/08/table-of-content-block-explainer-thumb-b.png`,
-			video: 'https://youtu.be/I5d3UJDb3X4?si=LsUeNNjsqe0bkFgP',
-			isYoutube: true,
-			isBanner: true
+			logo,
+			thumbnail,
+			video: 'https://youtu.be/I5d3UJDb3X4'
 		},
 		pages: {
 			org: `https://wordpress.org/plugins/${slug}/`,
-			landing: `https://bplugins.com/products/${slug}/`,
+			landing: 'https://bblockswp.com/blocks/table-of-content/',
 		},
 		changelogs: changeLog,
 		startButton: {
@@ -48,7 +46,6 @@ export const demoInfo = {
 			title: 'Default',
 			description: '',
 			category: '',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/table-of-contents-default/'
 		},
 		{
@@ -56,7 +53,6 @@ export const demoInfo = {
 			title: 'Timeline',
 			description: '',
 			category: '',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/table-of-contents-timeline/'
 		},
 		{
@@ -64,7 +60,6 @@ export const demoInfo = {
 			title: 'List',
 			description: '',
 			category: '',
-			type: 'iframe',
 			url: 'https://bblockswp.com/demo/table-of-contents-list/'
 		}
 	]

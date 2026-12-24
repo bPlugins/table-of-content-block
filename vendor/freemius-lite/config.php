@@ -9,7 +9,7 @@ if (! defined('FS_LITE_SLUG')) {
 }
 
 if (! defined('FS_LITE_VERSION')) {
-    define('FS_LITE_VERSION', time());
+    define('FS_LITE_VERSION', '2.1.4');
 }
 
 if (! defined('FS_LITE_DIR')) {

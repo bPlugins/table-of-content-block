@@ -1,45 +1,42 @@
 import { useCallback, useEffect } from 'react';
 
 const useHeading = (tagName, headings) => {
-  const scrollToHeading = useCallback((targetText, tag) => {
-    const root = document.body;
-    const selectorString = tagName.join(", ");
-    const headingsEl = root.querySelectorAll(selectorString);
-
-    const targetHeading = Array.from(headingsEl).find(element => element.textContent.trim() === targetText.trim() && element.tagName === tag );
-    if (targetHeading) {
-      targetHeading.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-  }, [tagName]);
+  // The anchor inside the heading says which one it is: several headings can have the same text
+  const scrollToHeading = useCallback((id) => {
+    document.getElementById(id)?.parentElement?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }, []);
 
   const processHeadings = useCallback(() => {
-    const root = document.body;
-    const selectorString = tagName.join(", ");
-    const headingsEl = root.querySelectorAll(selectorString);
-    Array.from(headingsEl).forEach((element) => {
-      const currentHeading = headings.find((heading) => heading.tag === element.tagName && heading.contents?.trim() === element.textContent?.trim());
-      if (currentHeading) {
-        const hasExistingId = Array.from(element?.children).some(child => child.getAttribute("id")?.startsWith("bppb-heading-anchor-"));
+    // Every "Anchors By Tags" entry was removed: nothing to look for
+    if (!tagName.length) return;
 
-        if (hasExistingId) return;
-        const span = document.createElement("span");
-        span.setAttribute("id", currentHeading.id);
-        element.insertAdjacentElement("afterbegin", span);
-      }
+    const rest = [...headings];
+    document.body.querySelectorAll(tagName.join(", ")).forEach((element) => {
+      const index = rest.findIndex((heading) => heading.tag === element.tagName && heading.contents?.trim() === element.textContent?.trim());
+      if (index < 0) return;
+
+      // Each saved heading belongs to one heading on the page, in the same order
+      const [currentHeading] = rest.splice(index, 1);
+      const hasExistingId = Array.from(element.children).some(child => child.getAttribute("id")?.startsWith("bppb-heading-anchor-"));
+      if (hasExistingId) return;
+
+      const span = document.createElement("span");
+      span.setAttribute("id", currentHeading.id);
+      element.insertAdjacentElement("afterbegin", span);
     });
 
   }, [tagName, headings]);
 
   const handleUrlHash = useCallback(() => {
     const url = window.location.hash;
-    if (!url) return;
+    // Only this block's own links: any other hash belongs to the page
+    if (!/^#bppb-heading-anchor-\d+$/.test(url)) return;
 
     setTimeout(() => {
-      const activeSection = document.querySelector(`[href='${url}']`);
-      activeSection?.click();
+      document.querySelector(`.wp-block-table-of-content-block-table-of-content [href='${url}']`)?.click();
     }, 1000);
   }, []);
 

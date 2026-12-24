@@ -1,32 +1,12 @@
-import { useState } from 'react';
 import { withSelect } from '@wordpress/data';
 import Button from '../../../../../bpl-tools/Components/Button/Button';
-import { closeIcon, playIcon } from '../../../../../bpl-tools/Admin/utils/icons';
+import { playIcon } from '../../../../../bpl-tools/Admin/utils/icons';
+import { getVideoLink } from '../../../../../bpl-tools/Admin/utils/video';
 import Changelog from '../../../../../bpl-tools/Admin/Welcome/Changelog';
 import supportThumbnail from '../../../../../bpl-tools/Admin/assets/image/support.png';
 import GettingStartedTabs from './GettingStartedTabs';
 
 import './style.scss';
-
-// import Button from '../../../../bpl-tools/Components/Button/Button';
-// import Changelog from '../../../../bpl-tools/Admin/Welcome/Changelog';
-// import ProAds from '../../../../bpl-tools/Admin/Welcome/ProAds';
-// import GettingStartedTabs from './GettingStartedTabs';
-// import { closeIcon, playIcon } from '../../../../bpl-tools/utils/icons';
-
-
-const getYoutubeEmbedSrc = (url) => {
-  const regRegular = /^.*(youtu\.be\/|v\/|u\/\w\/|embed\/|watch\?v=|&v=)([^#&?]*).*/;
-  const regShort = /youtu\.be\/([^#&?]+)/;
-  let videoId = '';
-  const match = url.match(regRegular);
-  if (match && match[2]?.length === 11) videoId = match[2];
-  else {
-    const shortMatch = url.match(regShort);
-    if (shortMatch && shortMatch[1]?.length === 11) videoId = shortMatch[1];
-  }
-  return videoId ? `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1` : url;
-};
 
 const PlusIcon = () => <svg viewBox='0 0 24 24' width={15} height={15} fill='none' stroke='currentColor' strokeWidth={2.4} strokeLinecap='round' strokeLinejoin='round'>
   <line x1='12' y1='5' x2='12' y2='19' />
@@ -86,9 +66,7 @@ const defaultHelpItems = ({ slug, name = 'this plugin' }) => [
 const Welcome = (props) => {
   const { name, version, slug, media, pages, startButton, primaryCtaLabel = 'Get Started', tagline, layouts, layoutsLabel = 'Layouts', gettingStartedTabs, helpItems, site, currentUser, adminUrl } = props;
 
-  const { thumbnail, video, isYoutube } = media || {};
-
-  const [showVideo, setShowVideo] = useState(false);
+  const { thumbnail, video } = media || {};
 
   const firstName = currentUser?.name ? currentUser.name.split(/\s+/)[0] : '';
 
@@ -120,15 +98,14 @@ const Welcome = (props) => {
             {firstName ? <>Hi <strong>{firstName}</strong>, {resolvedTagline}</> : resolvedTagline}
           </p>
 
-          {thumbnail && <div className='bp3dWelcomeBanner'>
-            <img src={thumbnail} alt={name} />
+          {/* A link, not an embed: nothing loads from YouTube until the user opens it */}
+          {thumbnail && <a className='bp3dWelcomeBanner' href={getVideoLink(video)} target='_blank' rel='noopener noreferrer' aria-label='Watch the quick start video (opens in a new tab)'>
+            <img src={thumbnail} alt='' />
 
-            {video && <button className='playButton' onClick={() => setShowVideo(true)} aria-label='Play product walkthrough'>
-              {playIcon}
-            </button>}
+            <span className='playButton' aria-hidden='true'>{playIcon}</span>
 
-            {video && <span className='bp3dWelcomeBannerCaption'>Watch quick start · 1 min</span>}
-          </div>}
+            <span className='bp3dWelcomeBannerCaption' aria-hidden='true'>Watch quick start · 1 min</span>
+          </a>}
 
           {layouts?.length > 0 && <div className='bp3dWelcomeFormats'>
             <span className='bp3dWelcomeFormatsLabel'>{layoutsLabel}</span>
@@ -175,25 +152,6 @@ const Welcome = (props) => {
       </div>)}
       
     </div>
-
-    {showVideo && video && <div className='bPlVideoModal'>
-      <div className='bPlVideoModalContent'>
-        <button className='closeModal' onClick={() => setShowVideo(false)} aria-label='Close video'>
-          {closeIcon}
-        </button>
-
-        {isYoutube ? <iframe
-          key={video}
-          src={getYoutubeEmbedSrc(video)}
-          title='Product walkthrough'
-          frameBorder={0}
-          allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'
-          allowFullScreen
-        /> : <video key={video} src={video} autoPlay controls playsInline />}
-      </div>
-
-      <div className='bPlVideoModalOverlay' onClick={() => setShowVideo(false)} />
-    </div>}
   </div>;
 };
 

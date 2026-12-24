@@ -13,7 +13,7 @@ const RenderNestedListItems = ({ items, contentsAttr, setContentsAttr = () => nu
                                 href={`#${item.id}`}
                                 onClick={() => {
                                     setContentsAttr(item.id)
-                                    scrollToHeading(item.contents, item.tag)
+                                    scrollToHeading(item.id)
                                 }}
                             >
                                 {item.contents}

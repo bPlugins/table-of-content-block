@@ -13,7 +13,7 @@ const TimelineSettings = ({ attributes, setAttributes, device }) => {
   return (
     <Fragment>
       <PanelBody className="bPlPanelBody" title={__("Timeline", "table-of-content-block")} initialOpen={true}>
-        <strong style={{ marginBottom: "15px", color: "gray" }}>Heading</strong>
+        <strong style={{ marginBottom: "15px", color: "gray" }}>{__("Heading", "table-of-content-block")}</strong>
         <ColorControl
           label={__("Title Color", "table-of-content-block")}
           value={slideTitle.titleColor}
@@ -33,8 +33,8 @@ const TimelineSettings = ({ attributes, setAttributes, device }) => {
           }
         />
 
-        <div style={{ marginTop: "10px" }} className="panelPosition">
-          <Device className="devicePosition" style={{ left: "110px" }} />
+        <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+          <Device className="tbcnb-device-position" style={{ left: "110px" }} />
           <RangeUnitControl
             label={__("Space Top", "table-of-content-block")}
             value={slideTitle.space[device]}
@@ -48,8 +48,8 @@ const TimelineSettings = ({ attributes, setAttributes, device }) => {
           />
         </div>
 
-        <div style={{ marginTop: "10px" }} className="panelPosition">
-          <Device className="devicePosition" style={{ left: "110px" }} />
+        <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+          <Device className="tbcnb-device-position" style={{ left: "110px" }} />
           <RangeUnitControl
             label={__("Space Bottom", "table-of-content-block")}
             value={slideTitle.spaceBottom[device]}
@@ -70,10 +70,10 @@ const TimelineSettings = ({ attributes, setAttributes, device }) => {
             paddingTop: "10px",
           }}
         >
-          <strong style={{ marginBottom: "15px", color: "gray" }}>List Item</strong>
+          <strong style={{ marginBottom: "15px", color: "gray" }}>{__("List Item", "table-of-content-block")}</strong>
 
-          <div style={{ marginTop: "10px" }} className="panelPosition">
-            <Device className="devicePosition" style={{ left: "110px" }} />
+          <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+            <Device className="tbcnb-device-position" style={{ left: "110px" }} />
             <RangeUnitControl
               label={__("List Space Bottom", "table-of-content-block")}
               value={slideList.space[device]}
@@ -89,8 +89,8 @@ const TimelineSettings = ({ attributes, setAttributes, device }) => {
 
           <Typography className='mt10' value={slideList.typo} onChange={val => setAttributes({ slideList: updateData(slideList, val, 'typo') })} />
 
-          {/* <div style={{ marginTop: "10px" }} className="panelPosition">
-            <Device className="devicePosition" style={{ left: "110px" }} />
+          {/* <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+            <Device className="tbcnb-device-position" style={{ left: "110px" }} />
             <RangeUnitControl
               label={__("List Font Size", "table-of-content-block")}
               value={slideList.fontSize[device]}
@@ -108,8 +108,8 @@ const TimelineSettings = ({ attributes, setAttributes, device }) => {
         <div style={{ marginTop: "10px" }}>
           <Tab
             options={[
-              { label: "Normal", value: "normal" },
-              { label: "Normal", value: "hover" },
+              { label: __("Normal", "table-of-content-block"), value: "normal" },
+              { label: __("Hover", "table-of-content-block"), value: "hover" },
             ]}
             value={boxList.txtStyle}
             onChange={(value) =>
@@ -168,7 +168,7 @@ const TimelineSettings = ({ attributes, setAttributes, device }) => {
           }}
         >
           <p style={{ marginBottom: "10px" }}>
-            <strong>Dots</strong>
+            <strong>{__("Dots", "table-of-content-block")}</strong>
           </p>
           <RangeControl
             label={__("Size", "table-of-content-block")}
@@ -226,6 +226,6 @@ const TimelineSettings = ({ attributes, setAttributes, device }) => {
 
 export default withSelect((select) => {
   return {
-    device: select("core/edit-post").__experimentalGetPreviewDeviceType()?.toLowerCase(),
+    device: select("core/editor").getDeviceType()?.toLowerCase(),
   };
 })(TimelineSettings);

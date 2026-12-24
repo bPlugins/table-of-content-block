@@ -18,7 +18,7 @@ const Style = ({ attributes, setAttributes, device }) => {
   return (
     <>
       {
-        sticky.toggle && <PanelBody className="bPlPanelBody" title={__("Container", "table-fo-content-block")}>
+        sticky.toggle && <PanelBody className="bPlPanelBody" title={__("Container", "table-of-content-block")}>
           <UnitControl
             value={sticky.width[device]}
             label={<Flex>{__("Width", "table-of-content-block")} <Device /></Flex>}

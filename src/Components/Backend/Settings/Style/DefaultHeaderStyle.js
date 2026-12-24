@@ -85,8 +85,8 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
       </PanelBody>
 
       <PanelBody className="bPlPanelBody"  title={__("List Item", "table-of-content-block")} initialOpen={false}>
-        <div style={{ marginTop: "10px" }} className="panelPosition">
-          <Device className="devicePosition" style={{ left: "60px", top: "0px" }} />
+        <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+          <Device className="tbcnb-device-position" style={{ left: "60px", top: "0px" }} />
           <BoxControl
             label={__("Padding", "table-of-content-block")}
             values={boxList.padding[device]}
@@ -104,8 +104,8 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
           />
         </div>
 
-        <div style={{ marginTop: "10px" }} className="panelPosition">
-          <Device className="devicePosition" style={{ left: "80px", top: "0px" }} />
+        <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+          <Device className="tbcnb-device-position" style={{ left: "80px", top: "0px" }} />
           <RangeControl
             label={__("Max Height", "table-of-content-block")}
             value={boxList.maxHeight[device]}
@@ -121,7 +121,7 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
         </div>
 
         <Tab
-          options={[{ label: "Normal", value: "normal" }, { label: "Normal", value: "hover" }]}
+          options={[{ label: __("Normal", "table-of-content-block"), value: "normal" }, { label: __("Hover", "table-of-content-block"), value: "hover" }]}
           value={boxList.txtStyle}
           onChange={(val) =>
             setAttributes({
@@ -199,7 +199,7 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
             paddingTop: "10px",
           }}
         >
-          <strong>Marker</strong>
+          <strong>{__("Marker", "table-of-content-block")}</strong>
         </div>
         <ColorControl
           label={__("Color", "table-of-content-block")}
@@ -216,8 +216,8 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
           }
         />
         <div style={{ marginTop: "10px" }}>
-          <div style={{ marginTop: "10px" }} className="panelPosition">
-            <Device className="devicePosition" />
+          <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+            <Device className="tbcnb-device-position" />
             <RangeUnitControl
               label={__("Size", "table-of-content-block")}
               value={markup.markupSize[device]}

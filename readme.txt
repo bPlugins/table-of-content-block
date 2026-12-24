@@ -1,17 +1,19 @@
 === Table Of Content Block – Auto-Generate Clickable Table of Contents ===
 Contributors:	bplugins, abuhayat, muradwahid
 Donate link:		https://www.buymeacoffee.com/abuhayat
-Tags: block, sitemap, table of content block, table of contents, Best Table of Contents
-Tested up to:		6.9
-Stable tag:			1.0.10
+Tags: table of contents, toc, anchor links, block, navigation
+Requires at least:	6.5
+Tested up to:		7.2
+Requires PHP:		7.2
+Stable tag:			1.0.11
 License:			GPLv3 or later
-License URI:		http://www.gnu.org/licenses/gpl-3.0.html
+License URI:		https://www.gnu.org/licenses/gpl-3.0.html
 
 The Table of Contents block allows you to automatically generate a table of contents for your WordPress post or page.
 
 == Description ==
 
-Enhance your long-form content with the Table of Contents Block! 📚 This powerful WordPress plugin automatically generates a smart, interactive table of contents, making your content easy to navigate. It helps guide your readers effortlessly to the sections they’re interested in.Ideal for content creators, bloggers, and website owners, this tool transforms any lengthy article into a well-organized, user-friendly masterpiece.
+Enhance your long-form content with the Table of Contents Block! 📚 This powerful WordPress plugin automatically generates a smart, interactive table of contents, making your content easy to navigate. It helps guide your readers effortlessly to the sections they’re interested in. Ideal for content creators, bloggers, and website owners, this tool transforms any lengthy article into a well-organized, user-friendly masterpiece.
 
 Tired of losing readers in lengthy articles? Our Table of Contents Block is your solution! It automatically scans your content, identifies all headings, and creates a beautiful, clickable navigation menu that helps readers instantly jump to the sections they're most interested in.
 
@@ -126,16 +128,27 @@ You can use unlimited times as you want.
 
 = Where can I get support? =
 
-You can post your questions on the [support forum here](https://wordpress.org/support/plugin/plugin-slug/)
+You can post your questions on the [support forum here](https://wordpress.org/support/plugin/table-of-content-block/)
 
 
 == Screenshots ==
 
-1. Screenshot 1
-2. Screenshot 2
+1. The block's settings in the editor sidebar: General, Style and Advanced.
 
 
 == Changelog ==
+
+= 1.0.11 - 22 December 2026 =
+* Added: Load Google Fonts setting in Table of Contents > Settings. It is off by default: turn it on if a block uses a Google font.
+* Fixed: Security of the opt-in requests, the block title, and the block's CSS values.
+* Fixed: Links to headings with the same text now go to the right heading.
+* Fixed: The block disappeared when all heading tags were removed.
+* Fixed: A long list was cut off on narrow screens.
+* Fixed: The Max Height setting, and the sticky device and offset settings, did not always work.
+* Fixed: The table now updates when headings are moved, or edited inside groups and columns.
+* Changed: Only administrators and editors can save custom CSS in the block.
+* Changed: The dashboard and the opt-in screen load nothing from other servers.
+* Updated: Bundled libraries and the readme.
 
 = 1.0.10 - 17 August 2026 =
 * Added: Two new themes, Timeline and List.
@@ -171,19 +184,65 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Initial Release.
 
 
-== External Service Integration ==
+== External services ==
 
-= Service Name: package.js =
-- Docs link: package docs link
+This plugin can connect to the services below. Google Fonts, usage tracking, the demos and the video are contacted only after the action described for each of them.
+
+= Google Fonts (fonts.googleapis.com and fonts.gstatic.com) =
+Off by default. Fonts load from Google only after an administrator turns on **Load Google Fonts** in **Table of Contents > Settings**, and only for a block that has a font chosen in its Typography settings. While it is off, nothing is requested from Google.
+
+* **When:** Only while Load Google Fonts is on, when a page that shows such a block is opened, in the editor and on your site.
+* **Data sent:** The browser of the person viewing the page requests the font from Google, which receives the font name, their IP address, and their browser details.
+* **Terms of service:** https://developers.google.com/fonts/terms
+* **Privacy policy:** https://policies.google.com/privacy
+
+= Freemius usage tracking (wp.freemius.com and api.bplugins.com) =
+Optional. After activation, an opt-in screen asks an administrator whether to share usage data that helps us improve the plugin. The plugin works the same if you skip it.
+
+* **When:** Only after an administrator clicks **Allow & Continue**. After that, also when the plugin is activated or deactivated. You can opt out with the **Opt Out** link on the Plugins screen.
+* **Data sent:** Your name and email address, your site's address, title and language, the WordPress, PHP and plugin versions, and whether the plugin is active. The data goes to Freemius, in part through our server api.bplugins.com.
+* **Terms of service:** https://freemius.com/terms/ and https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://freemius.com/privacy/ and https://bplugins.com/privacy-policy/
+
+= Demo site (bblockswp.com) =
+Shows live examples of the block. The cards on the **Demos** page of the plugin's dashboard are links that open in a new browser tab.
+
+* **When:** Only when you click a demo.
+* **Data sent:** Your IP address and browser details, as with any website you visit.
+* **Terms of service:** https://bplugins.com/terms-of-service/
+* **Privacy policy:** https://bplugins.com/privacy-policy/
+
+= YouTube (youtube.com) =
+Hosts the quick start video. The picture on the **Welcome** page is stored in the plugin and links to the video in a new browser tab.
+
+* **When:** Only when you click the picture.
+* **Data sent:** Your IP address and browser details, as with any website you visit.
+* **Terms of service:** https://www.youtube.com/t/terms
+* **Privacy policy:** https://policies.google.com/privacy
 
 
-== Developer Notes ==
+== Source Code ==
 
-* Assets file name
-assets file destination. ex: public/js/*.min.js
+The JavaScript and CSS in the `build` folder are compiled. Their human-readable source (the `src` folder) and the build tools (`package.json`, `webpack.config.js` and `babel.config.js`) are included in this plugin.
 
+* **Plugin source code:** the `src` folder of this plugin
+* **Opt-in screen (`vendor/freemius-lite`):** [github.com/bPlugins/freemius-lite](https://github.com/bPlugins/freemius-lite). In this copy, the two images of the opt-in screen were replaced by an icon, so nothing loads from another server
+* **Shared components that `src` imports:** [github.com/bPlugins/bpl-tools](https://github.com/bPlugins/bpl-tools), version [3.1.2](https://github.com/bPlugins/bpl-tools/tree/v3.1.2)
 
-* Public source code GitHub link for review, study, and contribute.
+= Third-party libraries in the build =
 
+* [Ace](https://github.com/ajaxorg/ace) 1.45.2, BSD-3-Clause (the Custom CSS editor)
+* [React Ace](https://github.com/securingsincity/react-ace) 15.0.0, MIT
+* [diff-match-patch](https://github.com/JackuB/diff-match-patch) 1.0.5, Apache-2.0 (part of React Ace)
+* [prop-types](https://github.com/facebook/prop-types) 15.8.1, MIT (part of React Ace)
+* [Immer](https://github.com/immerjs/immer) 11.2.15, MIT
+* [React Router](https://github.com/remix-run/react-router) 7.18.8, MIT (the plugin's dashboard)
 
-For more information on how to contribute to this plugin, please visit our GitHub repository.
+= Build it yourself =
+
+With Node.js 18 or later:
+
+1. Get the named version of `bpl-tools` and put its folder next to the `table-of-content-block` folder, in the same parent folder.
+2. In `bpl-tools`, run `npm install`.
+3. In `table-of-content-block`, run `npm install`, then `npm run build`.
+4. The compiled files are written to `build`.

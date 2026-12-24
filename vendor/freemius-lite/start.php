@@ -1,5 +1,8 @@
 <?php
-$this_sdk_version = '2.1.1';
+
+if (! defined('ABSPATH')) {
+    exit;
+}
 
 if (!class_exists('BPluginsFSLite')) {
     require_once(dirname(__FILE__) . '/require.php');
@@ -54,15 +57,9 @@ if (!class_exists('BPluginsFSLite')) {
             return $this->is_premium();
         }
 
+        // Does nothing: one copy of a plugin must not deactivate another. Kept because plugins that share this class may call it.
         function set_basename($is_premium, $__FILE__)
         {
-            $basename = basename($__FILE__);
-            if (is_plugin_active($this->config->slug . '/' . $basename)) {
-                deactivate_plugins($this->config->slug . '/' . $basename);
-            }
-            if (is_plugin_active($this->config->slug . '-pro/' . $basename)) {
-                deactivate_plugins($this->config->slug . '-pro/' . $basename);
-            }
         }
     }
 }
@@ -76,7 +73,7 @@ if (!function_exists('fs_lite_dynamic_init')) {
                 return fs_dynamic_init($module);
             }
 
-            $caller = debug_backtrace();
+            $caller = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1); // phpcs:ignore -- Finds the plugin file that called this function.
 
             if (isset($caller[0]['file'])) {
                 $module['__FILE__'] = $caller[0]['file'];

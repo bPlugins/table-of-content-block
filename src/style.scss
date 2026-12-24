@@ -1,7 +1,8 @@
 $primaryColor: #146EF5;
 
-html {
-  scroll-behavior: smooth !important;
+// Only pages that show this block scroll smoothly to a heading
+html:has(.wp-block-table-of-content-block-table-of-content) {
+  scroll-behavior: smooth;
 }
 
 .wp-block-table-of-content-block-table-of-content {
@@ -268,10 +269,7 @@ html {
   }
 }
 
-.wp-block-post-content-is-layout-constrained {
+// Sticky tables are placed inside the post content
+.wp-block-post-content-is-layout-constrained:has(.wp-block-table-of-content-block-table-of-content) {
   position: relative;
-}
-
-.panel-table-container-order-list {
-  margin: 0;
 }

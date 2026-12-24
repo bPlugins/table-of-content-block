@@ -23,22 +23,22 @@ const TableContentSettings = ({ attributes, setAttributes }) => {
       <SelectTokenField options={tagOptions} value={tagName} onChange={(value) => setAttributes({ tagName: value })} />
       
       <br />
-      <ToggleControl help="Headings are displayed in a hierarchical structure." label={__('Enable Nesting', 'b-blocks')} checked={isNested} onChange={(value) => setAttributes({ isNested: value })} />
+      <ToggleControl help={__("Headings are displayed in a hierarchical structure.", "table-of-content-block")} label={__("Enable Nesting", "table-of-content-block")} checked={isNested} onChange={(value) => setAttributes({ isNested: value })} />
 
       <PanelRow className="mt20">
-        <Label className="">Theme</Label>
+        <Label className="">{__("Theme", "table-of-content-block")}</Label>
         <SelectControl value={theme} onChange={(value) => setAttributes({ theme: value })} options={themes} />
       </PanelRow>
 
       {"default" === theme && (
         <>
           <PanelRow className="mt20">
-            <Label className="">Markup view</Label>
+            <Label className="">{__("Markup view", "table-of-content-block")}</Label>
             <SelectControl value={markup.view} options={markups} onChange={(value) => setAttributes({ markup: { ...markup, view: value, icon: value === "disc" && "fa-solid fa-circle" } })} />
           </PanelRow>
 
           {markup.view === "disc" && (
-            <IconPicker icons={bullets} label={"Icon"} renderFunction={(value) => setAttributes({ markup: { ...markup, icon: value, view: value === "decimal" ? "decimal" : "disc", }, })} value={markup.icon} default={"decimal"} />
+            <IconPicker icons={bullets} label={__("Icon", "table-of-content-block")} renderFunction={(value) => setAttributes({ markup: { ...markup, icon: value, view: value === "decimal" ? "decimal" : "disc", }, })} value={markup.icon} default={"decimal"} />
           )}
         </>
       )}

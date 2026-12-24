@@ -1,0 +1,14 @@
+.DS_Store
+.git
+.github
+.gitignore
+.distignore
+.bpl-tools-ref
+.eslintrc.js
+node_modules
+package-lock.json
+readme.md
+languages/*-js.pot
+*.zip
+dist
+phpcs.xml.dist

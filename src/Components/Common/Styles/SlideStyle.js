@@ -1,9 +1,10 @@
 /* eslint-disable no-unused-vars */
 import React from "react";
 import { getBackgroundCSS, getBorderCSS, getBoxCSS, getMultiShadowCSS, isValidCSS } from "../../../../../bpl-tools/utils/getCSS";
+import { cleanCSSValues } from "../../../utils/functions";
 
 const SlideStyle = ({ attributes, id }) => {
-  const { slideTitle, slideList, sticky, boxList} = attributes;
+  const { slideTitle, slideList, sticky, boxList} = cleanCSSValues(attributes);
   const blockSl = `#${id}`;
   const slideContainer = `${blockSl} .slide-container`;
   const titleWrapper = `${slideContainer} .slide-titleSubWrapper`;
@@ -61,7 +62,7 @@ ${val}:${sticky[val].desktop}
 }`
   )
   .join("")}
-${sticky.verticalAlign === "center" ? `${slideContainer}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+${sticky.verticalAlign === "center" ? `${slideContainer}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
 
         
 @media screen and (min-width: 1024px) {
@@ -84,7 +85,7 @@ ${val}:${sticky[val].desktop}
 }`
   )
   .join("")}
-        ${sticky.verticalAlign === "center" ? `${slideContainer}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+        ${sticky.verticalAlign === "center" ? `${slideContainer}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
 
         ${subTitleWrapper} {
   margin-top:${slideTitle.space.desktop};
@@ -118,7 +119,7 @@ ${val}:${sticky[val].desktop}
         }`
           )
           .join("")}
-        ${sticky.verticalAlign === "center" ? `${slideContainer}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+        ${sticky.verticalAlign === "center" ? `${slideContainer}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
         ${subTitleWrapper} {
           margin-top:${slideTitle.space.tablet};
           margin-bottom: ${slideTitle.spaceBottom.tablet};
@@ -152,7 +153,7 @@ ${["left", "right"]
   }`
     )
     .join("")}
-        ${sticky.verticalAlign === "center" ? `${slideContainer}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+        ${sticky.verticalAlign === "center" ? `${slideContainer}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
         ${subTitleWrapper} {
           margin-top:${slideTitle.space.mobile};
           margin-bottom: ${slideTitle.spaceBottom.mobile};

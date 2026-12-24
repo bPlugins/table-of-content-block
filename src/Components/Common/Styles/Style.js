@@ -1,7 +1,8 @@
 import { isValidCSS } from "../../../../../bpl-tools/utils/getCSS";
+import { cleanCSSValues } from "../../../utils/functions";
 
 const Style = ({ attributes, id }) => {
-  const { header, boxList, markup, sticky} = attributes;
+  const { header, boxList, markup, sticky} = cleanCSSValues(attributes);
   const blockWrapper = `#${id}`;
   const accordion = `${blockWrapper} .tbcn-accordion`;
   const titleWrapper = `${accordion} .tbcn-accordion-title`;
@@ -46,7 +47,7 @@ const Style = ({ attributes, id }) => {
         }`
         )
         .join("")}
-        ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+        ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
       ${
         markup.view === "decimal"
           ? `
@@ -119,7 +120,7 @@ const Style = ({ attributes, id }) => {
         }`
           )
           .join("")}
-        ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+        ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
         ${panelWrapper}{
           ${boxList.maxHeight.desktop > 0 ? "max-height:" + boxList.maxHeight.desktop + "px;" : ""}
           ${boxList.maxHeight.desktop > 0 ? "overflow-y:auto;" : ""}
@@ -182,7 +183,7 @@ const Style = ({ attributes, id }) => {
         }`
           )
           .join("")}
-        ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+        ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
         ${panelWrapper}{
           ${boxList.maxHeight.tablet > 0 ? "max-height:" + boxList.maxHeight.tablet + "px;" : ""}
           ${boxList.maxHeight.tablet > 0 ? "overflow-y:auto;" : ""}
@@ -247,7 +248,7 @@ const Style = ({ attributes, id }) => {
           }`
           )
           .join("")}
-          ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+          ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
         ${panelWrapper}{
           ${boxList.maxHeight.mobile > 0 ? "max-height:" + boxList.maxHeight.mobile + "px;" : ""}
           ${boxList.maxHeight.mobile > 0 ? "overflow-y:auto;" : ""}

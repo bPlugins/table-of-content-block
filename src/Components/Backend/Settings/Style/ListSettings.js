@@ -11,7 +11,7 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
   return (
     <Fragment>
       <PanelBody className="bPlPanelBody" title={__("List", "table-of-content-block")} initialOpen={true}>
-        <strong style={{ marginBottom: "15px", color: "gray" }}>Heading</strong>
+        <strong style={{ marginBottom: "15px", color: "gray" }}>{__("Heading", "table-of-content-block")}</strong>
         <ColorControl
           label={__("Title Color", "table-of-content-block")}
           value={slideTitle.titleColor}
@@ -31,8 +31,8 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
           }
         />
 
-        <div style={{ marginTop: "10px" }} className="panelPosition">
-          <Device className="devicePosition" style={{ left: "110px" }} />
+        <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+          <Device className="tbcnb-device-position" style={{ left: "110px" }} />
           <RangeUnitControl
             label={__("Space Top", "table-of-content-block")}
             value={slideTitle.space[device]}
@@ -46,8 +46,8 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
           />
         </div>
 
-        <div style={{ marginTop: "10px" }} className="panelPosition">
-          <Device className="devicePosition" style={{ left: "110px" }} />
+        <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+          <Device className="tbcnb-device-position" style={{ left: "110px" }} />
           <RangeUnitControl
             label={__("Space Bottom", "table-of-content-block")}
             value={slideTitle.spaceBottom[device]}
@@ -68,10 +68,10 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
             paddingTop: "10px",
           }}
         >
-          <strong style={{ marginBottom: "15px", color: "gray" }}>List Item</strong>
+          <strong style={{ marginBottom: "15px", color: "gray" }}>{__("List Item", "table-of-content-block")}</strong>
 
-          <div style={{ marginTop: "10px" }} className="panelPosition">
-            <Device className="devicePosition" style={{ left: "110px" }} />
+          <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
+            <Device className="tbcnb-device-position" style={{ left: "110px" }} />
             <RangeUnitControl
               label={__("List Space Bottom", "table-of-content-block")}
               value={slideList.space[device]}
@@ -92,8 +92,8 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
         <div style={{ marginTop: "10px" }}>
           <Tab
             options={[
-              { label: "Normal", value: "normal" },
-              { label: "Normal", value: "hover" },
+              { label: __("Normal", "table-of-content-block"), value: "normal" },
+              { label: __("Hover", "table-of-content-block"), value: "hover" },
             ]}
             value={boxList.txtStyle}
             onChange={(value) =>
@@ -187,6 +187,6 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
 
 export default withSelect((select) => {
   return {
-    device: select("core/edit-post").__experimentalGetPreviewDeviceType()?.toLowerCase(),
+    device: select("core/editor").getDeviceType()?.toLowerCase(),
   };
 })(ListSettings);

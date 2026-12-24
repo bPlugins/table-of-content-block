@@ -54,7 +54,7 @@ const PanelAlign = (props) => {
         >
           {options &&
             options.map((icon, i) => (
-              <div key={i} onClick={() => onChange(icon.label.toLowerCase())} className={`single-icon-${id} bPl_single-icon-admin-panel panelAlign ${value === icon.label.toLowerCase() ? "isActive" : "hover-color"}`}>
+              <div key={i} onClick={() => onChange(icon.label.toLowerCase())} className={`single-icon-${id} bPl_single-icon-admin-panel tbcnb-panel-align ${value === icon.label.toLowerCase() ? "isActive" : "hover-color"}`}>
                 <span className="single-icon">{icon.icon}</span>
                 <div className="icon-picker-tooltip-container">
                   <div style={{ padding: "2px 6px" }} className="icon-picker-tooltip">

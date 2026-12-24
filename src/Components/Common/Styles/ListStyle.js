@@ -1,6 +1,7 @@
 import { getTypoCSS, isValidCSS } from "../../../../../bpl-tools/utils/getCSS";
+import { cleanCSSValues } from "../../../utils/functions";
 const ListStyle = ({ attributes, id }) => {
-  const { sticky, slideTitle, slideList, boxList } = attributes;
+  const { sticky, slideTitle, slideList, boxList } = cleanCSSValues(attributes);
   const blockWrapper = `#${id}`;
   const listBlWrapper = `${blockWrapper} .tbcn-list-container`;
   const titleWrapper = `${listBlWrapper} .tbcn-list-title`;
@@ -62,7 +63,7 @@ const ListStyle = ({ attributes, id }) => {
         }`
           )
           .join("")}
-        ${sticky.verticalAlign === "center" ? `${listBlWrapper}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+        ${sticky.verticalAlign === "center" ? `${listBlWrapper}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
 
         @media screen and (min-width: 1024px) {
         ${title}{
@@ -94,7 +95,7 @@ const ListStyle = ({ attributes, id }) => {
           )
           .join("")}
 
-        ${sticky.verticalAlign === "center" ? `${listBlWrapper}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+        ${sticky.verticalAlign === "center" ? `${listBlWrapper}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
 
         }
         @media only screen and (min-width:641px) and (max-width: 1024px) {
@@ -126,7 +127,7 @@ const ListStyle = ({ attributes, id }) => {
           )
           .join("")}
 
-        ${sticky.verticalAlign === "center" ? `${listBlWrapper}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+        ${sticky.verticalAlign === "center" ? `${listBlWrapper}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
 
         }
         @media only screen and (max-width: 640px) {
@@ -158,7 +159,7 @@ const ListStyle = ({ attributes, id }) => {
           )
           .join("")}
 
-        ${sticky.verticalAlign === "center" ? `${listBlWrapper}.sticky.center{top:50%;  transform: translateY(-50%)}` : null}
+        ${sticky.verticalAlign === "center" ? `${listBlWrapper}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
         }
 `}
     </style>

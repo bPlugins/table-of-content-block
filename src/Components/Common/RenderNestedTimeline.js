@@ -15,7 +15,7 @@ const RenderNestedTimeline = ({ items, contentsAttr, setContentsAttr = () => nul
                             href={`#${item.id}`}
                             onClick={() => {
                                 setContentsAttr(item.id)
-                                scrollToHeading(item.contents, item.tag)
+                                scrollToHeading(item.id)
                             }}
                         >
                             {item.contents}

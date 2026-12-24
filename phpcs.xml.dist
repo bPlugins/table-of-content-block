@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<ruleset name="Table of Content Block">
+	<description>Security, WordPress API, translation and prefix rules, and PHP 7.2+ compatibility. Formatting is not checked.</description>
+
+	<!-- build/render.php is a copy of src/render.php -->
+	<file>table-of-content-block.php</file>
+	<file>includes</file>
+	<file>src</file>
+	<file>vendor/freemius-lite</file>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+
+	<config name="minimum_wp_version" value="6.5"/>
+	<config name="testVersion" value="7.2-"/>
+
+	<rule ref="WordPress.Security"/>
+	<rule ref="WordPress.DB"/>
+	<rule ref="WordPress.WP"/>
+	<rule ref="WordPress.PHP">
+		<!-- Deprecated in WPCS; PHPCompatibilityWP covers it -->
+		<exclude name="WordPress.PHP.POSIXFunctions"/>
+	</rule>
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="table-of-content-block"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="tbcnb"/>
+			</property>
+		</properties>
+	</rule>
+	<!-- The opt-in SDK is shared by bPlugins plugins, so its names have no plugin prefix -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude-pattern>vendor/</exclude-pattern>
+	</rule>
+	<rule ref="WordPress.PHP.YodaConditions">
+		<exclude-pattern>vendor/</exclude-pattern>
+	</rule>
+
+	<rule ref="PHPCompatibilityWP"/>
+</ruleset>

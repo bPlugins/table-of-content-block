@@ -1,0 +1,115 @@
+name: Release zip
+
+# Builds the table-of-content-block release zip and attaches it to a GitHub Release.
+# Runs when a version tag is pushed (1.0.11, 1.1.0, ...), or by hand from the Actions tab
+# ("Run workflow", enter an existing tag such as 1.0.11). Nothing is uploaded to WordPress.org.
+on:
+  push:
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build, for example 1.0.11'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - name: Check out table-of-content-block at the tag
+        uses: actions/checkout@v6
+        with:
+          ref: ${{ env.TAG }}
+          path: table-of-content-block
+
+      - name: Check that the versions match the tag
+        working-directory: table-of-content-block
+        run: |
+          header=$(grep -m1 -E '^[[:space:]]*\*[[:space:]]*Version:' table-of-content-block.php | sed -E 's/.*Version:[[:space:]]*//' | tr -d '[:space:]')
+          constant=$(grep -m1 -oE "TBCNB_VERSION'[[:space:]]*,[[:space:]]*'[^']+'" table-of-content-block.php | sed -E "s/.*'([^']+)'$/\1/")
+          stable=$(grep -m1 -E '^Stable tag:' readme.txt | sed -E 's/Stable tag:[[:space:]]*//' | tr -d '[:space:]')
+          block=$(node -p "require('./src/block.json').version")
+          package=$(node -p "require('./package.json').version")
+          echo "tag=$TAG header=$header constant=$constant readme=$stable block.json=$block package.json=$package"
+          if [ "$header" != "$TAG" ] || [ "$constant" != "$TAG" ] || [ "$stable" != "$TAG" ] || [ "$block" != "$TAG" ] || [ "$package" != "$TAG" ]; then
+            echo "::error::Version mismatch: tag, plugin header Version, TBCNB_VERSION, readme Stable tag, src/block.json and package.json must all be $TAG"
+            exit 1
+          fi
+
+      - name: Find the bpl-tools version named in readme.txt
+        id: bpl
+        working-directory: table-of-content-block
+        run: |
+          ref=$(grep -o -m1 'bpl-tools/tree/v[0-9][0-9.]*' readme.txt | sed 's#.*/tree/##')
+          if [ -z "$ref" ]; then echo "::error::readme.txt names no bpl-tools version"; exit 1; fi
+          echo "bpl-tools $ref"
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+
+      - name: Check out bpl-tools next to it
+        uses: actions/checkout@v6
+        with:
+          repository: bPlugins/bpl-tools
+          ref: ${{ steps.bpl.outputs.ref }}
+          path: bpl-tools
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      # Not npm ci: bpl-tools has no package-lock.json in its repo.
+      - name: Install bpl-tools packages
+        working-directory: bpl-tools
+        run: npm install --no-audit --no-fund
+
+      - name: Install table-of-content-block packages
+        working-directory: table-of-content-block
+        run: npm ci --no-audit --no-fund
+
+      - name: Lint and build
+        working-directory: table-of-content-block
+        run: npm run lint && npm run build
+
+      # Ships everything except what .distignore lists, inside a table-of-content-block folder. The translation files
+      # are the committed ones: run "npm run i18n" before tagging when strings changed.
+      - name: Make the zip
+        run: |
+          (cd table-of-content-block && npm run plugin-zip)
+          mkdir -p dist
+          mv table-of-content-block/table-of-content-block.zip "dist/table-of-content-block-$TAG.zip"
+          unzip -q "dist/table-of-content-block-$TAG.zip" -d dist
+          test -f dist/table-of-content-block/table-of-content-block.php
+          test -f dist/table-of-content-block/build/index.js
+          echo "Files in zip: $(unzip -l "dist/table-of-content-block-$TAG.zip" | tail -1)"
+
+      # Reports only: its findings show on this run, and never stop the release. plugin-check.yml does fail on errors.
+      - name: Plugin Check
+        uses: wordpress/plugin-check-action@v1
+        continue-on-error: true
+        with:
+          build-dir: ./dist/table-of-content-block
+          slug: table-of-content-block
+
+      - name: Keep the zip on this run
+        uses: actions/upload-artifact@v6
+        with:
+          name: table-of-content-block-${{ env.TAG }}
+          path: dist/table-of-content-block-${{ env.TAG }}.zip
+
+      - name: Attach the zip to the GitHub Release
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "table-of-content-block-$TAG.zip" --clobber
+          else
+            gh release create "$TAG" "table-of-content-block-$TAG.zip" --title "Table Of Content Block $TAG" --notes "Release zip for Table Of Content Block $TAG, built from tag $TAG."
+          fi

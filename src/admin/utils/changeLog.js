@@ -1,5 +1,21 @@
 export const changeLog = [
 	{
+		version: '1.0.11 - 22 December 2026',
+		list: [
+			'Added: Load Google Fonts setting in Table of Contents > Settings. It is off by default: turn it on if a block uses a Google font.',
+			'Fixed: Security of the opt-in requests, the block title, and the block\'s CSS values.',
+			'Fixed: Links to headings with the same text now go to the right heading.',
+			'Fixed: The block disappeared when all heading tags were removed.',
+			'Fixed: A long list was cut off on narrow screens.',
+			'Fixed: The Max Height setting, and the sticky device and offset settings, did not always work.',
+			'Fixed: The table now updates when headings are moved, or edited inside groups and columns.',
+			'Changed: Only administrators and editors can save custom CSS in the block.',
+			'Changed: The dashboard and the opt-in screen load nothing from other servers.',
+			'Updated: Bundled libraries and the readme.'
+		],
+		type: 'fix'
+	},
+	{
 		version: '1.0.10 - 17 August 2026',
 		list: [
 			'Added: Two new themes, Timeline and List.'

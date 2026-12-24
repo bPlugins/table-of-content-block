@@ -1,5 +1,9 @@
 <?php
 
+if (! defined('ABSPATH')) {
+    exit;
+}
+
 if (!class_exists('Freemius_Lite')) {
     class Freemius_Lite
     {
@@ -10,6 +14,7 @@ if (!class_exists('Freemius_Lite')) {
         private $_scope = null;
         private $headers = [];
         private $base_endpoint;
+        private $api_endpoint;
 
         public function __construct($scope = null, $id = null, $public_key = null, $secret_key = null)
         {
@@ -153,7 +158,7 @@ if (!class_exists('Freemius_Lite')) {
         private function has_error($result)
         {
             return isset($result->data->error) ||
-                (isset($result->data->code) && in_array($result->data->code, ['rest_invalid_json', 'unauthorized_access']));
+                (isset($result->data->code) && in_array($result->data->code, ['rest_invalid_json', 'unauthorized_access'], true));
         }
 
         private function update_permissions($permissions, $fs_accounts, $config)

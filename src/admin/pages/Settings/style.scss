@@ -1,0 +1,18 @@
+// The shared Settings styles need these for their borders and tints. The values are the shared dashboard's default colors.
+.tbcnbSettings {
+	--bpl-dashboard-primary-color: #6155f5;
+	--bpl-dashboard-primary-color-rgb: 97, 85, 245;
+	--bpl-dashboard-secondary-color-rgb: 9, 30, 66;
+}
+
+// The shared switch turns red when on, because bpl-tools made it for deleting data.
+.tbcnbSettings .settingsToggle input {
+	&:checked + .toggleSlider {
+		background: var(--bpl-dashboard-primary-color, #146ef5);
+	}
+
+	&:focus-visible + .toggleSlider {
+		outline: 2px solid var(--bpl-dashboard-primary-color, #146ef5);
+		outline-offset: 2px;
+	}
+}

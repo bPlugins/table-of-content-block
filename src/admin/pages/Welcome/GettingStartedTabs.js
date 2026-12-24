@@ -1,5 +1,7 @@
 import { useState } from 'react';
 
+import SafeHTML from '../../../../../bpl-tools/Components/SafeHTML/SafeHTML';
+
 const GutenbergIcon = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width={16} height={16} fill='currentColor'>
 	<path d='M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm-1 14H7v-2h4v2zm0-4H7v-2h4v2zm0-4H7V6h4v2zm6 8h-4v-2h4v2zm0-4h-4v-2h4v2zm0-4h-4V6h4v2z' />
 </svg>;
@@ -44,7 +46,7 @@ const GettingStartedTabs = ({
 			steps: [
 				{ num: 1, title: 'Pick a Layout', body: 'Choose from <strong>Default</strong>, <strong>List</strong>, or <strong>Timeline</strong> layouts in the block sidebar.' },
 				{ num: 2, title: 'Select Headings', body: 'Decide which heading levels (H1–H6) are included and enable nested items for a hierarchical outline.' },
-				{ num: 3, title: 'Style It', body: 'Tune colors, spacing, sticky behavior, and smooth scrolling from the settings panel — every change previews live.' }
+				{ num: 3, title: 'Style It', body: 'Tune colors, spacing, and typography from the settings panel — every change previews live.' }
 			]
 		}
 	];
@@ -84,7 +86,7 @@ const GettingStartedTabs = ({
 
 									<div className='bp3dGsStepBody'>
 										<h3>{step.title}</h3>
-										<p dangerouslySetInnerHTML={{ __html: step.body }} />
+										<SafeHTML as='p' html={step.body} tags={['strong', 'code']} />
 										{step.link && <a className='bp3dGsLink' href={step.link.url}>{step.link.label} →</a>}
 									</div>
 								</div>

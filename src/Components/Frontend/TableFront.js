@@ -18,8 +18,13 @@ const TableFront = ({ attributes, id }) => {
 
   const { scrollToHeading } = useHeading(tagName, headings);
   // useHeading(tagName, headings)
+  // The open panel follows its content, which gets taller on a narrower screen or when a font loads
   useEffect(() => {
-    setAccordionHeight(accordionPanel?.current?.scrollHeight + "px");
+    const content = accordionPanel.current.firstElementChild;
+    const observer = new ResizeObserver(() => setAccordionHeight(content.offsetHeight + "px"));
+    observer.observe(content);
+
+    return () => observer.disconnect();
   }, []);
 
   const nestedHeadings = isNested ? headingTree(attributes.headings) : attributes.headings;
@@ -45,6 +50,7 @@ const TableFront = ({ attributes, id }) => {
           }}
           className="tbcn-panel"
         >
+          <div style={{ display: "flow-root" }}>
 
 
           {headings?.length > 0 ? <>
@@ -78,6 +84,7 @@ const TableFront = ({ attributes, id }) => {
           </> : (
             <NoHeading />
           )}
+          </div>
         </div>
       </div>
     </>

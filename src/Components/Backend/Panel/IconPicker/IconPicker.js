@@ -21,10 +21,10 @@ const IconPicker = ({ icons, label, default: defaultIcon, renderFunction, value 
       <div className="tbcn-iconPicker-wrapper" >
         <p style={{ width: "50%", margin: "0" }}>{label}</p>
         <div className="tbcn-iconPicker" >
-          <div onClick={() => renderFunction(defaultIcon)} className="single-icon-admin-panel">
+          <div onClick={() => renderFunction(defaultIcon)} className="tbcnb-single-icon">
             <IconBan/>
           </div>
-          <div ref={btnRef} onClick={() => setPopoverVisible(!popoverVisible)} className="single-icon-admin-panel selectIcon">
+          <div ref={btnRef} onClick={() => setPopoverVisible(!popoverVisible)} className="tbcnb-single-icon selectIcon">
             { icons.map(({ value: val, icon }) => val === value && icon) }
           </div>
         </div>

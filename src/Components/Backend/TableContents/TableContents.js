@@ -8,7 +8,8 @@ import { bullets, collapseIcons, expandIcons } from "../../../utils/commonOption
 import RenderNestedList from "../../Common/RenderNestedList";
 import { headingTree } from "../../../utils/functions";
 const TableContents = ({ attributes, setAttributes, id }) => {
-  const accordion = useRef();
+  // State, not a ref: the headings are read again once the element is on the page
+  const [wrapper, setWrapper] = useState(null);
   const titleRef = useRef();
   const accordionPanel = useRef();
   const [toggle, setToggle] = useState(true);
@@ -16,7 +17,7 @@ const TableContents = ({ attributes, setAttributes, id }) => {
   const [contentsAttr, setContentsAttr] = useState();
   const { boxList, header, title, tagName, minimize, markup, sticky, isNested = false } = attributes;
 
-  const { content, savedElements } = useHeadingElements(tagName, title.tag, title.text, '.tbcn-accordion-title', 'tbcn-content-table-title', accordion?.current);
+  const { savedElements } = useHeadingElements(tagName, title.tag, title.text, '.tbcn-accordion-title', 'tbcn-content-table-title', wrapper);
 
 
   useEffect(() => {
@@ -52,7 +53,7 @@ const TableContents = ({ attributes, setAttributes, id }) => {
   return (
     <div>
       <Style attributes={attributes} id={id} />
-      <div ref={accordion} className={`tbcn-accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `}>
+      <div ref={setWrapper} className={`tbcn-accordion ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign}  `}>
         <div ref={titleRef} className="tbcn-accordion-title">
           <DynamicTag className="tbcn-content-table-title" style={{ margin: "0", color: header.txtColor }} tagName={title?.tag} value={title?.text} />
           {/* {minimize.toggle && <>{toggle ? <i style={{ color: header.iconColor }} className={minimize.collapseIcon}></i> : <i style={{ color: header.iconColor }} className={minimize.expandIcon}></i>}</>} */}
@@ -60,7 +61,7 @@ const TableContents = ({ attributes, setAttributes, id }) => {
           {minimize.toggle && <>{toggle ? collapseIcons.map(({ value: val, icon }) => val === minimize.collapseIcon && icon) : expandIcons.map(({ value: val, icon }) => val === minimize.expandIcon && icon)}</>}
         </div>
         <div ref={accordionPanel} className="tbcn-panel" >
-          {content?.length > 1 ? <>
+          {savedElements.length > 0 ? <>
             <RenderNestedList
               items={contentHeadings}
               markup={markup}

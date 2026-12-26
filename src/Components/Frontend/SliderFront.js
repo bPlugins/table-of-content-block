@@ -6,13 +6,12 @@ import useHeading from "../hooks/useHeading";
 
 const SliderFront = ({ attributes, id }) => {
   const [contentsAttr, setContentsAttr] = useState();
-  const [rendered, setRendered] = useState(false);
-  const { title, tagName, sticky, headings, slideTitle } = attributes;
-  useHeading(tagName, headings)
+  const { title, sticky, headings, slideTitle } = attributes;
+  useHeading(attributes, (id, index) => setContentsAttr(index));
   return (
     <>
       <SlideStyle attributes={attributes} id={id} />
-      <div onClick={() => setRendered(!rendered)} className={`slide-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign} `}>
+      <div className={`slide-container ${sticky.toggle ? "sticky" : ""} ${sticky.horizonAlign} ${sticky.verticalAlign} `}>
         <div className="slide-title">
           <DynamicTag className="slide-title-heading" style={{ color: slideTitle.titleColor }} tagName={title.tag} value={title.text} />
         </div>
@@ -20,13 +19,11 @@ const SliderFront = ({ attributes, id }) => {
           {headings?.length > 0 ? (
             <div className="slide-list-items">
               {Array.from(headings).map((headingElement, idx) => (
-                <>
-                  <p className="slide-list" onClick={() => setContentsAttr(idx)} key={idx}>
-                    <a className={`${idx === Number(contentsAttr) ? "item-active" : ""}`} href={`#${headingElement.id}`}>
-                      {headingElement.contents}
-                    </a>
-                  </p>
-                </>
+                <p className="slide-list" onClick={() => setContentsAttr(idx)} key={idx}>
+                  <a className={`${idx === Number(contentsAttr) ? "item-active" : ""}`} href={`#${headingElement.id}`}>
+                    {headingElement.contents}
+                  </a>
+                </p>
               ))}
             </div>
           ) : (

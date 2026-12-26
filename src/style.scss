@@ -1,5 +1,3 @@
-$primaryColor: #146EF5;
-
 // Only pages that show this block scroll smoothly to a heading
 html:has(.wp-block-table-of-content-block-table-of-content) {
   scroll-behavior: smooth;
@@ -10,15 +8,6 @@ html:has(.wp-block-table-of-content-block-table-of-content) {
 
   * {
     box-sizing: border-box;
-  }
-
-  .icon {
-    font-style: inherit;
-  }
-
-  img {
-    width: 100%;
-    max-width: 100%;
   }
 
   .tbcn-accordion {
@@ -37,8 +26,6 @@ html:has(.wp-block-table-of-content-block-table-of-content) {
       .tbcnb-rotate180deg {
         transform: rotateZ(180deg);
       }
-
-      .tbcn-content-table-title {}
     }
 
     .tbcn-panel {

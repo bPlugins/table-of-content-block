@@ -10,7 +10,6 @@ const General = (props) => {
       <HelpPanel slug="table-of-content-block" />
       <TableContentSettings attributes={attributes} setAttributes={setAttributes} />
       {theme === "default" && <DefaultSettings attributes={attributes} setAttributes={setAttributes} />}
-      {/* <StickySettings attributes={attributes} setAttributes={setAttributes} /> */}
     </>
   );
 };

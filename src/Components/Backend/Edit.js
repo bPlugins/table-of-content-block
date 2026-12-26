@@ -1,7 +1,6 @@
 import { useBlockProps } from '@wordpress/block-editor';
-import { generateCSS } from '../../../../bpl-tools/Advanced/generateCSS';
 import { useHeadingDetect } from '../hooks/useHeadingDetect';
-import { cleanCSSValues } from '../../utils/functions';
+import generateCSS from '../../utils/generateCSS';
 import Settings from './Settings/Settings';
 import List from './TableContents/List';
 import TableContents from './TableContents/TableContents';
@@ -18,9 +17,7 @@ const scrollToHeading = e => {
 
 const Edit = props => {
   const { attributes, setAttributes, clientId } = props;
-  const { minimize } = attributes;
-  // eslint-disable-next-line no-unused-vars
-  const { theme, advanced } = attributes;
+  const { minimize, theme, advanced } = attributes;
   const headings = useHeadingDetect();
   const id = `block-${clientId}`;
   return (
@@ -28,13 +25,10 @@ const Edit = props => {
       <Settings {...{ attributes, setAttributes }} />
 
       <div {...useBlockProps({ onClick: scrollToHeading })} >
-        <style dangerouslySetInnerHTML={{ __html: `${generateCSS(id, { ...cleanCSSValues(advanced), css: advanced?.css }, true)}` }} ></style>
+        <style dangerouslySetInnerHTML={{ __html: `${generateCSS(id,advanced, true)}` }} ></style>
         <div>
-          {/* <TableContents key={minimize.toggle + headings + advanced?.animation?.type} setAttributes={setAttributes} attributes={attributes} id={id} /> */}
           {(() => {
             switch (theme) {
-              // case "slide":
-              //   return <Slide attributes={attributes} setAttributes={setAttributes} id={id} key={headings} />;
               case "timeline":
                 return <Timeline attributes={attributes} setAttributes={setAttributes} id={id} key={headings} />;
               case "list":

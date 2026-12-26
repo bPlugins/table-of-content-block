@@ -1,6 +1,6 @@
 import { PanelBody, ToggleControl } from "@wordpress/components";
 import { __ } from "@wordpress/i18n";
-import React, { Fragment } from "react";
+import { Fragment } from "react";
 import IconPicker from "../../Panel/IconPicker/IconPicker";
 import { collapseIcons, expandIcons } from "../../../../utils/commonOptions";
 
@@ -22,7 +22,7 @@ const DefaultSettings = ({ attributes, setAttributes }) => {
               })
             }
           />
-          <div className="mt10">
+          <div className="bPlMT10">
             <IconPicker
               icons={collapseIcons}
               default={"fa-solid fa-chevron-up"}

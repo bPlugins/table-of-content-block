@@ -1,9 +1,9 @@
 import { RangeControl } from "@wordpress/components";
-import React, { Fragment, useEffect, useRef, useState } from "react";
-const RangeUnitControl = ({ label, units, className, style, value = "0px", onChange = () => {}, ...props }) => {
+import { Fragment, useEffect, useRef, useState } from "react";
+const RangeUnitControl = ({ label, className, style, value = "0px", onChange = () => {}, ...props }) => {
   const unitRef = useRef();
   const [toggle, setToggle] = useState(false);
-  const defaults = [
+  const units = [
     { label: "px", value: "px" },
     { label: "%", value: "%" },
     { label: "em", value: "em" },
@@ -11,20 +11,8 @@ const RangeUnitControl = ({ label, units, className, style, value = "0px", onCha
     { label: "vw", value: "vw" },
     { label: "vh", value: "vh" },
   ];
-  const defaultUnits = defaults || units;
-  const number = value
-    .split("")
-    .filter((char) => !isNaN(char) && char !== "%")
-    .join("");
-  const unit = value
-    .split("")
-    .filter((char) => isNaN(char) || char === "%")
-    .join("");
-  const [currentNumber, setCurrentNumber] = useState(number);
-  const [currentUnit, setCurrentUnit] = useState(unit);
-  useEffect(() => {
-    onChange(`${currentNumber}${currentUnit}`);
-  }, [currentNumber, currentUnit]);
+  const number = parseFloat(value) || 0;
+  const unit = value.replace(/^[\d.]+/, "");
 
   useEffect(() => {
     const handle = (e) => {
@@ -38,12 +26,6 @@ const RangeUnitControl = ({ label, units, className, style, value = "0px", onCha
     };
   });
   const id = Math.floor(Math.random() * 999999);
-  // const wrapper = `#unitId-${id} .unitRangeWrapper`;
-  // const rangeWrapper = `${wrapper} .rangeControlWrapper`;
-  // const unitContainer = `${rangeWrapper} .unitControlWrapper`;
-  // const button = `${unitContainer} .unitControlBtn`;
-  // const unitWrapper = `${rangeWrapper} .unitListWrapper`;
-  // const unitList = `${rangeWrapper} .unitList`;
   return (
     <Fragment>
       <style>{`
@@ -113,7 +95,7 @@ const RangeUnitControl = ({ label, units, className, style, value = "0px", onCha
         </div>
         <div className="rangeControlWrapper">
           <div style={{ width: "100%" }}>
-            <RangeControl value={Number(number)} onChange={(val) => setCurrentNumber(val)} {...props} />
+            <RangeControl value={number} onChange={(val) => onChange(`${val ?? 0}${unit}`)} {...props} />
           </div>
           <div ref={unitRef} className="unitControlWrapper">
             <button onClick={() => setToggle(!toggle)} className="unitControlBtn">
@@ -121,14 +103,14 @@ const RangeUnitControl = ({ label, units, className, style, value = "0px", onCha
             </button>
             {toggle && (
               <div className="unitListWrapper">
-                {defaultUnits?.map((val, i) => (
+                {units.map((val, i) => (
                   <p
                     key={i}
                     onClick={() => {
-                      setCurrentUnit(val.value);
+                      onChange(`${number}${val.value}`);
                       setToggle(false);
                     }}
-                    className={`unitList ${val.value === currentUnit ? "hoverBgColor" : ""} `}
+                    className={`unitList ${val.value === unit ? "hoverBgColor" : ""} `}
                   >
                     {val.label}
                   </p>

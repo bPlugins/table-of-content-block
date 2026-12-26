@@ -1,7 +1,6 @@
 import { __ } from "@wordpress/i18n";
 export const themes = [
   { label: __("Default", "table-of-content-block"), value: "default" },
-  // { label: "Slide", value: "slide" },
   { label: __("Timeline", "table-of-content-block"), value: "timeline" },
   { label: __("List", "table-of-content-block"), value: "list" },
 ];

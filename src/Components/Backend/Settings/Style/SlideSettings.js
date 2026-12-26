@@ -1,7 +1,7 @@
 import { PanelBody } from "@wordpress/components";
 import { withSelect } from "@wordpress/data";
 import { __ } from "@wordpress/i18n";
-import React, { Fragment } from "react";
+import { Fragment } from "react";
 import { ColorControl, Device } from "../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
 import { colorOptions } from "../../../../utils/options";

@@ -85,7 +85,7 @@ const ListSettings = ({ attributes, setAttributes, device }) => {
             />
           </div>
 
-          <Typography className='mt10' value={slideList.typo} onChange={val => setAttributes({ slideList: updateData(slideList, val, 'typo') })} />
+          <Typography className='bPlMT10' value={slideList.typo} onChange={val => setAttributes({ slideList: updateData(slideList, val, 'typo') })} />
 
         </div>
 

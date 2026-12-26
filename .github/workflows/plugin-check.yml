@@ -69,10 +69,9 @@ jobs:
         with:
           node-version: 22
 
-      # Not npm ci: bpl-tools has no package-lock.json in its repo.
       - name: Install bpl-tools packages
         working-directory: bpl-tools
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Install table-of-content-block packages
         working-directory: table-of-content-block

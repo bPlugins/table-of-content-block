@@ -1,6 +1,6 @@
 {
   "name": "table-of-content-block",
-  "version": "1.0.10",
+  "version": "1.0.11",
   "description": "Automatically generates a table of contents for a WordPress post or page.",
   "author": "Wasek Bellah",
   "license": "GPL-3.0-or-later",
@@ -22,6 +22,8 @@
     "bundle": "npm run clean:cache && npm run lint && npm run build && npm run i18n && npm run plugin-zip"
   },
   "dependencies": {
+    "ace-builds": "1.45.2",
+    "immer": "11.2.26",
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {

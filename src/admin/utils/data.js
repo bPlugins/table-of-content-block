@@ -28,7 +28,7 @@ export const dashboardInfo = (info) => {
 		changelogs: changeLog,
 		startButton: {
 			label: 'Start Now',
-			url: 'wp-admin/post-new.php?post_type=page'
+			url: `${adminUrl}post-new.php?post_type=page`
 		},
 		layoutsLabel: 'Themes',
 		layouts: ['Timeline', 'List'],
@@ -39,7 +39,6 @@ export const demoInfo = {
 	title: 'Live Overview',
 	description: 'Click on any section to view it live',
 	layout: 'list',
-	// allInOneLink: 'https://apb.bplugins.com/all-demos-in-one-place/',
 	demos: [
 		{
 			icon: '',

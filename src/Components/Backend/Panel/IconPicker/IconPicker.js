@@ -25,12 +25,11 @@ const IconPicker = ({ icons, label, default: defaultIcon, renderFunction, value 
             <IconBan/>
           </div>
           <div ref={btnRef} onClick={() => setPopoverVisible(!popoverVisible)} className="tbcnb-single-icon selectIcon">
-            { icons.map(({ value: val, icon }) => val === value && icon) }
+            { icons.find(icon => icon.value === value)?.icon }
           </div>
         </div>
       </div>
       {popoverVisible && (
-        // <Popover ref={iconComp} className="tbcn-popover-icon-picker-admin">
         <div ref={iconCompRef} className="tbcn-iconPicker-popover-icons" >
             {icons &&
               icons.map((icon, idx) => (
@@ -42,11 +41,9 @@ const IconPicker = ({ icons, label, default: defaultIcon, renderFunction, value 
                     </div>
                   </div>
                   {icon.icon}
-                  {/* <i className={`${icon.value}`}></i> */}
                 </div>
               ))}
           </div>
-        // </Popover>
       )}
     </div>
   );

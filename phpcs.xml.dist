@@ -43,5 +43,8 @@
 		<exclude-pattern>vendor/</exclude-pattern>
 	</rule>
 
-	<rule ref="PHPCompatibilityWP"/>
+	<!-- The opt-in SDK needs PHP 7.4, and the plugin loads it only there -->
+	<rule ref="PHPCompatibilityWP">
+		<exclude-pattern>vendor/</exclude-pattern>
+	</rule>
 </ruleset>

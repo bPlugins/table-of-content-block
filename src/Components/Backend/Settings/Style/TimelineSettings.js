@@ -87,22 +87,8 @@ const TimelineSettings = ({ attributes, setAttributes, device }) => {
             />
           </div>
 
-          <Typography className='mt10' value={slideList.typo} onChange={val => setAttributes({ slideList: updateData(slideList, val, 'typo') })} />
+          <Typography className='bPlMT10' value={slideList.typo} onChange={val => setAttributes({ slideList: updateData(slideList, val, 'typo') })} />
 
-          {/* <div style={{ marginTop: "10px" }} className="tbcnb-panel-position">
-            <Device className="tbcnb-device-position" style={{ left: "110px" }} />
-            <RangeUnitControl
-              label={__("List Font Size", "table-of-content-block")}
-              value={slideList.fontSize[device]}
-              min={0}
-              max={slideList.fontSize[device].includes("%") ? 100 : 200}
-              onChange={(value) =>
-                setAttributes({
-                  slideList: updateData(slideList, value, "fontSize", device),
-                })
-              }
-            />
-          </div> */}
         </div>
 
         <div style={{ marginTop: "10px" }}>

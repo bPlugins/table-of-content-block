@@ -12,12 +12,6 @@ const PlusIcon = () => <svg viewBox='0 0 24 24' width={15} height={15} fill='non
   <line x1='12' y1='5' x2='12' y2='19' />
   <line x1='5' y1='12' x2='19' y2='12' />
 </svg>;
-// const GridIcon = () => <svg viewBox='0 0 24 24' width={14} height={14} fill='none' stroke='currentColor' strokeWidth={2} strokeLinecap='round' strokeLinejoin='round'>
-//     <rect x='3' y='3' width='7' height='7' rx='1' />
-//     <rect x='14' y='3' width='7' height='7' rx='1' />
-//     <rect x='3' y='14' width='7' height='7' rx='1' />
-//     <rect x='14' y='14' width='7' height='7' rx='1' />
-// </svg>;
 
 const FACEBOOK_ICON = <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 292 512' fill='#1877F2' width={18} height={18}>
   <path d='m66 299.3v212.7h116v-212.7h86.5l18-97.8h-104.5v-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 0.4 37 1.2v-88.7c-14.3-3.9-49.3-7.9-69.5-7.9-106.9 0-156.2 50.5-156.2 159.4v42.1h-66v97.8z' />
@@ -64,7 +58,7 @@ const defaultHelpItems = ({ slug, name = 'this plugin' }) => [
  * bottom. Ported to match the Advanced Post Block V4 dashboard.
  */
 const Welcome = (props) => {
-  const { name, version, slug, media, pages, startButton, primaryCtaLabel = 'Get Started', tagline, layouts, layoutsLabel = 'Layouts', gettingStartedTabs, helpItems, site, currentUser, adminUrl } = props;
+  const { name, version, slug, media, startButton, primaryCtaLabel = 'Get Started', tagline, layouts, layoutsLabel = 'Layouts', helpItems, currentUser, adminUrl } = props;
 
   const { thumbnail, video } = media || {};
 
@@ -115,7 +109,7 @@ const Welcome = (props) => {
           <div className='bp3dWelcomeButtons'>
             {startButton?.url && startButton?.label && <Button
               className='bp3dWelcomeBtn bp3dWelcomeBtnPrimary'
-              href={site?.url ? `${site.url}/${startButton.url}` : startButton.url}
+              href={startButton.url}
               target='_blank'
               rel='noopener noreferrer'
             >
@@ -123,15 +117,11 @@ const Welcome = (props) => {
               {primaryCtaLabel}
             </Button>}
 
-            {/* <Button className='bp3dWelcomeBtn bp3dWelcomeBtnSecondary' href='#/demos'>
-                            <GridIcon />
-                            View Demos
-                        </Button> */}
           </div>
         </div>
       </div>
 
-      <GettingStartedTabs pages={pages} tabs={gettingStartedTabs} adminUrl={adminUrl} />
+      <GettingStartedTabs adminUrl={adminUrl} />
     </div>
 
     <div className='bp3dContentRow'>
@@ -158,7 +148,6 @@ const Welcome = (props) => {
 export default withSelect((select) => {
   const core = select('core');
   return {
-    site: core.getSite?.(),
     currentUser: core.getCurrentUser?.()
   };
 })(Welcome);

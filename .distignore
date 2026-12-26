@@ -12,3 +12,5 @@ languages/*-js.pot
 *.zip
 dist
 phpcs.xml.dist
+__MACOSX
+.DS_Store

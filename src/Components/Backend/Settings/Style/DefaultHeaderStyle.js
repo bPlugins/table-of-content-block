@@ -2,7 +2,7 @@ import { PanelBody, RangeControl, ToggleControl } from "@wordpress/components";
 import { compose } from "@wordpress/compose";
 import { withSelect } from "@wordpress/data";
 import { __ } from "@wordpress/i18n";
-import React, { Fragment } from "react";
+import { Fragment } from "react";
 import { BoxControl, ColorControl, Device } from "../../../../../../bpl-tools/Components";
 import { updateData } from "../../../../../../bpl-tools/utils/functions";
 import RangeUnitControl from "../../Panel/RangeUnitControl/RangeUnitControl";
@@ -211,7 +211,7 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
           ]}
           onChange={(value) =>
             setAttributes({
-              markup: updateData(markup, value, "color"),
+              markup: { ...updateData(markup, value, "color"), isStyled: true },
             })
           }
         />
@@ -226,7 +226,7 @@ const DefaultHeaderStyle = ({ attributes, setAttributes, device }) => {
               max={markup.markupSize[device].includes("px") ? 50 : 100}
               onChange={(value) =>
                 setAttributes({
-                  markup: updateData(markup, value, "markupSize", device),
+                  markup: { ...updateData(markup, value, "markupSize", device), isStyled: true },
                 })
               }
             />

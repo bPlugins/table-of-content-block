@@ -1,6 +1,4 @@
-/* eslint-disable no-unused-vars */
-import React from "react";
-import { getBackgroundCSS, getBorderCSS, getBoxCSS, getMultiShadowCSS, isValidCSS } from "../../../../../bpl-tools/utils/getCSS";
+import { isValidCSS } from "../../../../../bpl-tools/utils/getCSS";
 import { cleanCSSValues } from "../../../utils/functions";
 
 const SlideStyle = ({ attributes, id }) => {
@@ -9,7 +7,6 @@ const SlideStyle = ({ attributes, id }) => {
   const slideContainer = `${blockSl} .slide-container`;
   const titleWrapper = `${slideContainer} .slide-titleSubWrapper`;
   const subTitleWrapper = `${titleWrapper} .slide-title`;
-  const title = `${subTitleWrapper} .slide-title-heading`;
   const slideListWrapper = `${slideContainer} .slide-list-items`;
   const list = `${slideListWrapper} .slide-list`;
   return (

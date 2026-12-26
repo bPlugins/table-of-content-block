@@ -8,13 +8,13 @@ import SelectTokenField from "../../Panel/SelectTokenField/SelectTokenField";
 import { ToggleControl } from "@wordpress/components";
 
 const TableContentSettings = ({ attributes, setAttributes }) => {
-  const { title, theme, markup, tagName, isNested=false } = attributes;
+  const { title, theme, markup, tagName, isNested=false, isHighlight=false } = attributes;
   const tagOptions = [{ label: "H1", value: "h1" }, { label: "H2", value: "h2" }, { label: "H3", value: "h3" }, { label: "H4", value: "h4" }, { label: "H5", value: "h5" }, { label: "H6", value: "h6" }]
   return (
     <PanelBody className="bPlPanelBody" title={__("Table of Contents", "table-of-content-block")} initialOpen={true}>
       <TextControl label={__("Title", "table-of-content-block")} value={title.text} onChange={(value) => setAttributes({ title: { ...title, text: value } })} />
 
-      <PanelRow className="mt20">
+      <PanelRow className="bPlMT20">
         <Label className="">{__("Title Tag", "table-of-content-block")}</Label>
         <SelectControl value={title.tag} onChange={(value) => setAttributes({ title: { ...title, tag: value } })} options={htmlTags} />
       </PanelRow>
@@ -24,15 +24,16 @@ const TableContentSettings = ({ attributes, setAttributes }) => {
       
       <br />
       <ToggleControl help={__("Headings are displayed in a hierarchical structure.", "table-of-content-block")} label={__("Enable Nesting", "table-of-content-block")} checked={isNested} onChange={(value) => setAttributes({ isNested: value })} />
+      <ToggleControl className="bPlMT20" help={__("While a visitor scrolls, the link of the section on the screen gets the hover color.", "table-of-content-block")} label={__("Highlight Current Section", "table-of-content-block")} checked={isHighlight} onChange={(value) => setAttributes({ isHighlight: value })} />
 
-      <PanelRow className="mt20">
+      <PanelRow className="bPlMT20">
         <Label className="">{__("Theme", "table-of-content-block")}</Label>
         <SelectControl value={theme} onChange={(value) => setAttributes({ theme: value })} options={themes} />
       </PanelRow>
 
       {"default" === theme && (
         <>
-          <PanelRow className="mt20">
+          <PanelRow className="bPlMT20">
             <Label className="">{__("Markup view", "table-of-content-block")}</Label>
             <SelectControl value={markup.view} options={markups} onChange={(value) => setAttributes({ markup: { ...markup, view: value, icon: value === "disc" && "fa-solid fa-circle" } })} />
           </PanelRow>

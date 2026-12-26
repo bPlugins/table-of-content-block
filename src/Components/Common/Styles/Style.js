@@ -6,12 +6,21 @@ const Style = ({ attributes, id }) => {
   const blockWrapper = `#${id}`;
   const accordion = `${blockWrapper} .tbcn-accordion`;
   const titleWrapper = `${accordion} .tbcn-accordion-title`;
-  // eslint-disable-next-line no-unused-vars
-  const title = `${titleWrapper} .tbcn-content-table-title`;
   const panelWrapper = `${accordion} .tbcn-panel`;
   const panelLists = `${panelWrapper} .tbcn-panel-table-container-order-list`;
   const panelItem = `${panelLists} :where(.tbcn-panel-table-list-items)`;
   const listItemWrapperSl = `${panelItem} .bblocks-tbcn-list-item-content`;
+
+  // Up to 1.0.10 the marker settings did nothing for numbers, and the size of bullets was the same on every screen. Blocks made
+  // with those versions keep that look until one of the marker settings is changed (isStyled).
+  const markerCSS = (device) => markup.isStyled ? `
+        ${listItemWrapperSl}>span{
+          color:${markup.color};
+          font-size:${markup.markupSize[device]};
+        }
+        ${listItemWrapperSl}>span>svg{
+          height:${markup.markupSize[device]} !important;
+        }` : "";
 
   const listSl = `${blockWrapper} :where(a.tbcn-table-content-anchor-list)`;
   return (
@@ -76,6 +85,7 @@ const Style = ({ attributes, id }) => {
         }
         `
       }
+      ${markerCSS("desktop")}
       ${titleWrapper}{
         background:${header.bgColor};
         border-bottom: ${header.separatorWidth}px solid ${header.separatorColor};
@@ -184,6 +194,7 @@ const Style = ({ attributes, id }) => {
           )
           .join("")}
         ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
+        ${markerCSS("tablet")}
         ${panelWrapper}{
           ${boxList.maxHeight.tablet > 0 ? "max-height:" + boxList.maxHeight.tablet + "px;" : ""}
           ${boxList.maxHeight.tablet > 0 ? "overflow-y:auto;" : ""}
@@ -249,6 +260,7 @@ const Style = ({ attributes, id }) => {
           )
           .join("")}
           ${sticky.verticalAlign === "center" ? `${accordion}.sticky.center{top:50%;  transform: translateY(-50%)}` : ""}
+        ${markerCSS("mobile")}
         ${panelWrapper}{
           ${boxList.maxHeight.mobile > 0 ? "max-height:" + boxList.maxHeight.mobile + "px;" : ""}
           ${boxList.maxHeight.mobile > 0 ? "overflow-y:auto;" : ""}

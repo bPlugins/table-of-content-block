@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Table Of Content Block 1.0.10\n"
+"Project-Id-Version: Table Of Content Block – Auto-Generate Clickable Table of Contents 1.0.11\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/table-of-content-block\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T10:57:43+00:00\n"
+"POT-Creation-Date: 2026-12-26T09:10:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: table-of-content-block\n"
@@ -305,22 +305,6 @@ msgid "Custom CSS"
 msgstr ""
 
 #: build/index.js:1
-msgid "Background"
-msgstr ""
-
-#: build/index.js:1
-msgid "Background Type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Hover Background Type"
-msgstr ""
-
-#: build/index.js:1
-msgid "Leave blank if you don't want to use/apply this option."
-msgstr ""
-
-#: build/index.js:1
 msgid "Responsive Control"
 msgstr ""
 
@@ -348,25 +332,20 @@ msgstr ""
 msgid "Overflow"
 msgstr ""
 
-#. %s: Background control name, e.g. Background.
 #: build/index.js:1
-msgid "%s Video"
+msgid "Background"
 msgstr ""
 
 #: build/index.js:1
-msgid "Upload Video"
+msgid "Background Type"
 msgstr ""
 
 #: build/index.js:1
-msgid "Inline Upload"
+msgid "Hover Background Type"
 msgstr ""
 
 #: build/index.js:1
-msgid "Insert your video link.."
-msgstr ""
-
-#: build/index.js:1
-msgid "Loop"
+msgid "Leave blank if you don't want to use/apply this option."
 msgstr ""
 
 #. %s: Background control name, e.g. Background.
@@ -499,10 +478,6 @@ msgstr ""
 msgid "Image"
 msgstr ""
 
-#: build/index.js:1
-msgid "Video"
-msgstr ""
-
 #. %d: Button number.
 #: build/index.js:1
 msgid "Button %d"
@@ -566,6 +541,10 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Edit Content"
+msgstr ""
+
+#: build/index.js:1
+msgid "Options"
 msgstr ""
 
 #: build/index.js:1
@@ -740,6 +719,16 @@ msgstr ""
 msgid "Insert"
 msgstr ""
 
+#. 1: Item label, e.g. Card. 2: Item number.
+#: build/index.js:1
+msgid "%1$s %2$d:"
+msgstr ""
+
+#. %s: Item label, e.g. Slide.
+#: build/index.js:1
+msgid "Add New %s"
+msgstr ""
+
 #: build/index.js:1
 msgid "Duplicate"
 msgstr ""
@@ -750,16 +739,6 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Item"
-msgstr ""
-
-#. 1: Item label, e.g. Card. 2: Item number.
-#: build/index.js:1
-msgid "%1$s %2$d:"
-msgstr ""
-
-#. %s: Item label, e.g. Slide.
-#: build/index.js:1
-msgid "Add New %s"
 msgstr ""
 
 #: build/index.js:1
@@ -1292,6 +1271,14 @@ msgid "Enable Nesting"
 msgstr ""
 
 #: build/index.js:1
+msgid "While a visitor scrolls, the link of the section on the screen gets the hover color."
+msgstr ""
+
+#: build/index.js:1
+msgid "Highlight Current Section"
+msgstr ""
+
+#: build/index.js:1
 msgid "Theme"
 msgstr ""
 
@@ -1301,6 +1288,14 @@ msgstr ""
 
 #: build/index.js:1
 msgid "Icon"
+msgstr ""
+
+#: build/index.js:1
+msgid "Remove them"
+msgstr ""
+
+#: build/index.js:1
+msgid "Transform and Mask are no longer settings of this block. The ones saved with it are still used until you remove them."
 msgstr ""
 
 #: build/index.js:1
@@ -1418,7 +1413,7 @@ msgstr ""
 
 #: build/index.js:1
 #: build/admin.js:1
-msgid "Even if you deactivate or uninstall the plugin, your settings and data stay intact."
+msgid "Even if you deactivate or uninstall the plugin, your settings and tables of contents stay intact. Uninstalling removes only the opt-in data."
 msgstr ""
 
 #: build/index.js:1
@@ -1478,7 +1473,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: table-of-content-block.php
-msgid "Table Of Content Block"
+msgid "Table Of Content Block – Auto-Generate Clickable Table of Contents"
 msgstr ""
 
 #. Description of the plugin
@@ -1498,10 +1493,6 @@ msgstr ""
 
 #: includes/Dashboard.php:29
 msgid "Setting saved."
-msgstr ""
-
-#: table-of-content-block.php:133
-msgid "No headings were found on this page!"
 msgstr ""
 
 #: build/block.json

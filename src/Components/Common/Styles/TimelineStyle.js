@@ -1,4 +1,3 @@
-import React from "react";
 import {getMultiShadowCSS, getTypoCSS, isValidCSS } from "../../../../../bpl-tools/utils/getCSS";
 import { cleanCSSValues } from "../../../utils/functions";
 
@@ -11,7 +10,6 @@ const TimelineStyle = ({ attributes, id }) => {
   const timelineItems = `${timelineSl} .tbcn-timeline-list-items`;
   const timelineItem = `${timelineItems} .tbcn-timeline-list`;
   const timelineItemAnchor = `${timelineItem} .tbcn-timeline-content-anchor`;
-  // slideList.typo
   return (
     <>
       <style>

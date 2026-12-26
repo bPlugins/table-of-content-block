@@ -38,7 +38,7 @@ const Settings = ({ version, googleFonts, setGoogleFonts, googleFontsNonce }) =>
 
 			<div className='settingsStatusBody'>
 				<h2>{__('Your data is protected', 'table-of-content-block')}</h2>
-				<p>{__('Even if you deactivate or uninstall the plugin, your settings and data stay intact.', 'table-of-content-block')}</p>
+				<p>{__('Even if you deactivate or uninstall the plugin, your settings and tables of contents stay intact. Uninstalling removes only the opt-in data.', 'table-of-content-block')}</p>
 			</div>
 
 			{version && <span className='settingsVer'>v{version}</span>}

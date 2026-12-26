@@ -31,7 +31,6 @@ const Style = ({ attributes, setAttributes, device }) => {
         </PanelBody>
       }
 
-      {/* <BoxStyle attributes={attributes} setAttributes={setAttributes} /> */}
       {theme === "default" && <DefaultHeaderStyle attributes={attributes} setAttributes={setAttributes} />}
       {"slide" === theme && <SlideSettings attributes={attributes} setAttributes={setAttributes} />}
       {"timeline" === theme && <TimelineSettings attributes={attributes} setAttributes={setAttributes} />}

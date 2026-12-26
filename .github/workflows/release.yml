@@ -63,10 +63,9 @@ jobs:
         with:
           node-version: 22
 
-      # Not npm ci: bpl-tools has no package-lock.json in its repo.
       - name: Install bpl-tools packages
         working-directory: bpl-tools
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
       - name: Install table-of-content-block packages
         working-directory: table-of-content-block
@@ -86,6 +85,12 @@ jobs:
           unzip -q "dist/table-of-content-block-$TAG.zip" -d dist
           test -f dist/table-of-content-block/table-of-content-block.php
           test -f dist/table-of-content-block/build/index.js
+          # The readme says that the source of the block and the dashboard is included. The opt-in SDK must be complete too.
+          for file in src/index.js package.json webpack.config.js babel.config.js vendor/freemius-lite/start.php vendor/freemius-lite/inc/FreemiusAdmin.php vendor/freemius-lite/build/opt-in-form.js; do
+            if [ ! -f "dist/table-of-content-block/$file" ]; then echo "::error::$file is not in the zip"; exit 1; fi
+          done
+          hidden=$(find dist/table-of-content-block -name '.*' -o -name '__MACOSX')
+          if [ -n "$hidden" ]; then echo "::error::Hidden files in the zip: $hidden"; exit 1; fi
           echo "Files in zip: $(unzip -l "dist/table-of-content-block-$TAG.zip" | tail -1)"
 
       # Reports only: its findings show on this run, and never stop the release. plugin-check.yml does fail on errors.

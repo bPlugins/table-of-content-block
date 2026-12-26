@@ -1,5 +1,4 @@
-/* eslint-disable no-unused-vars */
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import NoHeading from "../../Common/NoHeading/NoHeading";
 import TimelineStyle from "../../Common/Styles/TimelineStyle";
 import useHeadingElements from "../../hooks/useHeadingElements";
@@ -8,19 +7,13 @@ import RenderNestedTimeline from "../../Common/RenderNestedTimeline";
 import { headingTree } from "../../../utils/functions";
 
 const Timeline = ({ attributes, setAttributes, id }) => {
-  const { title, slideTitle, tagName, sticky, headings, isNested = false } = attributes;
+  const { title, slideTitle, sticky, isNested = false } = attributes;
   const [contentsAttr, setContentsAttr] = useState();
 
   // State, not a ref: the headings are read again once the element is on the page
   const [wrapper, setWrapper] = useState(null);
 
-  const { savedElements } = useHeadingElements(tagName, title.tag, title.text, ".tbcn-timeline-title-container", 'tbcn-timeline-title', wrapper);
-
-  useEffect(() => {
-    if (savedElements) {
-      setAttributes({ headings: savedElements });
-    }
-  }, [savedElements]);
+  const { savedElements } = useHeadingElements(attributes, setAttributes, 'tbcn-timeline-title', wrapper);
 
   const contentHeadings = isNested ? headingTree(savedElements) : savedElements;
 
@@ -38,20 +31,6 @@ const Timeline = ({ attributes, setAttributes, id }) => {
               contentsAttr={contentsAttr}
               setContentsAttr={setContentsAttr}
             />
-            /* <ul className="tbcn-timeline-list-items">
-              {Array.from(content).map(
-                (headingElement, idx) =>
-                  headingElement.className !== "tbcn-timeline-title" && (
-                    <>
-                      <li className="tbcn-timeline-list" key={idx}>
-                        <a onClick={() => setContentsAttr(idx)} className={`${idx === Number(contentsAttr) ? "item-active" : ""}`} href={`#bppb-heading-anchor-${idx}`}>
-                          {headingElement.textContent}
-                        </a>
-                      </li>
-                    </>
-                  )
-              )}
-            </ul> */
           ) : (
             <NoHeading />
           )}

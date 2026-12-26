@@ -16,45 +16,6 @@
   }
 }
 
-.tbcnb-panel-align {
-  position: relative;
-
-  .icon-picker-tooltip-container {
-    position: absolute;
-    top: -25px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: none;
-
-    .icon-picker-tooltip {
-      position: relative;
-      background: #0c0d0e;
-      border-radius: 4px;
-      margin: 0;
-
-      span {
-        color: #e6e8ea;
-        font-size: x-small;
-        text-wrap: nowrap;
-        margin: 0 6px;
-      }
-
-      i {
-        position: absolute;
-        left: 50%;
-        transform: translateX(-50%);
-        bottom: -7px;
-      }
-    }
-  }
-}
-
-.tbcnb-panel-align:hover {
-  .icon-picker-tooltip-container {
-    display: block;
-  }
-}
-
 .tbcnb-panel-position {
   position: relative;
 

@@ -37,3 +37,7 @@ export const cleanCSSValues = (value, key = '') => {
 
 	return 'string' === typeof value && 'url' !== key ? sanitizeCSSValue(value) : value;
 };
+
+// The screens the block is hidden on. Up to version 1.0.10 "Hide on Tablet" also hid it on phones: a block saved that way has
+// no value for phones and stays hidden there, until "Hide on Mobile" is switched off.
+export const hiddenOn = ({ desktop = false, tablet = false, mobile = tablet } = {}) => ({ desktop, tablet, mobile });

@@ -1,17 +1,22 @@
 export const changeLog = [
 	{
-		version: '1.0.11 - 22 December 2026',
+		version: '1.0.11 - 26 December 2026',
 		list: [
+			'Added: Highlight Current Section setting. While a visitor scrolls, the table highlights the section on the screen. It is off by default.',
 			'Added: Load Google Fonts setting in Table of Contents > Settings. It is off by default: turn it on if a block uses a Google font.',
-			'Fixed: Security of the opt-in requests, the block title, and the block\'s CSS values.',
-			'Fixed: Links to headings with the same text now go to the right heading.',
+			'Fixed: Security of the custom CSS, the block title, the block\'s CSS values, and the opt-in requests.',
+			'Fixed: Some links went to the wrong heading or did nothing: headings with the same text, with quotes or dashes, or added to the post later.',
 			'Fixed: The block disappeared when all heading tags were removed.',
 			'Fixed: A long list was cut off on narrow screens.',
-			'Fixed: The Max Height setting, and the sticky device and offset settings, did not always work.',
+			'Fixed: The Max Height setting, and the sticky position of blocks made with the first versions, did not always work.',
+			'Fixed: "Hide on Tablet" also hid the block on phones. Blocks saved that way stay hidden there until you turn off "Hide on Mobile".',
+			'Fixed: Marker Color and Size did nothing for numbers. Blocks you already have change only when you edit these settings.',
+			'Fixed: In the editor, a size for tablets or phones was not always saved, and redo did not work.',
 			'Fixed: The table now updates when headings are moved, or edited inside groups and columns.',
-			'Changed: Only administrators and editors can save custom CSS in the block.',
+			'Changed: Only administrators and editors can add custom CSS to the block (on a multisite network, only super admins). Everyone else keeps the CSS a block already has.',
 			'Changed: The dashboard and the opt-in screen load nothing from other servers.',
-			'Updated: Bundled libraries and the readme.'
+			'Removed: Transform and Mask settings from the Advanced panel. Blocks that already use them keep their look.',
+			'Updated: Freemius Lite SDK to version 2.3.4, other bundled libraries, and the readme.'
 		],
 		type: 'fix'
 	},

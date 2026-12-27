@@ -5,5 +5,5 @@ languages/*-js.pot
 dist
 .DS_Store
 *.zip
-build
+build/**/*.map
 __MACOSX

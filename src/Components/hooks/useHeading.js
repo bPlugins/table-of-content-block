@@ -53,6 +53,7 @@ const useHeading = ({ tagName, headings, isHighlight }, setActive) => {
 
     clicked.current = { heading, nearest: Infinity };
     placeAnchor(id, heading);
+    // utils/smoothScroll.js replaces this scroll, unless another script has stopped the click
     heading?.scrollIntoView({
       behavior: 'smooth',
       block: 'start'

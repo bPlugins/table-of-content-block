@@ -32,6 +32,12 @@ html:has(.wp-block-table-of-content-block-table-of-content) {
       transition: all 0.3s ease-out;
       height: 100%;
       overflow: hidden;
+      cursor: auto;
+
+      // A click anywhere in the row opens its link (utils/smoothScroll.js)
+      .bblocks-tbcn-list-item-content {
+        cursor: pointer;
+      }
 
       .tbcn-panel-table-container-order-list.bblocks-tbcn-nested-list {
         margin-left: 0px !important;

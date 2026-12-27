@@ -145,6 +145,8 @@ You can post your questions on the [support forum here](https://wordpress.org/su
 * Added: Load Google Fonts setting in Table of Contents > Settings. It is off by default: turn it on if a block uses a Google font.
 * Fixed: Security of the custom CSS, the block title, the block's CSS values, and the opt-in requests.
 * Fixed: Some links went to the wrong heading or did nothing: headings with the same text, with quotes or dashes, or added to the post later.
+* Fixed: A click on a link jumped instead of scrolling smoothly on some sites, and could stop before the heading or under a sticky header.
+* Fixed: A click on the number or beside the text of a link did nothing. At the end of the page, where it can't scroll further, the heading now blinks.
 * Fixed: The block disappeared when all heading tags were removed.
 * Fixed: A long list was cut off on narrow screens.
 * Fixed: The Max Height setting, and the sticky position of blocks made with the first versions, did not always work.

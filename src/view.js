@@ -3,10 +3,14 @@ import { createRoot } from 'react-dom/client';
 import { setGoogleFonts } from '../../bpl-tools/utils/googleFonts';
 import './style.scss';
 import generateCSS from './utils/generateCSS';
+import smoothScroll from './utils/smoothScroll';
 import TableOfContent from './Components/Frontend/TableOfContent';
 
 // Dashboard > Settings > Load Google Fonts. table-of-content-block.php prints the value.
 setGoogleFonts(Boolean(window.tbcnbGoogleFonts));
+
+// On window, so every other script on the page has seen the click before
+window.addEventListener('click', smoothScroll);
 
 document.addEventListener('DOMContentLoaded', () => {
 	const tableOfContentEls = document.querySelectorAll('.wp-block-table-of-content-block-table-of-content');
